@@ -1,0 +1,37 @@
+# AI search evidence for Marilyn’s Windows & Interiors
+
+Reviewed 29 December 2026 · Milton, Ontario · [Audit](seo-aio-audit.md) · [Reference plan](seo-aio-content.md)
+
+## Make each URL readable on its own
+
+Direct HTTP requests to [home](https://www.marilynswindows.com/), [services](https://www.marilynswindows.com/services), [Marilyn’s story](https://www.marilynswindows.com/aboutme) and [Maxx-Zip](https://www.marilynswindows.com/maxx-zip-exterior-roller-shades) returned 200 with the same title and an empty React root. A separate web text extraction returned the biography for home, Services and Contact. Treat that as a reason to check each route in URL Inspection. Google’s indexed copies remain unverified.
+
+The [rewrite](../public/_redirects) serves a [shared shell](../public/index.html). React adds [metadata](../src/components/Segments/SEO.jsx) and fetches [gallery details](../src/components/Pages/GallerySingle.jsx) after load. [Google renders JavaScript](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), but crawler capabilities vary. Prioritize prerendering the same content for everyone.
+
+**Acceptance test.** On a fresh request without JavaScript, each published URL should return its own title, canonical, heading, useful text and ordinary links. Compare with the hydrated page and Google’s [rendered HTML](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics). Check one real project and one invented slug. The latter should return HTTP 404.
+
+## Check discovery and training separately
+
+The [live robots file](https://www.marilynswindows.com/robots.txt) matches the [repository rules](../public/robots.txt). The wildcard group blocks no paths under the [robots standard](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.2). Additional allow rules are redundant. Check hosting logs for challenges, 403s and 429s on public pages. Use published IP lists where available to verify crawler identity.
+
+| Provider | Checks for search visibility | Training and other uses |
+| --- | --- | --- |
+| Google | Allow Googlebot. Pages must be [indexed and snippet-eligible](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). Check [Settings → Search generative AI](https://support.google.com/webmasters/answer/16908024) for inclusion, the default, or an inherited exclusion. | [Google-Extended](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) governs certain training and grounding uses outside Search. It has no effect on Search inclusion or ranking. |
+| Bing and Copilot | Allow Bingbot and review [preview exclusions](https://blogs.bing.com/webmaster/2025/10/Bing-Introduces-Support-for-the-data-nosnippet-HTML-Attribute/). Check for [legacy `noarchive` and `nocache` restrictions](https://blogs.bing.com/webmaster/2023/9/Announcing-new-options-for-webmasters-to-control-usage-of-their-content-in-Bing-Chat/). | [Microsoft’s announced transition](https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/) starts 1 February 2027. Independent training and page-level grounding preferences default to allow. Sites relying on legacy controls should migrate before 1 March 2027. |
+| ChatGPT | Allow [`OAI-SearchBot`](https://developers.openai.com/api/docs/bots) and check [published IP ranges](https://openai.com/searchbot.json). | [`GPTBot`](https://developers.openai.com/api/docs/bots) covers potential training use. `ChatGPT-User` handles user requests where robots rules may not apply. |
+| Claude | [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) identifies `Claude-SearchBot` for search and `Claude-User` for requested retrieval. | `ClaudeBot` is the training crawler. Its specific rules take precedence over Anthropic’s general training preference. |
+| Perplexity | Allow [`PerplexityBot`](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) for search. Check [IP ranges](https://www.perplexity.ai/perplexitybot.json). | Perplexity describes neither bot as a foundation-model training crawler. User-directed `Perplexity-User` generally ignores robots rules. |
+
+## Give customers evidence they can check
+
+- **Local availability.** Confirm whether customers may visit before promoting the street address in [the existing business markup](../src/components/Segments/SEO.jsx). [Google Business Profile](https://support.google.com/business/answer/3038177?hl=en) directs service-area businesses to hide their address. Google’s [LocalBusiness result](https://developers.google.com/search/docs/appearance/structured-data/local-business) requires a physical address. Keep a private workroom private. Reconcile public contact details, hours and service area with [Bing Places](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/) and [Google](https://support.google.com/business/answer/7091?hl=en).
+- **Project evidence.** On [Services](../src/components/Pages/Services.jsx), explain who measures, what a quote covers and where installation is offered. Link to a real project showing the constraint, fabric choice and outcome. Use the [Maxx Zip comparison and supplier link](../src/components/Pages/MaxxZip.jsx) as a model for substantiating specifications. [Google describes how it selects supporting links](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality). [Bing recommends concrete examples and sources](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/). Citation is never guaranteed.
+- **Low priority.** Keep useful customer questions visible. Google [retired FAQ rich results on 7 May 2026](https://developers.google.com/search/updates). It [ignores `llms.txt` for Search and requires no special AI schema or fixed passage length](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). Treat [`llms.txt`](https://llmstxt.org/) as an optional proposal for a specific consumer.
+
+## Track visibility through to enquiries
+
+Compare equal 28-day periods by landing page. Record deployments and major content edits.
+
+1. In [Search Console’s Generative AI performance report](https://support.google.com/webmasters/answer/16984139), check impressions, clicks and CTR across AI Overviews and AI Mode. Low volume can hide the report. [Insights](https://support.google.com/webmasters/answer/16308503) shows impression-share bands for qualifying query groups.
+2. In [Bing AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/), track cited URLs and sampled retrieval phrases across Copilot, Bing and selected partners. Citation counts measure exposure. Eligible verified [ChatGPT Business Hub](https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt) profiles can also check mentions and website clicks.
+3. In [GA4](https://support.google.com/analytics/answer/9756891?hl=en), use **AI Assistant** for recognized assistant referrals. Google AI Overviews and AI Mode fall under **Organic Search**. Count [`generate_lead`](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#generate_lead) once after [EmailJS confirms success](../src/components/Segments/Contact.jsx). Track telephone taps separately and reconcile actual bookings with the business.
