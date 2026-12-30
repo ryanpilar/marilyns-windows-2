@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { banners } from "../../content/banners";
-import { rooms as imageList } from "../../content/published";
+import { projects } from "../../content/gallery";
 import loadMasonryAssets from "../../utils/loadMasonryAssets";
 
 import SEO from "../Segments/SEO";
@@ -87,8 +87,8 @@ const Gallery22 = () => {
         description={`Bedroom curtain ideas. Window coverings for patio doors. Living room drapery ideas. Light filtering curtains and blackout blinds. Outdoor curtain ideas.`}
         location={cononicalLocation.pathname}
         robots={'index, follow'}
-        image={imageList[0].fields.largeImage[0].secure_url}
-        imageAlt={imageList[0].fields.largeImage[0].context.custom.alt}
+        image={projects[0].image.src}
+        imageAlt={projects[0].image.alt}
         breadcrumbs={[
           {name: "Home", path: "/"},
           {name: "Gallery", path: "/gallery"},
@@ -106,7 +106,6 @@ const Gallery22 = () => {
           // posRight={true}
         />
 
-        {imageList && (
           <section
             className="section-full p-t5 p-b90 tm-work-wrap  "
             aria-labelledby="gallery-intro-title"
@@ -208,54 +207,45 @@ const Gallery22 = () => {
             >
               <div className="container-fluid ">
                 <div className="row m-lr10 " role="list">
-                  {imageList.map((item, index) => (
+                  {projects.map(project => (
                     <div
-                      key={index}
+                      key={project.slug}
                       role="listitem"
-                      className={`${item.fields.filter} masonry-item col-lg-3 col-md-6 col-sm-6 m-b30 `}
+                      className={`${project.filter} masonry-item col-lg-3 col-md-6 col-sm-6 m-b30 `}
                     >
                       <div className="add-box-shadow p-a5">
                         <div
                           className="wt-img-effect wt-img-black-bg gallery-click-overlay-card"
-                          onClick={() => toggleCardOverlay(item.fields.slug)}
+                          onClick={() => toggleCardOverlay(project.slug)}
                           onKeyDown={(event) => {
                             if (event.key === "Enter" || event.key === " ") {
                               event.preventDefault();
-                              toggleCardOverlay(item.fields.slug);
+                              toggleCardOverlay(project.slug);
                             }
                           }}
                           role="button"
                           tabIndex={0}
-                          aria-label={`Toggle details for ${item.fields.cardTitle}`}
+                          aria-label={`Toggle details for ${project.title}`}
                         >
                           <div className="img-opacity ">
                             <img
-                              src={item.fields.smallImage[0].secure_url}
-                              alt={
-                                item.fields.smallImage[0]?.context?.custom
-                                  ?.alt
-                              }
+                              src={project.image.thumbnail.src}
+                              alt={project.image.alt}
                               loading="lazy"
                               decoding="async"
                               fetchpriority="low"
-                              data-caption={
-                                item.fields.smallImage[0]?.context?.custom
-                                  ?.caption
-                              }
-                              data-pin-description={
-                                item.fields.smallImage[0]?.context?.custom
-                                  ?.dataPin
-                              }
-                              width={360}
-                              height={560}
+                              data-caption={project.image.caption}
+                              data-pin-description={project.image.dataPin}
+                              width={project.image.thumbnail.width}
+                              height={project.image.thumbnail.height}
                             />
                           </div>
                           <div
                             className={`overlay-bx-2 gallery-click-overlay${
-                              openCards[item.fields.slug] ? " is-open" : ""
+                              openCards[project.slug] ? " is-open" : ""
                             }`}
-                            aria-hidden={!openCards[item.fields.slug]}
-                            inert={openCards[item.fields.slug] ? undefined : ""}
+                            aria-hidden={!openCards[project.slug]}
+                            inert={openCards[project.slug] ? undefined : ""}
                           >
                             <div className="line-amiation">
                               <div className="text-white font-weight-300 p-a40">
@@ -264,7 +254,7 @@ const Gallery22 = () => {
                                   className="gallery-click-overlay-close"
                                   aria-label="Close card details"
                                   onClick={(event) =>
-                                    closeCardOverlay(event, item.fields.slug)
+                                    closeCardOverlay(event, project.slug)
                                   }
                                 >
                                   <span
@@ -273,19 +263,19 @@ const Gallery22 = () => {
                                   ></span>
                                 </button>
                                 <h3 className="gallery-click-overlay-title text-white font-20 letter-spacing-1 text-uppercase">
-                                  {item.fields.cardTitle}
+                                  {project.title}
                                 </h3>
                                 <p className="gallery-click-overlay-description">
-                                  {item.fields.cardDescription}
+                                  {project.description}
                                 </p>
                                 <NavLink
-                                  to={`/gallery/room/${item.fields.slug}`}
+                                  to={`/gallery/room/${project.slug}`}
                                   className="gallery-click-overlay-see-more"
                                   onClick={(event) => event.stopPropagation()}
                                 >
                                   View Project
                                   <span className="sr-only">
-                                    : {item.fields.cardTitle}
+                                    : {project.title}
                                   </span>
                                 </NavLink>
                               </div>
@@ -300,7 +290,6 @@ const Gallery22 = () => {
             </section>
             {/* GALLERY CONTENT END */}
           </section>
-        )}
       </main>
 
       <Footer />

@@ -2,7 +2,8 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 
 import EmblaCarousel from "../Common/EmblaCarousel";
-import { rooms, useShuffledEntries } from "../../content/published";
+import { projects } from "../../content/gallery";
+import { useShuffledEntries } from "../../utils/useShuffledEntries";
 
 const SMALL_CARD_WIDTH_THRESHOLD = 225;
 const SMALL_CARD_MAX_DESCRIPTION_CHARS = 125;
@@ -19,7 +20,7 @@ const truncateDescription = (text, maxChars) => {
 };
 
 const LatestProjectsEmbla = () => {
-  const content = useShuffledEntries(rooms, undefined, 9);
+  const content = useShuffledEntries(projects, 9);
   const carouselContainerRef = useRef(null);
 
   useEffect(() => {
@@ -158,41 +159,37 @@ const LatestProjectsEmbla = () => {
             navigationClassName="embla-latest-projects__navigation"
             showNavigation
           >
-            {content.map((item, index) => (
+            {content.map((project, index) => (
               <div
-                key={item.fields.slug}
-                className={`${item.fields.filter} item fadingcol m-b20 add-box-shadow m-r15 p-a5`}
+                key={project.slug}
+                className={`${project.filter} item fadingcol m-b20 add-box-shadow m-r15 p-a5`}
               >
                 <div
                   className="wt-img-effect gallery-click-overlay-card"
                   role="button"
                   tabIndex={0}
                   aria-expanded="false"
-                  aria-controls={`latest-projects-overlay-${item.fields.slug}-${index}`}
-                  aria-label={`Toggle details for ${item.fields.cardTitle}`}
+                  aria-controls={`latest-projects-overlay-${project.slug}-${index}`}
+                  aria-label={`Toggle details for ${project.title}`}
                 >
                   <div className="wt-img-black-bg">
                     <div className="img-opacity">
                       <img
-                        src={item.fields.smallImage[0].secure_url}
-                        alt={item.fields.smallImage[0].context.custom.alt}
+                        src={project.image.thumbnail.src}
+                        alt={project.image.alt}
                         loading="lazy"
                         decoding="async"
                         fetchpriority="low"
-                        data-caption={
-                          item.fields.smallImage[0].context.custom.caption
-                        }
-                        data-pin-description={
-                          item.fields.smallImage[0].context.custom.dataPin
-                        }
-                        width="360"
-                        height="560"
+                        data-caption={project.image.caption}
+                        data-pin-description={project.image.dataPin}
+                        width={project.image.thumbnail.width}
+                        height={project.image.thumbnail.height}
                       />
                     </div>
                   </div>
 
                   <div
-                    id={`latest-projects-overlay-${item.fields.slug}-${index}`}
+                    id={`latest-projects-overlay-${project.slug}-${index}`}
                     className="overlay-bx-2 gallery-click-overlay"
                     aria-hidden="true"
                     inert=""
@@ -211,22 +208,22 @@ const LatestProjectsEmbla = () => {
                         </button>
 
                         <h3 className="text-white font-20 letter-spacing-1 text-uppercase gallery-click-overlay-title">
-                          {item.fields.cardTitle}
+                          {project.title}
                         </h3>
                         <p
                           className="gallery-click-overlay-description"
-                          data-full-text={item.fields.cardDescription}
+                          data-full-text={project.description}
                         >
-                          {item.fields.cardDescription}
+                          {project.description}
                         </p>
 
                         <Link
-                          to={`/gallery/room/${item.fields.slug}`}
+                          to={`/gallery/room/${project.slug}`}
                           className="gallery-click-overlay-see-more"
                         >
                           View Project
                           <span className="sr-only">
-                            : {item.fields.cardTitle}
+                            : {project.title}
                           </span>
                         </Link>
                       </div>

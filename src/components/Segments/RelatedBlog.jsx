@@ -1,11 +1,14 @@
-import { posts, useShuffledEntries } from "../../content/published";
+import { useMemo } from "react";
+import { posts } from "../../content/published";
+import { useShuffledEntries } from "../../utils/useShuffledEntries";
 import BlogCard2 from "./BlogCard2";
 
 import EmblaCarousel from "../Common/EmblaCarousel";
 
 const RelatedBlog = ({ slug }) => {
 
-  const blogPost = useShuffledEntries(posts, slug);
+  const related = useMemo(() => posts.filter(post => post.fields.slug !== slug), [slug]);
+  const blogPost = useShuffledEntries(related);
 
   return (
     <>
