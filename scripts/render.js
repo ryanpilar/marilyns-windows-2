@@ -49,10 +49,11 @@ function preloadHero(doc) {
 }
 
 async function generate() {
-  const { render, publicPaths, legalPaths, CANONICAL_ORIGIN } = await loadRenderer();
+  const { render, publicPaths, legalPaths, business, CANONICAL_ORIGIN } = await loadRenderer();
   const paths = [...publicPaths, ...legalPaths];
   const shell = fs.readFileSync("build/index.html", "utf8");
   assert(shell.includes('<div id="root"></div>'), "Expected a fresh CRA build");
+  const documents = new Map();
   const redirects = [fs.readFileSync("public/_redirects", "utf8")];
   const headers = [fs.readFileSync("public/_headers", "utf8")];
   for (const route of [...paths, "/404"]) {
@@ -62,6 +63,7 @@ async function generate() {
       .replace('<div id="root"></div>', () => '<div id="root">' + body + "</div>");
     if (publicPaths.includes(route)) {
       const doc = new JSDOM(html).window.document;
+      documents.set(route, doc);
       const preload = preloadHero(doc);
       if (preload) html = html.replace(/<title\b/, () => preload + "<title");
     }
@@ -76,6 +78,9 @@ async function generate() {
   write("build/_redirects", redirects.join("\n") + "\n");
   write("netlify/generated/routes.js", "export default " + JSON.stringify(paths, null, 2) + ";\n");
   await writeSitemap(CANONICAL_ORIGIN, publicPaths);
+  const { index, full } = require("./references")(documents, business, CANONICAL_ORIGIN);
+  write("build/llms.txt", index);
+  write("build/llms-full.txt", full);
   console.log("Rendered %d public pages, %d legal pages and 404.html", publicPaths.length, legalPaths.length);
 }
 

@@ -5,48 +5,30 @@
 ![image](https://user-images.githubusercontent.com/102194829/212281363-f9593f5b-b2f8-4981-92b8-0f54bf6d96d8.png)
 
 -- Live Site --
-https://marilynswindows.com/
+https://www.marilynswindows.com/
 
 ---
 
-## 👋 Introduction
 
-A modern, ReactJs website to help promote Marilyn’s company and contribute content through her blog and image gallery. Content is integrated with Contentful CMS and is continuously deployed using Netlify. The design of this site enables content creators to post without needing a technical background.
+## Marilyn’s Windows & Interiors
 
----
+The site renders published React pages during the Netlify build. Visitors receive the page, links, social metadata and structured data in the initial HTML. React then adds gallery filters, carousels, navigation and the EmailJS form.
 
-## 💪 Packages/Dependencies
+## Run locally
 
-HTML | CSS | JSX | React | Contentful | EmailJs | Lightbox | Embla Carousel | Cloudinary | react-scroll | react-share | react-router-dom
+Use Node 22 and `npm ci`. Set the Contentful delivery space and token in an untracked `.env` or in the build environment. The existing variable names are `REACT_APP_CONTENTFUL_SPACE` and `REACT_APP_CONTENTFUL_TOKEN`. Use the Contentful delivery API for published entries only. Configure the EmailJS service ID, template ID and public user ID to operate the form. The GA4 measurement ID is optional.
 
----
+| Command | Purpose |
+| --- | --- |
+| `npm start` | Refresh the published content and responsive images, then run the React development server |
+| `npm run generate-content` | Refresh the local snapshot after editing Contentful |
+| `npm test -- --watchAll=false --runInBand` | Test metadata, identity and missing-page behaviour |
+| `npm run build` | Fetch published content, generate image variants, compile, render every page, generate discovery files and validate the result |
+| `npm run check-seo` | Repeat HTML, link, structured data and discovery checks on a completed build |
+| `npm run check-delivery -- https://www.marilynswindows.com` | Check the matching deployed release. Use its Netlify preview origin for a preview. |
 
-## 🖥 How to run / Available Scripts
+## Publish and maintain
 
-To demo:  In the project directory, first `npm install`, then `npm run start`. People running node 17+ will need to include this start script: "react-scripts --openssl-legacy-provider start"
+Netlify runs `npm run build` and publishes `build/`. A deploy also needs the edge function and its generated routes. Configure a Netlify build hook in Contentful for changes to published content. Until a successful build deploys, visitors keep seeing the previously published snapshot. The development server uses a fallback for client routes and cannot validate deployed HTTP status codes.
 
-### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
----
-
-## 🔨 Improvements on the Application
-
----
-
-Have fun testing and improving it! 😎
+See the [implementation and release checks](docs/seo-aio-implementation.md), [original production audit](docs/seo-aio-audit.md), [editorial plan](docs/seo-aio-content.md) and [source notes](docs/seo-aio-sources.md).

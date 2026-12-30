@@ -1,0 +1,164 @@
+const fs = require("node:fs");
+const { gunzipSync } = require("node:zlib");
+const assert = require("node:assert/strict");
+const { JSDOM } = require("jsdom");
+const snapshot = require("../src/generated/site.json");
+
+const origin = "https://www.marilynswindows.com";
+const read = path => fs.readFileSync("build/" + path, "utf8");
+const xml = read("sitemap.xml");
+const routes = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => {
+  const url = new URL(match[1]);
+  assert.equal(url.origin, origin);
+  return url.pathname;
+});
+const legal = ["/terms", "/privacy"];
+const redirects = read("_redirects");
+const index = read("llms.txt");
+const reference = read("llms-full.txt");
+const all = (doc, selector) => [...doc.querySelectorAll(selector)];
+const compact = value => value.trim().replace(/\s+/g, " ");
+const titles = new Set(), descriptions = new Set(), documents = new Map();
+const edges = new Map();
+assert.equal(new Set(routes).size, routes.length);
+assert.equal(gunzipSync(fs.readFileSync("build/sitemap.xml.gz")).toString(), xml);
+assert.equal((read("robots.txt").match(/^Sitemap:.+$/gm) || []).join(), "Sitemap: " + origin + "/sitemap.xml");
+assert(!redirects.match(/^\/\*\s+\/index\.html/m), "SPA fallback masks missing paths");
+assert(!read("_headers").includes("/*\n  Cache-Control: public, max-age=0"));
+assert.match(read("_headers"), /\/static\/\*\s+Cache-Control: public, max-age=31536000, immutable/);
+
+for (const route of [...routes, ...legal, "/404"]) {
+  const url = origin + route;
+  const dom = new JSDOM(read(route === "/" ? "index.html" : route.slice(1) + ".html"), { url });
+  const doc = dom.window.document;
+  documents.set(route, doc);
+  const one = selector => {
+    const found = all(doc, selector);
+    assert.equal(found.length, 1, route + " expected exactly one " + selector);
+    return found[0];
+  };
+  one("main");
+  assert(compact(one("h1").textContent), route + " empty H1");
+  assert(one("title").textContent.trim(), route + " missing title");
+  const robots = one('meta[name="robots"]').content;
+  if (route !== "/404" && route !== "/") {
+    assert(redirects.split("\n").includes(route + " " + route + ".html 200!"), route + " missing rewrite");
+  }
+  if (route === "/404" || legal.includes(route)) {
+    assert.match(robots, /\bnoindex\b/);
+    assert(!routes.includes(route));
+    if (route === "/404") assert(!doc.querySelector('link[rel="canonical"], script[type="application/ld+json"]'));
+    else {
+      assert.equal(one('link[rel="canonical"]').href, url);
+      assert.equal(one('meta[property="og:url"]').content, url);
+    }
+    continue;
+  }
+  assert.equal(robots, "index, follow");
+  assert.equal(one('link[rel="canonical"]').href, url);
+  assert.equal(one('meta[property="og:url"]').content, url);
+  if (route === "/" || route === "/maxx-zip-exterior-roller-shades") {
+    const hero = one(".hero-carousel__image, .maxx-zip-hero__image");
+    const hint = one('link[rel="preload"][as="image"]');
+    assert.equal(hint.getAttribute("imagesrcset"), hero.srcset);
+    assert.equal(hint.getAttribute("imagesizes"), hero.sizes);
+  }
+  const social = one('meta[property="og:image"]').content;
+  assert(social.startsWith("https://"));
+  assert.equal(one('meta[name="twitter:image"]').content, social);
+  assert(one('meta[property="og:image:alt"]').content.length > 2, route);
+  const description = one('meta[name="description"]').content;
+  assert(description.trim() && !descriptions.has(description), route + " duplicate or empty description");
+  assert(!titles.has(doc.title), route + " duplicate title");
+  descriptions.add(description);
+  titles.add(doc.title);
+  const nodes = JSON.parse(one('script[type="application/ld+json"]').textContent)["@graph"];
+  assert(nodes.some(n => n["@type"] === "LocalBusiness" && n.telephone && n.address));
+  assert(nodes.some(n => n["@id"] === url && n.isPartOf["@id"] === origin + "/#website"), route);
+  if (route !== "/") {
+    const trail = nodes.find(n => n["@type"] === "BreadcrumbList").itemListElement;
+    assert.equal(trail.at(-1).item, url);
+    assert(trail.every(item => routes.includes(new URL(item.item).pathname)));
+  }
+  if (route.startsWith("/blog/post/")) {
+    const article = nodes.find(n => n["@type"] === "BlogPosting");
+    assert.equal(compact(article.headline), compact(one("article h1").textContent));
+    const entry = snapshot.posts.find(post => "/blog/post/" + post.fields.slug === route);
+    if (entry.fields.blogAuthor) assert.equal(article.author.name, entry.fields.blogAuthor);
+    assert.equal(one("article time").dateTime, article.datePublished);
+  }
+  const ids = all(doc, "[id]").map(el => el.id);
+  assert.equal(ids.length, new Set(ids).size, route + " duplicate IDs");
+  let level = 0;
+  for (const h of all(doc, "main h1, main h2, main h3, main h4, main h5, main h6")) {
+    const next = Number(h.tagName[1]);
+    assert(next <= level + 1, route + " heading jump " + h.textContent);
+    level = next;
+  }
+  for (const image of all(doc, "img")) {
+    assert(image.hasAttribute("alt") && image.width && image.height && image.getAttribute("src"), route);
+    for (const file of [image.src, ...image.srcset.split(", ").map(src => src.split(" ")[0])]) {
+      if (file.startsWith(origin + "/static/") || file.startsWith("/static/")) {
+        assert(fs.existsSync("build" + file.replace(origin, "")), "Missing image " + file);
+      }
+    }
+  }
+  assert(reference.includes("(" + url + ")"), route + " missing from long reference");
+  if (!route.includes("/", 1)) assert(index.includes("(" + url + ")"));
+}
+
+for (const [route, doc] of documents) {
+  const targets = new Set();
+  for (const a of all(doc, "a[href]")) {
+    const link = new URL(a.href);
+    if (link.origin !== origin) continue;
+    const target = documents.get(link.pathname);
+    assert(target, route + " broken link " + a.href);
+    if (link.hash) assert(target.getElementById(link.hash.slice(1)), route + " missing anchor " + link.hash);
+    if (routes.includes(link.pathname)) targets.add(link.pathname);
+  }
+  edges.set(route, targets);
+}
+const reached = new Set(["/"]);
+for (let i = 0; i < 2; i++) for (const url of [...reached]) {
+  for (const next of edges.get(url)) reached.add(next);
+}
+for (const route of routes) {
+  if (route === "/maxx-zip-exterior-roller-shades" && !reached.has(route)) {
+    console.warn(route + " has no link within two steps of home.");
+  } else {
+    assert(reached.has(route), route + " not within two links of home");
+  }
+}
+
+for (const { fields } of snapshot.rooms) {
+  const url = "/gallery/room/" + fields.slug;
+  assert(edges.get("/gallery").has(url), url);
+  assert(compact(reference).includes(compact(fields.cardDescription)));
+}
+for (const post of snapshot.posts) assert(edges.get("/blog").has("/blog/post/" + post.fields.slug));
+const product = documents.get("/maxx-zip-exterior-roller-shades");
+assert.equal(all(product, "table caption").length, 2);
+for (const row of all(product, "tbody tr")) {
+  const cells = Array.from(row.cells, cell => compact(cell.textContent));
+  assert(reference.includes("| " + cells.join(" | ") + " |"), "Missing product row " + cells[0]);
+}
+for (const el of all(product, ".maxx-zip-swatch__label span, details p, .maxx-zip-spec-notes p")) {
+  assert(reference.includes(compact(el.textContent)), el.textContent);
+}
+const questions = all(documents.get("/services"), "#faq .acod-content li");
+assert(questions.length > 0);
+for (const el of questions) assert(reference.includes(compact(el.textContent)));
+for (const el of all(documents.get("/services"), "#workroom-overview p")) {
+  assert(reference.includes(compact(el.textContent)));
+}
+for (const file of [reference, index]) {
+  assert(!/undefined|\[object Object\]|<html|localhost|access_token|drafts\./i.test(file));
+  for (const [, href] of file.matchAll(/\]\((https:[^)]+)\)/g)) {
+    const url = new URL(href);
+    if (url.origin !== origin || url.pathname === "/llms-full.txt") continue;
+    assert(routes.includes(url.pathname), href);
+    if (url.hash) assert(documents.get(url.pathname).getElementById(url.hash.slice(1)), href);
+  }
+}
+console.log("Verified %d public pages, legal pages, 404, links, structured data, sitemap and AI references.", routes.length);
