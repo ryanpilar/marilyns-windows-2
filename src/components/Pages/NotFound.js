@@ -14,11 +14,13 @@ class NotFound extends React.Component {
         <SEO
           title={`Page Not Found | Marilyn's Windows`}
           description={`The page you requested could not be found. Return to the Marilyn's Windows homepage or explore our services and contact page.`}
+          missing
           robots={'noindex, follow'}
 
         />
 
         <Header3 />
+      <main>
         <div className="page-content">
           <div className="section-full p-tb90 bg-gray square_shape2 tm-about2-wrap">
             <div className="container">
@@ -29,9 +31,9 @@ class NotFound extends React.Component {
                 <div className="m-b0">
                   {/* TITLE START */}
                   <div className="section-head">
-                    <h2 className="font-40">
+                    <h1 className="font-40">
                       404 Error. Oops! You seem to be lost.
-                    </h2>
+                    </h1>
 
                     <div className="wt-separator-outer">
                       <div className="wt-separator bg-black" />
@@ -79,6 +81,7 @@ class NotFound extends React.Component {
             </div>
           </div>
         </div>
+      </main>
 
         <Footer />
       </>

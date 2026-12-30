@@ -60,6 +60,10 @@ test("renders canonical business and breadcrumb data", async () => {
       addressCountry: "CA",
     },
   });
+  const service = structuredData["@graph"].find(node => node["@type"] === "Service");
+  expect(service.provider["@id"]).toBe(business["@id"]);
+  const page = structuredData["@graph"].find(node => node["@type"] === "WebPage");
+  expect(page.mainEntity["@id"]).toBe(service["@id"]);
   expect(business.description).toContain("residential clients");
   expect(business.description).toContain("interior designers");
   expect(business.sameAs).toEqual([
@@ -151,4 +155,27 @@ test("renders a blog post with the business as its organizational author", async
     },
   });
   expect(article.author["@type"]).not.toBe("Person");
+});
+
+test("links a confirmed byline to the About page identity", async () => {
+  renderSEO({
+    location: "/blog/post/guide?source=example#topic",
+    title: "Guide",
+    article: { headline: "Guide", author: "Marilyn Pilarczyk" },
+  });
+  await waitFor(() => expect(getStructuredData()).toBeTruthy());
+  const post = getStructuredData()["@graph"].find(node => node["@type"] === "BlogPosting");
+  expect(post.author).toMatchObject({
+    "@type": "Person", name: "Marilyn Pilarczyk",
+    "@id": "https://www.marilynswindows.com/aboutme#marilyn",
+  });
+  expect(post.mainEntityOfPage["@id"]).toBe("https://www.marilynswindows.com/blog/post/guide");
+});
+
+test("omits canonical and structured data for a missing URL", async () => {
+  renderSEO({ missing: true, title: "Page not found", location: "/missing" });
+  await waitFor(() => expect(document.head.querySelector('meta[name="robots"]'))
+    .toHaveAttribute("content", "noindex, follow"));
+  expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
+  expect(getStructuredData()).toBeNull();
 });

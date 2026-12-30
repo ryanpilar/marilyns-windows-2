@@ -3,7 +3,7 @@ import { StaticRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import App from "../src/App";
 export { publicPaths, legalPaths } from "../src/components/Components";
-export { CANONICAL_ORIGIN } from "../src/components/Segments/SEO";
+export { business, CANONICAL_ORIGIN } from "../src/content/business";
 
 export function render(pathname) {
   const context = {};

@@ -1,13 +1,7 @@
 import { Helmet } from "react-helmet-async";
-import { BUSINESS_IMAGES } from "../../content/seoImages";
+import { business, CANONICAL_ORIGIN, SITE_NAME, BUSINESS_ID, WEBSITE_ID } from "../../content/business";
 
-export const CANONICAL_ORIGIN = "https://www.marilynswindows.com";
-export const SITE_NAME = "Marilyn's Windows & Interiors";
-
-const BUSINESS_ID = `${CANONICAL_ORIGIN}/#business`;
-const WEBSITE_ID = `${CANONICAL_ORIGIN}/#website`;
-const BUSINESS_DESCRIPTION =
-  "A Milton-based custom drapery and window treatment workroom serving residential clients and partnering with interior designers across Halton and surrounding areas.";
+export { CANONICAL_ORIGIN, SITE_NAME };
 
 function normalizeCanonicalPath(inputPath) {
   if (!inputPath) {
@@ -92,11 +86,18 @@ function createArticleJsonLd(article, canonicalUrl, fallbackDescription) {
     image: images.length ? images : undefined,
     datePublished: article.datePublished || undefined,
     dateModified: article.dateModified || article.datePublished || undefined,
-    author: {
+    author: article.author ? {
+      "@type": "Person",
+      name: article.author,
+      ...(article.author === "Marilyn Pilarczyk" && {
+        "@id": CANONICAL_ORIGIN + "/aboutme#marilyn",
+        url: CANONICAL_ORIGIN + "/aboutme",
+      }),
+    } : {
       "@type": "Organization",
       "@id": BUSINESS_ID,
       name: SITE_NAME,
-      url: `${CANONICAL_ORIGIN}/`,
+      url: CANONICAL_ORIGIN + "/",
     },
     publisher: {
       "@id": BUSINESS_ID,
@@ -110,6 +111,7 @@ export default function SEO({
   description = "",
   location,
   robots = "index, follow",
+  missing = false,
   breadcrumbs = [],
   article = null,
   image,
@@ -138,39 +140,6 @@ export default function SEO({
     : article?.image;
   const socialImage = toAbsoluteUrl(image || articleImage);
 
-  const localBusinessJsonLd = {
-    "@type": "LocalBusiness",
-    "@id": BUSINESS_ID,
-    name: SITE_NAME,
-    alternateName: "Marilyn's Windows",
-    description: BUSINESS_DESCRIPTION,
-    url: `${CANONICAL_ORIGIN}/`,
-    logo: `${CANONICAL_ORIGIN}/logo512.png`,
-    image: BUSINESS_IMAGES,
-    telephone: "+1-905-878-0626",
-    email: "marilyn@marilynswindows.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "468 Valleyview Cr.",
-      addressLocality: "Milton",
-      addressRegion: "ON",
-      postalCode: "L9T 3L2",
-      addressCountry: "CA",
-    },
-    areaServed: [
-      { "@type": "City", name: "Milton" },
-      { "@type": "City", name: "Burlington" },
-      { "@type": "City", name: "Oakville" },
-      { "@type": "City", name: "Mississauga" },
-      { "@type": "City", name: "Georgetown" },
-      { "@type": "AdministrativeArea", name: "Halton Region" },
-      { "@type": "AdministrativeArea", name: "Greater Toronto Area" },
-    ],
-    sameAs: [
-      "https://www.facebook.com/marilynswindows/",
-      "https://www.instagram.com/marilynwindowsandinteriors/",
-    ],
-  };
   const websiteJsonLd = {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
@@ -190,13 +159,62 @@ export default function SEO({
     canonicalUrl,
     safeDescription
   );
+  if (missing) {
+    return (
+      <Helmet>
+        <title>{safeTitle}</title>
+        <meta name="description" content={safeDescription} />
+        <meta name="robots" content="noindex, follow" />
+      </Helmet>
+    );
+  }
+
+  const service = {
+    "/services": "Custom window treatments, measurement and installation",
+    "/maxx-zip-exterior-roller-shades": "Maxxmar Maxx-Zip exterior shade installation",
+  }[normalizedPath];
+  const subject = service ? {
+    "@type": "Service",
+    "@id": canonicalUrl + "#service",
+    name: service,
+    url: canonicalUrl,
+    provider: { "@id": BUSINESS_ID },
+    areaServed: business.areaServed,
+  } : normalizedPath === "/aboutme" ? {
+    "@type": "Person",
+    "@id": canonicalUrl + "#marilyn",
+    name: "Marilyn Pilarczyk",
+    url: canonicalUrl,
+    worksFor: { "@id": BUSINESS_ID },
+  } : articleJsonLd;
+
+  const page = {
+    "@type": {
+      "/contact": "ContactPage", "/aboutme": "AboutPage",
+      "/gallery": "CollectionPage", "/blog": "CollectionPage",
+    }[normalizedPath] || "WebPage",
+    "@id": canonicalUrl,
+    url: canonicalUrl,
+    name: safeTitle,
+    description: safeDescription,
+    inLanguage: "en-CA",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": BUSINESS_ID },
+    breadcrumb: breadcrumbJsonLd ? { "@id": breadcrumbJsonLd["@id"] } : undefined,
+    mainEntity: subject ? { "@id": subject["@id"] } : undefined,
+    primaryImageOfPage: socialImage ? {
+      "@type": "ImageObject", contentUrl: socialImage, caption: imageAlt,
+    } : undefined,
+  };
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-      localBusinessJsonLd,
+      business,
+      page,
       websiteJsonLd,
       breadcrumbJsonLd,
-      articleJsonLd,
+      subject,
     ].filter(Boolean),
   };
 
@@ -210,6 +228,7 @@ export default function SEO({
 
       <meta name="robots" content={robots} />
       <meta property="og:type" content={articleJsonLd ? "article" : "website"} />
+      <meta property="og:locale" content="en_CA" />
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:title" content={safeTitle} />
@@ -230,7 +249,7 @@ export default function SEO({
         <meta name="twitter:image:alt" content={imageAlt} />
       )}
       <script type="application/ld+json">
-        {JSON.stringify(structuredData)}
+        {JSON.stringify(structuredData).replace(/</g, "\\u003c")}
       </script>
     </Helmet>
   );

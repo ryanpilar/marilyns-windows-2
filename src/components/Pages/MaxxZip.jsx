@@ -453,6 +453,7 @@ const MaxxZip = () => {
 
             <div className="maxx-zip-table-wrap" role="region" aria-label="Fabric openness guide" tabIndex="0">
               <table className="maxx-zip-table">
+                <caption className="sr-only">Maxx-Zip screen openness, privacy and view</caption>
                 <thead>
                   <tr>
                     <th scope="col">Openness</th>
@@ -550,6 +551,7 @@ const MaxxZip = () => {
 
             <div className="maxx-zip-table-wrap maxx-zip-size-table-wrap" role="region" aria-label="Maxx-Zip operating system dimensions" tabIndex="0">
               <table className="maxx-zip-table maxx-zip-size-table">
+                <caption className="sr-only">Maxx-Zip control limits in inches, width by height</caption>
                 <thead>
                   <tr>
                     <th scope="col">Operating system</th>

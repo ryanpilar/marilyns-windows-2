@@ -60,9 +60,9 @@ const Service2 = ({ testimonial }) => {
             <div className="blog-post date-style-1 blog-detail text-black m-tauto ">
               <div className="row">
                 <div className="wt-post-text col-md-4 col-sm-12 col-xs-12 float-right ">
-                  <h3 className="font-weight-500 text-uppercase font-16 m-t0 m-b5 p-t0">
+                  <h2 className="font-weight-500 text-uppercase font-16 m-t0 m-b5 p-t0">
                     Quick Links
-                  </h3>
+                  </h2>
                   <nav aria-label="Quick links">
                     <ul className="p-l40 ">
                       <li className="m-a0">
@@ -122,7 +122,7 @@ const Service2 = ({ testimonial }) => {
                     </ul>
                   </nav>
                 </div>
-                <div className="wt-post-text col-md-8 col-sm-12 col-xs-12">
+                <div id="workroom-overview" className="wt-post-text col-md-8 col-sm-12 col-xs-12">
                   <div className="">
                     <p>
                       Marilyn’s Windows is a high-end workroom that designs and
