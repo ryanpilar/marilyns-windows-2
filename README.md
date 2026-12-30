@@ -22,30 +22,41 @@ Gallery projects live in `src/content/gallery/`. To add a project, create a file
 
 The Contact banner is a local JPEG under `public/`. Its public path and display sizes live in `src/content/contactBanner.json`. Sharp measures the JPEG and generates WebP variants during the build. Keep the JPEG as the fallback and social sharing image.
 
-The blog combines Contentful articles with the local Maxx-Zip guide in `src/content/published.js`. Edit the guide’s listing in `src/content/maxxZip.json` and the page itself in `src/components/Pages/MaxxZip.jsx`. The listing reuses the guide’s URL, introduction and responsive veranda photo. Its date is when the guide joined the blog. The newest entry is featured automatically. Each “More From Marilyn” carousel excludes the current or featured entry.
+## Publish a blog entry
 
-The build reads the published `blogPosts`, `blog` and `blogPostBanner` entries from Contentful. It writes the Contentful snapshot to `src/generated/site.json` for build checks. It generates a separate footer year, summaries and per-article data in `src/generated/blog/`. The browser loads the body of a Contentful article only on its own route. Changes to local content take effect from the code on the next build.
+The repository contains all article text, image references and metadata. Compiling the site requires no CMS credentials or image downloads. Visitors still receive the existing Cloudinary covers and banners. Inline article photographs are served from the site.
 
-Use the dimensions of the delivered photo for `width` and `height`. Contentful can report the original size even when Cloudinary serves a crop. During blog preparation, Sharp measures new Cloudinary images and caches their dimensions in `node_modules/.cache/blog-image-sizes.json`. A clean build needs access to those images. When replacing a photo, use its new versioned URL so the build measures it again. The manual image check always fetches the current files for local content.
+1. Create a folder in `src/content/blog/` with a unique lower-case, hyphenated slug. The folder name becomes the final part of `/blog/post/{slug}`. Keep it stable after publication.
+2. Write `index.md` and copy the structure of an existing `metadata.json`. Use `title` for the short card title, `descriptiveTitle` for the heading, `blogSummary` for the listing, and `metaDescription` for search. Supply the author, publication date, modification timestamp and at least one cover image. The first image is the card and sharing image.
+3. Start article headings at `##`. Markdown supports emphasis, links, lists, quotes and horizontal rules. The original articles retain explicit line breaks and spacing for visual parity. The compiler checks markup before rendering.
+4. Keep one original per inline photo under `public/assets/blog/`, for example `![Outdoor seating](/assets/blog/sunbrella-seating/original.jpg)`. Use `original.jpg`, `original.jpeg`, `original.png` or `original.webp`. Only the original belongs in Git. The build uses Sharp to generate responsive WebPs up to 2000 pixels wide in each photo’s ignored `generated/` subfolder. To update a photo, replace the original and rebuild.
+5. Run `npm run generate-content` after editing while the dev server is running, or restart it. Run `npm run build` before publishing. Every article folder is published on the next deploy, so keep drafts elsewhere.
+
+The shared collection in `src/content/published.js` sorts entries by publication date. The newest is featured. Each “More From Marilyn” carousel excludes the current or featured entry.
+
+Register a custom React article once in `src/content/guides.js`. Its path, listing, image and lazy page loader supply routing, the blog, carousels, sitemap and AI references. Use `RelatedBlogSection` on the page to link back to the other entries. Maxx-Zip keeps its existing URL and layout in `src/components/Pages/MaxxZip.jsx`. Its listing lives in `src/content/maxxZip.json`. Its fabric options, specification link and FAQs are shared with the AI reference generator through `src/content/maxxZipDetails.js`.
+
+Edit the two shared banners in `src/content/blog/banners.json`. For Cloudinary photos, record the dimensions of the delivered crop. Run the manual image check after changing a URL. The build generates an index and individual article bundles in `src/generated/blog/`. Only the requested article’s body is loaded.
 
 ## Run locally
 
-Use Node 22.12.0 or newer in the Node 22 release line and run `npm ci`. PurgeCSS requires at least 22.12.0. Set the Contentful delivery space and token in an untracked `.env` or in the build environment. The existing variable names are `REACT_APP_CONTENTFUL_SPACE` and `REACT_APP_CONTENTFUL_TOKEN`. Use the Contentful delivery API for published entries only. Configure the EmailJS service ID, template ID and public user ID to operate the form. The GA4 measurement ID is optional.
+Use Node 22.12.0 or newer in the Node 22 release line and run `npm ci`. PurgeCSS requires at least 22.12.0. Configure the EmailJS service ID, template ID and public user ID to operate the form. The GA4 measurement ID is optional.
 
 | Command | Purpose |
 | --- | --- |
 | `npm start` | Refresh the blog data and responsive images, then run the React development server |
-| `npm run generate-content` | Refresh blog data and local Contact and Maxx-Zip image variants |
+| `npm run generate-content` | Compile local articles and prepare inline, Contact and Maxx-Zip image variants |
+| `npm run test:blog` | Test Markdown formatting, markup validation and inline photos |
 | `npm test -- --watchAll=false --runInBand` | Test metadata, route loading, keyboard navigation, gallery cleanup and image delivery |
-| `npm run build` | Fetch the published blog, generate image variants, compile, render every page, generate discovery files and validate the result |
+| `npm run build` | Compile local content, generate image variants, render every page, generate discovery files and validate the result |
 | `node scripts/check-content-images.mjs` | Check hosted image sizes without editing records. Append a gallery slug to check only that project. |
 | `npm run check-seo` | Repeat HTML, link, structured data and discovery checks on a completed build |
 | `npm run check-delivery -- https://www.marilynswindows.com` | Check the matching deployed release. Use its Netlify preview origin for a preview. |
 
 ## Publish and maintain
 
-Page loaders live in `src/components/routes.js`. Keep each route name in sync with its webpack chunk name. The build uses webpack stats to include the page scripts and styles in the first HTML response. PurgeCSS checks all rendered pages and component sources. Add any dynamically constructed theme classes that cannot be detected to the safelist in `scripts/styles.js`.
+Page loaders live in `src/components/routes.js` and `src/content/guides.js`. Keep each route name in sync with its webpack chunk name. `scripts/cra.js` reads the asset manifest and webpack stats so `scripts/render.js` can include the page scripts and styles in the first HTML response. PurgeCSS checks all rendered pages and component sources. Add any dynamically constructed theme classes that cannot be detected to the safelist in `scripts/styles.js`.
 
-Netlify runs `npm run build` and publishes `build/`. A deploy also needs the edge function and its generated routes. To publish blog changes automatically, connect a Netlify build hook to Contentful publish, unpublish and deletion events for the three blog content types. Until a successful build deploys, visitors keep seeing the previously published snapshot. The development server uses a fallback for client routes and cannot validate deployed HTTP status codes.
+Netlify runs `npm run build` and publishes `build/`. A deploy also needs the edge function and its generated routes. Blog changes ship with the code through the same deployment. The development server uses a fallback for client routes and cannot validate deployed HTTP status codes.
 
 See the [implementation and release checks](docs/seo-aio-implementation.md), [original production audit](docs/seo-aio-audit.md), [editorial plan](docs/seo-aio-content.md) and [source notes](docs/seo-aio-sources.md).
