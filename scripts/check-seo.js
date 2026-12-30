@@ -131,10 +131,14 @@ for (const route of routes) {
   }
 }
 
-for (const { fields } of snapshot.rooms) {
-  const url = "/gallery/room/" + fields.slug;
-  assert(edges.get("/gallery").has(url), url);
-  assert(compact(reference).includes(compact(fields.cardDescription)));
+const projectPaths = routes.filter(route => route.startsWith("/gallery/room/"));
+const galleryLinks = all(documents.get("/gallery"), "#gallery-grid a[href^='/gallery/room/']");
+assert(projectPaths.length, "No gallery routes in the sitemap");
+assert.deepEqual(galleryLinks.map(link => link.pathname), projectPaths, "Gallery and sitemap order differ");
+for (const url of projectPaths) {
+  const description = documents.get(url).querySelector(".gallery-single-description");
+  assert(description && compact(description.textContent), "Missing project description " + url);
+  assert(compact(reference).includes(compact(description.textContent)), "Missing project reference " + url);
 }
 for (const post of snapshot.posts) assert(edges.get("/blog").has("/blog/post/" + post.fields.slug));
 const product = documents.get("/maxx-zip-exterior-roller-shades");

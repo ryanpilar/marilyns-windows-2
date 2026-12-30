@@ -42,33 +42,19 @@ function richText(node) {
   return { nodeType, value, marks, data, content: content?.map(richText) };
 }
 
-function details(entries, article) {
+function publishedPosts(entries) {
   const seen = new Set();
   return entries.filter(e => e.fields.publish !== false).map(({ fields: f, sys }) => {
     const { slug, metaDescription, descriptiveTitle } = f;
     assert(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug || "") && !seen.has(slug), "Invalid or duplicate slug " + slug);
     seen.add(slug);
     assert(metaDescription?.trim(), "Missing description for " + slug);
-    const fields = { slug, metaDescription };
-    if (article) {
-      assert(descriptiveTitle && f.postContent?.content.length && f.blogImages?.length && f.dateCreated, "Incomplete article " + slug);
-      Object.assign(fields, {
-        title: f.title, descriptiveTitle: descriptiveTitle.trim(), blogSummary: f.blogSummary,
-        dateCreated: f.dateCreated, blogAuthor: f.blogAuthor?.trim(),
-        postContent: richText(f.postContent), blogImages: f.blogImages.map(image),
-      });
-    } else {
-      assert(f.cardTitle && f.cardDescription && f.largeImage?.length && f.smallImage?.length, "Incomplete project " + slug);
-      Object.assign(fields, {
-        cardTitle: f.cardTitle, cardDescription: f.cardDescription,
-        filter: f.filter,
-        smallImage: f.smallImage.map(image), largeImage: f.largeImage.map(image),
-      });
-      for (const photo of [...fields.smallImage, ...fields.largeImage]) {
-        const custom = photo.context.custom;
-        custom.alt = custom.alt || fields.cardTitle;
-      }
-    }
+    assert(descriptiveTitle && f.postContent?.content.length && f.blogImages?.length && f.dateCreated, "Incomplete article " + slug);
+    const fields = {
+      slug, metaDescription, title: f.title, descriptiveTitle: descriptiveTitle.trim(),
+      blogSummary: f.blogSummary, dateCreated: f.dateCreated, blogAuthor: f.blogAuthor?.trim(),
+      postContent: richText(f.postContent), blogImages: f.blogImages.map(image),
+    };
     return { fields, sys: { updatedAt: sys.updatedAt } };
   });
 }
@@ -97,20 +83,20 @@ async function prepare() {
     accessToken: process.env.REACT_APP_CONTENTFUL_TOKEN,
   });
   const fetch = (type, order) => collection(client, type, order);
-  const [posts, rooms, blog, article] = await Promise.all([
-    fetch("blogPosts", "-fields.dateCreated"), fetch("gallery", "fields.priority"),
+  const [posts, blog, article] = await Promise.all([
+    fetch("blogPosts", "-fields.dateCreated"),
     fetch("blog"), fetch("blogPostBanner"),
   ]);
   const site = {
     year: new Date().getUTCFullYear(),
-    posts: details(posts, true), rooms: details(rooms, false),
+    posts: publishedPosts(posts),
     blogBanner: image(blog[0].fields.backgroundImage[0]).secure_url,
     articleBanner: image(article[0].fields.image[0]).secure_url,
   };
-  assert(site.posts.length && site.rooms.length, "Incomplete site data");
+  assert(site.posts.length, "No published blog posts");
   await images();
   await fs.writeFile("src/generated/site.json", JSON.stringify(site));
-  console.log("Prepared %d articles and %d projects", site.posts.length, site.rooms.length);
+  console.log("Prepared %d articles", site.posts.length);
 }
 
 prepare().catch(error => {

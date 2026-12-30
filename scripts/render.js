@@ -49,8 +49,16 @@ function preloadHero(doc) {
 }
 
 async function generate() {
-  const { render, publicPaths, legalPaths, business, CANONICAL_ORIGIN } = await loadRenderer();
+  const { render, publicPaths, legalPaths, projects, business, CANONICAL_ORIGIN } = await loadRenderer();
   const paths = [...publicPaths, ...legalPaths];
+  assert.equal(new Set(paths).size, paths.length, "Duplicate site route");
+  assert(projects.length, "Missing gallery projects");
+  for (const { slug, title, description, metaDescription, image, updatedAt } of projects) {
+    assert(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug || ""), "Invalid gallery slug " + slug);
+    assert(title && description && metaDescription?.trim(), "Incomplete project " + slug);
+    assert(image.src && image.thumbnail.src && image.alt, "Missing project image data " + slug);
+    assert(Number.isFinite(Date.parse(updatedAt)), "Invalid update date for " + slug);
+  }
   const shell = fs.readFileSync("build/index.html", "utf8");
   assert(shell.includes('<div id="root"></div>'), "Expected a fresh CRA build");
   const documents = new Map();
@@ -77,7 +85,7 @@ async function generate() {
   write("build/_headers", headers.join("\n") + "\n");
   write("build/_redirects", redirects.join("\n") + "\n");
   write("netlify/generated/routes.js", "export default " + JSON.stringify(paths, null, 2) + ";\n");
-  await writeSitemap(CANONICAL_ORIGIN, publicPaths);
+  await writeSitemap(CANONICAL_ORIGIN, publicPaths, projects);
   const { index, full } = require("./references")(documents, business, CANONICAL_ORIGIN);
   write("build/llms.txt", index);
   write("build/llms-full.txt", full);

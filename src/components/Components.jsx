@@ -12,7 +12,8 @@ import Contact from "./Pages/ContactPage";
 import Privacy from "./Pages/PrivacyPolicy";
 import Terms from "./Pages/TermsOfService";
 import NotFound from "./Pages/NotFound";
-import { rooms, posts } from "../content/published";
+import { posts } from "../content/published";
+import { projects } from "../content/gallery";
 
 const pages = {
   "/": Home,
@@ -26,7 +27,7 @@ const pages = {
 export const publicPaths = [
   ...Object.keys(pages),
   ...posts.map(post => "/blog/post/" + post.fields.slug),
-  ...rooms.map(room => "/gallery/room/" + room.fields.slug),
+  ...projects.map(project => "/gallery/room/" + project.slug),
 ];
 const legal = { "/terms": Terms, "/privacy": Privacy };
 export const legalPaths = Object.keys(legal);
