@@ -170,24 +170,34 @@ export default function SEO({
     );
   }
 
-  const service = {
+  const serviceName = {
     "/services": "Custom window treatments, measurement and installation",
     [maxxZip.path]: "Maxxmar Maxx-Zip exterior shade installation",
   }[normalizedPath];
-  const subject = service ? {
+  const service = serviceName ? {
     "@type": "Service",
     "@id": canonicalUrl + "#service",
-    name: service,
+    name: serviceName,
+    ...(normalizedPath === maxxZip.path && {
+      serviceType: "Custom exterior roller shade measurement and installation",
+      description: maxxZip.serviceDescription,
+      isRelatedTo: { "@id": maxxZip.manufacturerUrl, name: maxxZip.title },
+    }),
     url: canonicalUrl,
     provider: { "@id": BUSINESS_ID },
     areaServed: business.areaServed,
-  } : normalizedPath === "/aboutme" ? {
+  } : null;
+  const person = normalizedPath === "/aboutme" ? {
     "@type": "Person",
     "@id": canonicalUrl + "#marilyn",
     name: "Marilyn Pilarczyk",
     url: canonicalUrl,
     worksFor: { "@id": BUSINESS_ID },
-  } : articleJsonLd;
+  } : null;
+  const subject = articleJsonLd || service || person;
+  if (articleJsonLd && service) {
+    articleJsonLd.about = { "@id": service["@id"] };
+  }
 
   const page = {
     "@type": {
@@ -215,7 +225,9 @@ export default function SEO({
       page,
       websiteJsonLd,
       breadcrumbJsonLd,
-      subject,
+      articleJsonLd,
+      service,
+      person,
     ].filter(Boolean),
   };
 
