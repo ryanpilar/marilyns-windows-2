@@ -7,9 +7,9 @@ build
 .codex-tmp/
 
 # Generated before compilation
-src/generated/site.json
 src/generated/blog/
 src/generated/responsive/
+public/assets/blog/*/generated/
 netlify/generated/routes.js
 public/sitemap.xml
 public/sitemap.xml.gz
