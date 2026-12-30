@@ -1,0 +1,1497 @@
+{
+  "exportedAt": "2026-12-30T01:50:00.238Z",
+  "source": "Contentful Delivery API",
+  "scope": "Published legacy entries, content type definitions and locales. Cloudinary media are referenced by URL.",
+  "locales": [
+    {
+      "code": "en-US",
+      "name": "English (United States)",
+      "default": true,
+      "fallbackCode": null,
+      "sys": {
+        "id": "6r4Q3B5wLedatOIzFNv26C",
+        "type": "Locale",
+        "version": 1
+      }
+    }
+  ],
+  "contentTypes": [
+    {
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "about22",
+        "type": "ContentType",
+        "createdAt": "2023-03-11T21:19:54.136Z",
+        "updatedAt": "2023-03-11T21:20:50.304Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "revision": 2
+      },
+      "displayField": "title",
+      "name": "Index - 2 - About22",
+      "description": "span, heading and paragraph for the About section of the landing page, also the image slider that holds 800 x 500 images",
+      "fields": [
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "location",
+          "name": "Location",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "span",
+          "name": "Span",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "heading",
+          "name": "Heading",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "topParagraph",
+          "name": "Top Paragraph",
+          "type": "RichText",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "bottomParagraph",
+          "name": "Bottom Paragraph",
+          "type": "RichText",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "cloudinaryImage",
+          "name": "Cloudinary Image",
+          "type": "Object",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        }
+      ]
+    },
+    {
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "background",
+        "type": "ContentType",
+        "createdAt": "2022-11-02T03:05:53.939Z",
+        "updatedAt": "2022-11-15T06:55:19.877Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "revision": 9
+      },
+      "displayField": "title",
+      "name": "Index - 4 - Testimonials (bg)",
+      "description": "background parallax images that have opacity applied",
+      "fields": [
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "location",
+          "name": "Location",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "cloudinaryImage",
+          "name": "Cloudinary Image",
+          "type": "Object",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        }
+      ]
+    },
+    {
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "testimonials",
+        "type": "ContentType",
+        "createdAt": "2022-11-03T00:38:30.951Z",
+        "updatedAt": "2022-11-15T06:54:52.892Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "revision": 5
+      },
+      "displayField": "fullName",
+      "name": "Index - 4 - Testimonials (quotes)",
+      "description": "",
+      "fields": [
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "location",
+          "name": "Location",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "fullName",
+          "name": "Full Name",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "position",
+          "name": "Position",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "description",
+          "name": "Description",
+          "type": "Text",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        }
+      ]
+    },
+    {
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "statistics",
+        "type": "ContentType",
+        "createdAt": "2022-11-02T18:23:31.624Z",
+        "updatedAt": "2022-11-15T06:17:50.485Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "revision": 4
+      },
+      "displayField": "title",
+      "name": "Index - 5 - Statistics",
+      "description": "An ancillary banner, with a background image (1920 x 1080) and a large text heading",
+      "fields": [
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "location",
+          "name": "Location",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "span",
+          "name": "Span",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "heading",
+          "name": "Heading",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "paragraph",
+          "name": "Paragraph",
+          "type": "Text",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "backgroundImage",
+          "name": "Background Image",
+          "type": "Object",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        }
+      ]
+    },
+    {
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "services",
+        "type": "ContentType",
+        "createdAt": "2022-11-02T09:12:04.658Z",
+        "updatedAt": "2022-11-15T06:17:05.967Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "revision": 8
+      },
+      "displayField": "title",
+      "name": "Index - 3 - Services",
+      "description": "describes 6 service categories, has a single upright image of 360 x 560, and a background image with opacity 2000 x 1200",
+      "fields": [
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "location",
+          "name": "Location",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "backgroundImage",
+          "name": "Background Image",
+          "type": "Object",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "cloudinaryImage",
+          "name": "Cloudinary Image",
+          "type": "Object",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        }
+      ]
+    },
+    {
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "about",
+        "type": "ContentType",
+        "createdAt": "2022-11-02T06:25:54.557Z",
+        "updatedAt": "2022-11-15T06:16:15.395Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "revision": 18
+      },
+      "displayField": "title",
+      "name": "Index - 2 - About",
+      "description": "span, heading and paragraph for the About section of the landing page, also the image slider that holds 800 x 500 images",
+      "fields": [
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "location",
+          "name": "Location",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "span",
+          "name": "Span",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "heading",
+          "name": "Heading",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "topParagraph",
+          "name": "Top Paragraph",
+          "type": "RichText",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "bottomParagraph",
+          "name": "Bottom Paragraph",
+          "type": "RichText",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "cloudinaryImage",
+          "name": "Cloudinary Image",
+          "type": "Object",
+          "localized": false,
+          "required": false,
+          "disabled": false,
+          "omitted": false
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "2H84nVYojA0XUIXkmWC0EP",
+        "type": "Entry",
+        "createdAt": "2022-11-03T00:43:53.904Z",
+        "updatedAt": "2023-01-01T21:48:43.834Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 6,
+        "revision": 3,
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "testimonials"
+          }
+        }
+      },
+      "fields": {
+        "location": {
+          "en-US": "testimonials"
+        },
+        "fullName": {
+          "en-US": "Homeowner"
+        },
+        "position": {
+          "en-US": "Milton, Ontario"
+        },
+        "description": {
+          "en-US": "Fabulous! Marilyn has provided great service… with our original blinds and then with replacements 15 years later! I had an issue and she took care of it personally. I really appreciated her help."
+        }
+      }
+    },
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "2TlQQ81SFHfgDpwatcSrp0",
+        "type": "Entry",
+        "createdAt": "2022-11-02T07:33:55.980Z",
+        "updatedAt": "2023-03-12T01:00:24.284Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 170,
+        "revision": 52,
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "about"
+          }
+        }
+      },
+      "fields": {
+        "title": {
+          "en-US": "Index - About"
+        },
+        "location": {
+          "en-US": "about"
+        },
+        "span": {
+          "en-US": "We Are Leading Experts"
+        },
+        "heading": {
+          "en-US": "Sewing Custom Drapery & Installing Premium Window Coverings"
+        },
+        "topParagraph": {
+          "en-US": {
+            "data": {},
+            "content": [
+              {
+                "data": {},
+                "content": [
+                  {
+                    "data": {},
+                    "marks": [],
+                    "value": "We specialize in creating high-end window coverings, blinds, pillows, and custom furnishings with couture-level attention to detail and quality. \n",
+                    "nodeType": "text"
+                  }
+                ],
+                "nodeType": "paragraph"
+              }
+            ],
+            "nodeType": "document"
+          }
+        },
+        "bottomParagraph": {
+          "en-US": {
+            "data": {},
+            "content": [
+              {
+                "data": {},
+                "content": [
+                  {
+                    "data": {},
+                    "marks": [],
+                    "value": "Our clients return to us time and again for the exceptional craftsmanship and the detail-oriented designs that we deliver.\n\n",
+                    "nodeType": "text"
+                  }
+                ],
+                "nodeType": "paragraph"
+              }
+            ],
+            "nodeType": "document"
+          }
+        },
+        "cloudinaryImage": {
+          "en-US": [
+            {
+              "url": "http://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,h_500,q_auto,w_800/f_auto/q_auto/v1678571453/marilyns-windows/index/pexels-cottonbro-studio-4614127-min_jd6fc2.webp",
+              "tags": [],
+              "type": "upload",
+              "bytes": 391474,
+              "width": 2332,
+              "format": "jpg",
+              "height": 1556,
+              "version": 1678571453,
+              "duration": null,
+              "metadata": [],
+              "context": {
+                "custom": {
+                  "alt": "A horizontal accessory hook in a sewing workroom, holding various sewing materials such as piping and rolls of velcro. The blurred background suggests a busy environment, while the focus on the hook and its contents suggests organization and attention to detail. These materials are used to create custom drapery and window treatments.",
+                  "caption": "Organized Sewing Supplies for Custom Drapery",
+                  "dataPin": "A horizontal accessory hook. The hook is used to organize and hold various sewing materials, including piping and rolls of velcro, which are necessary for creating custom drapery and window treatments. The blurred background adds a sense of activity and motion to the image, while the focus on the hook and its contents highlights the importance of organization and attention to detail in sewing projects."
+                }
+              },
+              "public_id": "marilyns-windows/index/pexels-cottonbro-studio-4614127-min_jd6fc2",
+              "created_at": "2023-03-11T21:50:53Z",
+              "secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,h_500,q_auto,w_800/f_auto/q_auto/v1678571453/marilyns-windows/index/pexels-cottonbro-studio-4614127-min_jd6fc2.webp",
+              "resource_type": "image",
+              "original_url": "http://res.cloudinary.com/ryan-pilar/image/upload/v1678571453/marilyns-windows/index/pexels-cottonbro-studio-4614127-min_jd6fc2.jpg",
+              "original_secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/v1678571453/marilyns-windows/index/pexels-cottonbro-studio-4614127-min_jd6fc2.jpg",
+              "raw_transformation": "c_fill,g_auto,h_500,q_auto,w_800/f_auto/q_auto"
+            },
+            {
+              "url": "http://res.cloudinary.com/ryan-pilar/image/upload/f_auto/q_auto/v1667175135/marilyns-windows/misc/workroom-misc_wo83id.jpg",
+              "tags": null,
+              "type": "upload",
+              "bytes": 76463,
+              "width": 800,
+              "format": "jpg",
+              "height": 500,
+              "context": {
+                "custom": {
+                  "alt": "spools of thread",
+                  "caption": "spools of thread",
+                  "dataPin": "spools of thread"
+                }
+              },
+              "version": 1667175135,
+              "duration": null,
+              "metadata": {},
+              "public_id": "marilyns-windows/misc/workroom-misc_wo83id",
+              "created_at": "2022-10-31T00:12:15Z",
+              "secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/f_auto/q_auto/v1667175135/marilyns-windows/misc/workroom-misc_wo83id.jpg",
+              "original_url": "http://res.cloudinary.com/ryan-pilar/image/upload/v1667175135/marilyns-windows/misc/workroom-misc_wo83id.jpg",
+              "resource_type": "image",
+              "raw_transformation": "f_auto/q_auto",
+              "original_secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/v1667175135/marilyns-windows/misc/workroom-misc_wo83id.jpg"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "36M72zZ0YwAoRCoZkzrcKg",
+        "type": "Entry",
+        "createdAt": "2023-03-11T21:25:24.750Z",
+        "updatedAt": "2023-03-12T01:00:42.324Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 14,
+        "revision": 5,
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "about22"
+          }
+        }
+      },
+      "fields": {
+        "title": {
+          "en-US": "Index - 2 - About22"
+        },
+        "location": {
+          "en-US": "about"
+        },
+        "span": {
+          "en-US": "MILTON & SURROUNDING AREAS"
+        },
+        "heading": {
+          "en-US": "HANDCRAFTED WINDOW TREATMENTS FOR HOMES & BUSINESSES"
+        },
+        "topParagraph": {
+          "en-US": {
+            "data": {},
+            "content": [
+              {
+                "data": {},
+                "content": [
+                  {
+                    "data": {},
+                    "marks": [],
+                    "value": "For many years, we have been expertly creating custom window treatments for homes and businesses across Oakville, Burlington, Mississauga, Georgetown, Milton and surrounding areas, bringing a touch of elegance to every space we serve.\n\n",
+                    "nodeType": "text"
+                  }
+                ],
+                "nodeType": "paragraph"
+              }
+            ],
+            "nodeType": "document"
+          }
+        },
+        "cloudinaryImage": {
+          "en-US": [
+            {
+              "url": "http://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,h_500,q_auto,w_800/f_auto/q_auto/v1678571454/marilyns-windows/index/pexels-cottonbro-studio-4614237-min_nzlctl.webp",
+              "tags": [],
+              "type": "upload",
+              "bytes": 919890,
+              "width": 3500,
+              "format": "jpg",
+              "height": 2186,
+              "version": 1678571454,
+              "duration": null,
+              "metadata": [],
+              "context": {
+                "custom": {
+                  "alt": "A close-up abstract photo of a sewing machine in a sewing workroom. The blurred background suggests a busy environment, while the sewing machine stands out in focus, indicating its importance in the space. The machine is being used to sew custom drapery, and you can see the fabric being fed through the machine's needle.",
+                  "caption": "Drapery in the Making",
+                  "dataPin": "This abstract photo captures the essence of a busy sewing workroom, with a focus on the sewing machine used to create custom drapery. The blurred background adds a sense of motion and activity to the image, while the machine itself is shown in detail as it works its magic on the fabric. This pin is perfect for anyone interested in sewing, custom drapery, or DIY home decor projects."
+                }
+              },
+              "public_id": "marilyns-windows/index/pexels-cottonbro-studio-4614237-min_nzlctl",
+              "created_at": "2023-03-11T21:50:54Z",
+              "secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,h_500,q_auto,w_800/f_auto/q_auto/v1678571454/marilyns-windows/index/pexels-cottonbro-studio-4614237-min_nzlctl.webp",
+              "resource_type": "image",
+              "original_url": "http://res.cloudinary.com/ryan-pilar/image/upload/v1678571454/marilyns-windows/index/pexels-cottonbro-studio-4614237-min_nzlctl.jpg",
+              "original_secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/v1678571454/marilyns-windows/index/pexels-cottonbro-studio-4614237-min_nzlctl.jpg",
+              "raw_transformation": "c_fill,g_auto,h_500,q_auto,w_800/f_auto/q_auto"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "3Us7Hqt6FKhbF8pf1rMzAk",
+        "type": "Entry",
+        "createdAt": "2022-11-03T00:42:09.823Z",
+        "updatedAt": "2022-11-03T05:19:56.545Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 4,
+        "revision": 2,
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "testimonials"
+          }
+        }
+      },
+      "fields": {
+        "location": {
+          "en-US": "testimonials"
+        },
+        "fullName": {
+          "en-US": "Brenda"
+        },
+        "position": {
+          "en-US": "Acton, Ontario"
+        },
+        "description": {
+          "en-US": "Many Project Locations Over Many Years... Whether a small project of one room to the largest of a 7,000 Sq ft new build, always, above and beyond service, quality and professionalism, service like no other. Very Refreshing working with Marilyn."
+        }
+      }
+    },
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "54nxfsIaEnZKuYtZRBZrQY",
+        "type": "Entry",
+        "createdAt": "2022-11-03T00:44:08.174Z",
+        "updatedAt": "2023-01-01T21:47:48.089Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 7,
+        "revision": 3,
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "testimonials"
+          }
+        }
+      },
+      "fields": {
+        "location": {
+          "en-US": "testimonials"
+        },
+        "fullName": {
+          "en-US": "GUNDING & HANS LLP"
+        },
+        "position": {
+          "en-US": "Barristers & Solicitors"
+        },
+        "description": {
+          "en-US": "The difference in the quality is extreme. Finally, when you can have warranties and worry-free assistance years after you have ordered the product, it is remarkable and reaffirming as to why the investment is so worthwhile."
+        }
+      }
+    },
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "5neIU0xTITAO88Jbp0Vp5P",
+        "type": "Entry",
+        "createdAt": "2022-11-02T09:14:54.432Z",
+        "updatedAt": "2023-02-07T20:36:37.966Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 74,
+        "revision": 29,
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "services"
+          }
+        }
+      },
+      "fields": {
+        "title": {
+          "en-US": "Index - Services"
+        },
+        "location": {
+          "en-US": "services"
+        },
+        "backgroundImage": {
+          "en-US": [
+            {
+              "url": "http://res.cloudinary.com/ryan-pilar/image/upload/f_auto/q_auto/v1667358106/marilyns-windows/backgrounds-banners/fabric-bolts_pukzuj.jpg",
+              "tags": [],
+              "type": "upload",
+              "bytes": 502658,
+              "width": 3025,
+              "format": "jpg",
+              "height": 1519,
+              "version": 1667358106,
+              "duration": null,
+              "metadata": [],
+              "context": {
+                "custom": {
+                  "alt": "work table full of fabric samples",
+                  "caption": "work table full of fabric samples",
+                  "dataPin": "PINTEREST PINTEREST PINTEREST the amazing description of the kitchen drapes and including all relevent key words PINTEREST PINTEREST"
+                }
+              },
+              "public_id": "marilyns-windows/backgrounds-banners/fabric-bolts_pukzuj",
+              "created_at": "2022-11-02T03:01:46Z",
+              "secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/f_auto/q_auto/v1667358106/marilyns-windows/backgrounds-banners/fabric-bolts_pukzuj.jpg",
+              "resource_type": "image",
+              "original_url": "http://res.cloudinary.com/ryan-pilar/image/upload/v1667358106/marilyns-windows/backgrounds-banners/fabric-bolts_pukzuj.jpg",
+              "original_secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/v1667358106/marilyns-windows/backgrounds-banners/fabric-bolts_pukzuj.jpg",
+              "raw_transformation": "f_auto/q_auto"
+            },
+            {
+              "url": "http://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,q_auto,w_2000/f_auto/q_auto/v1675802078/marilyns-windows/headers/Marilyn-1-min_crop.webp",
+              "tags": [],
+              "type": "upload",
+              "bytes": 517955,
+              "width": 2569,
+              "format": "jpg",
+              "height": 1541,
+              "version": 1675802078,
+              "duration": null,
+              "metadata": [],
+              "context": {
+                "custom": {
+                  "alt": "t",
+                  "caption": "t",
+                  "dataPin": "t"
+                }
+              },
+              "public_id": "marilyns-windows/headers/Marilyn-1-min_crop",
+              "created_at": "2023-02-07T20:34:38Z",
+              "secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,q_auto,w_2000/f_auto/q_auto/v1675802078/marilyns-windows/headers/Marilyn-1-min_crop.webp",
+              "resource_type": "image",
+              "original_url": "http://res.cloudinary.com/ryan-pilar/image/upload/v1675802078/marilyns-windows/headers/Marilyn-1-min_crop.jpg",
+              "original_secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/v1675802078/marilyns-windows/headers/Marilyn-1-min_crop.jpg",
+              "raw_transformation": "c_fill,g_auto,q_auto,w_2000/f_auto/q_auto"
+            },
+            {
+              "url": "http://res.cloudinary.com/ryan-pilar/image/upload/c_fill,q_auto,w_2000/f_auto/q_auto/v1675801875/marilyns-windows/headers/Marilyn-4-min_crop.webp",
+              "tags": [],
+              "type": "upload",
+              "bytes": 105652,
+              "width": 1257,
+              "format": "jpg",
+              "height": 752,
+              "version": 1675801875,
+              "duration": null,
+              "metadata": [],
+              "context": {
+                "custom": {
+                  "alt": "t",
+                  "caption": "tt",
+                  "dataPin": "t"
+                }
+              },
+              "public_id": "marilyns-windows/headers/Marilyn-4-min_crop",
+              "created_at": "2023-02-07T20:31:15Z",
+              "secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,q_auto,w_2000/f_auto/q_auto/v1675801875/marilyns-windows/headers/Marilyn-4-min_crop.webp",
+              "resource_type": "image",
+              "original_url": "http://res.cloudinary.com/ryan-pilar/image/upload/v1675801875/marilyns-windows/headers/Marilyn-4-min_crop.jpg",
+              "original_secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/v1675801875/marilyns-windows/headers/Marilyn-4-min_crop.jpg",
+              "raw_transformation": "c_fill,q_auto,w_2000/f_auto/q_auto"
+            },
+            {
+              "url": "http://res.cloudinary.com/ryan-pilar/image/upload/c_fill,q_auto,w_2000/f_auto/q_auto/v1675763471/marilyns-windows/gallery/Marilyn-4-min_crop.webp",
+              "tags": [],
+              "type": "upload",
+              "bytes": 611536,
+              "width": 3147,
+              "format": "jpg",
+              "height": 1891,
+              "version": 1675763471,
+              "duration": null,
+              "metadata": [],
+              "context": {
+                "custom": {
+                  "alt": "Hardwired, motorized, sheer weave blinds. Thin pinstriped cotton drape that can be pulled across on the decorator rod.",
+                  "caption": "Grand Living Room with Motorized Drapery",
+                  "dataPin": "Hardwired, motorized, sheer weave blinds. Thin pinstriped cotton drape that can be pulled across on the decorator rod."
+                }
+              },
+              "public_id": "marilyns-windows/gallery/Marilyn-4-min_crop",
+              "created_at": "2023-02-07T09:51:11Z",
+              "secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,q_auto,w_2000/f_auto/q_auto/v1675763471/marilyns-windows/gallery/Marilyn-4-min_crop.webp",
+              "resource_type": "image",
+              "original_url": "http://res.cloudinary.com/ryan-pilar/image/upload/v1675763471/marilyns-windows/gallery/Marilyn-4-min_crop.jpg",
+              "original_secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/v1675763471/marilyns-windows/gallery/Marilyn-4-min_crop.jpg",
+              "raw_transformation": "c_fill,q_auto,w_2000/f_auto/q_auto"
+            },
+            {
+              "url": "http://res.cloudinary.com/ryan-pilar/image/upload/c_scale,q_auto,w_2000/f_auto/q_auto/v1675763927/marilyns-windows/gallery/Marilyn-19-min_crop.webp",
+              "tags": [],
+              "type": "upload",
+              "bytes": 692539,
+              "width": 3021,
+              "format": "jpg",
+              "height": 1813,
+              "version": 1675763927,
+              "duration": null,
+              "metadata": [],
+              "context": {
+                "custom": {
+                  "alt": "Bedroom with embroidered taffeta and blackout drapes",
+                  "caption": "Bedroom with embroidered taffeta and blackout drapes",
+                  "dataPin": "Bedroom with embroidered taffeta and blackout drapes"
+                }
+              },
+              "public_id": "marilyns-windows/gallery/Marilyn-19-min_crop",
+              "created_at": "2023-02-07T09:58:47Z",
+              "secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/c_scale,q_auto,w_2000/f_auto/q_auto/v1675763927/marilyns-windows/gallery/Marilyn-19-min_crop.webp",
+              "resource_type": "image",
+              "original_url": "http://res.cloudinary.com/ryan-pilar/image/upload/v1675763927/marilyns-windows/gallery/Marilyn-19-min_crop.jpg",
+              "original_secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/v1675763927/marilyns-windows/gallery/Marilyn-19-min_crop.jpg",
+              "raw_transformation": "c_scale,q_auto,w_2000/f_auto/q_auto"
+            },
+            {
+              "url": "http://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,h_1200,q_auto,w_2000/f_auto/q_auto/v1667175135/marilyns-windows/misc/workroom-misc_wo83id.webp",
+              "tags": [],
+              "type": "upload",
+              "bytes": 76463,
+              "width": 800,
+              "format": "jpg",
+              "height": 500,
+              "version": 1667175135,
+              "duration": null,
+              "metadata": [],
+              "context": {
+                "custom": {
+                  "alt": "spools of thread",
+                  "caption": "spools of thread",
+                  "dataPin": "spools of thread"
+                }
+              },
+              "public_id": "marilyns-windows/misc/workroom-misc_wo83id",
+              "created_at": "2022-10-31T00:12:15Z",
+              "secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,h_1200,q_auto,w_2000/f_auto/q_auto/v1667175135/marilyns-windows/misc/workroom-misc_wo83id.webp",
+              "resource_type": "image",
+              "original_url": "http://res.cloudinary.com/ryan-pilar/image/upload/v1667175135/marilyns-windows/misc/workroom-misc_wo83id.jpg",
+              "original_secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/v1667175135/marilyns-windows/misc/workroom-misc_wo83id.jpg",
+              "raw_transformation": "c_fill,g_auto,h_1200,q_auto,w_2000/f_auto/q_auto"
+            },
+            {
+              "url": "http://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,h_1200,q_auto,w_2000/f_auto/q_auto/v1672163457/marilyns-windows/misc/20210910_112212_uvmsoa.webp",
+              "tags": [],
+              "type": "upload",
+              "bytes": 3400413,
+              "width": 4032,
+              "format": "jpg",
+              "height": 3024,
+              "version": 1672163457,
+              "duration": null,
+              "metadata": [],
+              "context": {
+                "custom": {
+                  "alt": "r",
+                  "caption": "r",
+                  "dataPin": "r"
+                }
+              },
+              "public_id": "marilyns-windows/misc/20210910_112212_uvmsoa",
+              "created_at": "2022-12-27T17:50:57Z",
+              "secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,h_1200,q_auto,w_2000/f_auto/q_auto/v1672163457/marilyns-windows/misc/20210910_112212_uvmsoa.webp",
+              "resource_type": "image",
+              "original_url": "http://res.cloudinary.com/ryan-pilar/image/upload/v1672163457/marilyns-windows/misc/20210910_112212_uvmsoa.jpg",
+              "original_secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/v1672163457/marilyns-windows/misc/20210910_112212_uvmsoa.jpg",
+              "raw_transformation": "c_fill,g_auto,h_1200,q_auto,w_2000/f_auto/q_auto"
+            },
+            {
+              "url": "http://res.cloudinary.com/ryan-pilar/image/upload/a_hflip,c_fill,g_auto,h_1200,q_auto,w_2000/f_auto/q_auto/v1673158723/marilyns-windows/backgrounds-banners/20211122_104859_rguyfu.webp",
+              "tags": [],
+              "type": "upload",
+              "bytes": 3140256,
+              "width": 3024,
+              "format": "jpg",
+              "height": 4032,
+              "version": 1673158723,
+              "duration": null,
+              "metadata": [],
+              "context": {
+                "custom": {
+                  "alt": "test",
+                  "caption": "test",
+                  "dataPin": "test"
+                }
+              },
+              "public_id": "marilyns-windows/backgrounds-banners/20211122_104859_rguyfu",
+              "created_at": "2023-01-08T06:18:43Z",
+              "secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/a_hflip,c_fill,g_auto,h_1200,q_auto,w_2000/f_auto/q_auto/v1673158723/marilyns-windows/backgrounds-banners/20211122_104859_rguyfu.webp",
+              "resource_type": "image",
+              "original_url": "http://res.cloudinary.com/ryan-pilar/image/upload/v1673158723/marilyns-windows/backgrounds-banners/20211122_104859_rguyfu.jpg",
+              "original_secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/v1673158723/marilyns-windows/backgrounds-banners/20211122_104859_rguyfu.jpg",
+              "raw_transformation": "a_hflip,c_fill,g_auto,h_1200,q_auto,w_2000/f_auto/q_auto"
+            }
+          ]
+        },
+        "cloudinaryImage": {
+          "en-US": [
+            {
+              "url": "http://res.cloudinary.com/ryan-pilar/image/upload/f_auto/q_auto/v1667380672/marilyns-windows/gallery/sewing-machine-hands_hevjxn.png",
+              "tags": [],
+              "type": "upload",
+              "bytes": 148351,
+              "width": 466,
+              "format": "png",
+              "height": 700,
+              "context": {
+                "custom": {
+                  "alt": "sewing machine handssewing machine handssewing machine handssewing machine handssewing machine hands",
+                  "caption": "sewing machine hands",
+                  "dataPin": "PINTEREST PINTEREST PINTEREST the amazing description of the kitchen drapes and including all relevent key words PINTEREST PINTEREST"
+                }
+              },
+              "version": 1667380672,
+              "duration": null,
+              "metadata": [],
+              "public_id": "marilyns-windows/gallery/sewing-machine-hands_hevjxn",
+              "created_at": "2022-11-02T09:17:52Z",
+              "secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/f_auto/q_auto/v1667380672/marilyns-windows/gallery/sewing-machine-hands_hevjxn.png",
+              "original_url": "http://res.cloudinary.com/ryan-pilar/image/upload/v1667380672/marilyns-windows/gallery/sewing-machine-hands_hevjxn.png",
+              "resource_type": "image",
+              "raw_transformation": "f_auto/q_auto",
+              "original_secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/v1667380672/marilyns-windows/gallery/sewing-machine-hands_hevjxn.png"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "5tSkK5sxa0Qq7UgJlR6up5",
+        "type": "Entry",
+        "createdAt": "2022-11-03T00:42:32.816Z",
+        "updatedAt": "2022-11-03T05:18:24.274Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 5,
+        "revision": 2,
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "testimonials"
+          }
+        }
+      },
+      "fields": {
+        "location": {
+          "en-US": "testimonials"
+        },
+        "fullName": {
+          "en-US": "Ellen Hughes"
+        },
+        "position": {
+          "en-US": "Milton, Ontario"
+        },
+        "description": {
+          "en-US": "We were first introduced to Marilyn’s Windows & Interiors years ago and they have been our go-to even since. Marilyn & her team will not disappoint."
+        }
+      }
+    },
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "6Can6IvcRPapgK15GDIbF",
+        "type": "Entry",
+        "createdAt": "2022-11-03T00:44:27.318Z",
+        "updatedAt": "2022-11-03T05:17:32.863Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 5,
+        "revision": 2,
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "testimonials"
+          }
+        }
+      },
+      "fields": {
+        "location": {
+          "en-US": "testimonials"
+        },
+        "fullName": {
+          "en-US": "Stephen Burke"
+        },
+        "position": {
+          "en-US": "Key Account Executive"
+        },
+        "description": {
+          "en-US": "It was a pleasure working with her. Though our install was 6 years ago, she continues to serve, long after the sale was made. I would not hesitate to work with her again, or recommend her to others, who are looking for the best quality window treatments."
+        }
+      }
+    },
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "6dM6m2HppNc74SQkfRjRnf",
+        "type": "Entry",
+        "createdAt": "2022-11-03T05:35:34.860Z",
+        "updatedAt": "2022-11-15T03:55:54.597Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 10,
+        "revision": 4,
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "background"
+          }
+        }
+      },
+      "fields": {
+        "title": {
+          "en-US": "light grey spots"
+        },
+        "location": {
+          "en-US": "background"
+        },
+        "cloudinaryImage": {
+          "en-US": [
+            {
+              "url": "http://res.cloudinary.com/ryan-pilar/image/upload/f_auto/q_auto/v1667453602/marilyns-windows/backgrounds-banners/ptn-1_cvy1fm.png",
+              "tags": [],
+              "type": "upload",
+              "bytes": 1792,
+              "width": 265,
+              "format": "png",
+              "height": 259,
+              "version": 1667453602,
+              "duration": null,
+              "metadata": [],
+              "public_id": "marilyns-windows/backgrounds-banners/ptn-1_cvy1fm",
+              "created_at": "2022-11-03T05:33:22Z",
+              "secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/f_auto/q_auto/v1667453602/marilyns-windows/backgrounds-banners/ptn-1_cvy1fm.png",
+              "resource_type": "image",
+              "original_url": "http://res.cloudinary.com/ryan-pilar/image/upload/v1667453602/marilyns-windows/backgrounds-banners/ptn-1_cvy1fm.png",
+              "original_secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/v1667453602/marilyns-windows/backgrounds-banners/ptn-1_cvy1fm.png",
+              "raw_transformation": "f_auto/q_auto"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "BT7vlRnJwyzL0rOXyrWnj",
+        "type": "Entry",
+        "createdAt": "2022-11-02T18:27:23.030Z",
+        "updatedAt": "2022-11-15T03:54:19.042Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 23,
+        "revision": 6,
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "statistics"
+          }
+        }
+      },
+      "fields": {
+        "title": {
+          "en-US": "Index - Statistics"
+        },
+        "location": {
+          "en-US": "statistics"
+        },
+        "span": {
+          "en-US": "exquisitely "
+        },
+        "heading": {
+          "en-US": "handcrafted drapery"
+        },
+        "paragraph": {
+          "en-US": "Our window dressings and bedding are custom designed to bring your vision to life."
+        },
+        "backgroundImage": {
+          "en-US": [
+            {
+              "url": "http://res.cloudinary.com/ryan-pilar/image/upload/f_auto/q_auto/v1667358105/marilyns-windows/backgrounds-banners/spools-of-thread_m8gphm.jpg",
+              "tags": [],
+              "type": "upload",
+              "bytes": 282278,
+              "width": 2000,
+              "format": "jpg",
+              "height": 1200,
+              "version": 1667358105,
+              "duration": null,
+              "metadata": [],
+              "context": {
+                "custom": {
+                  "alt": "''",
+                  "caption": "many spools of thread for sewing"
+                }
+              },
+              "public_id": "marilyns-windows/backgrounds-banners/spools-of-thread_m8gphm",
+              "created_at": "2022-11-02T03:01:45Z",
+              "secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/f_auto/q_auto/v1667358105/marilyns-windows/backgrounds-banners/spools-of-thread_m8gphm.jpg",
+              "resource_type": "image",
+              "original_url": "http://res.cloudinary.com/ryan-pilar/image/upload/v1667358105/marilyns-windows/backgrounds-banners/spools-of-thread_m8gphm.jpg",
+              "original_secure_url": "https://res.cloudinary.com/ryan-pilar/image/upload/v1667358105/marilyns-windows/backgrounds-banners/spools-of-thread_m8gphm.jpg",
+              "raw_transformation": "f_auto/q_auto"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "EkoyUd2EON4NKoUSTAI6S",
+        "type": "Entry",
+        "createdAt": "2022-11-03T00:41:28.624Z",
+        "updatedAt": "2022-11-03T05:20:03.801Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 4,
+        "revision": 2,
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "testimonials"
+          }
+        }
+      },
+      "fields": {
+        "location": {
+          "en-US": "testimonials"
+        },
+        "fullName": {
+          "en-US": "Homeowner"
+        },
+        "position": {
+          "en-US": "Ogoko, Ontario"
+        },
+        "description": {
+          "en-US": "Drapes For The Main Room In The Cottage. Gorgeous drapes that were installed into a very difficult spot. I was extremely impressed with how well the drapes functioned and how beautiful they looked. Marilyn and her installer did an amazing job."
+        }
+      }
+    },
+    {
+      "metadata": {
+        "tags": [],
+        "concepts": []
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "6puvtv0bf6bf"
+          }
+        },
+        "id": "yMpmcIjp2nHMMYJjWB6RS",
+        "type": "Entry",
+        "createdAt": "2022-11-03T00:42:57.874Z",
+        "updatedAt": "2022-11-03T05:18:02.572Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 4,
+        "revision": 2,
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "testimonials"
+          }
+        }
+      },
+      "fields": {
+        "location": {
+          "en-US": "testimonials"
+        },
+        "fullName": {
+          "en-US": "Clara Bella"
+        },
+        "position": {
+          "en-US": "Vaughn, Ontario"
+        },
+        "description": {
+          "en-US": "Marilyn’s service is extremely responsive, tailored and efficient. Everything was delivered and installed as anticipated with timing - if not a bit earlier even. Definitely recommend!"
+        }
+      }
+    }
+  ]
+}
