@@ -38,10 +38,12 @@ export function responsivePhoto({ src, width, height }, sizes, maxWidth) {
   return { src, width, height, ...responsiveSource({ src, width }, sizes, maxWidth) };
 }
 
-export const buildResponsiveCloudinarySrcSet = (url, widths) =>
-  widths
-    .map(
-      (width) =>
-        `${limitWidth(url, width)} ${width}w`
-    )
-    .join(", ");
+// The wide rendition is cropped directly from the original. Asking c_limit
+// for a wider version of the standard crop would return the standard width.
+export function landscapePhoto({ src, width, wide }) {
+  const photo = responsiveSource({ src, width });
+  if (photo.srcSet && wide?.width > width) {
+    photo.srcSet += ", " + wide.src + " " + wide.width + "w";
+  }
+  return photo;
+}

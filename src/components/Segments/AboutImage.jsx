@@ -1,3 +1,4 @@
+import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
 import { useState } from "react";
 
 const AboutImage = ( {image} ) => {
@@ -21,14 +22,12 @@ const AboutImage = ( {image} ) => {
         >
           <div className={blackOpacity.isHover ? "" : "img-opacity"}>
             <img
-              className=""
-              src={image.src}
+              {...responsivePhoto(image, "(min-width: 1200px) 515px, (min-width: 992px) 415px, (min-width: 768px) 680px, calc(100vw - 70px)")}
+              loading="lazy"
+              decoding="async"
               alt={image.alt}
               data-pin-description={image.dataPin}
               data-caption={image.caption}
-
-              width={image.width}
-              height={image.height}
             />
           </div>
         </div>

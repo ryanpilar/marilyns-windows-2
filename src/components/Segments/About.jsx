@@ -1,9 +1,7 @@
 import { NavLink } from "react-router-dom";
 
 import { homeAbout } from "../../content/homeContent";
-import { buildResponsiveCloudinarySrcSet } from "../../utils/responsiveCloudinaryImage";
-
-const ABOUT_IMAGE_WIDTHS = [400, 600, 640, 800];
+import HomeAboutPhoto from "./HomeAboutPhoto";
 
 const About = () => {
   const { image } = homeAbout;
@@ -45,23 +43,7 @@ const About = () => {
                 className="m-carousel-1 m-l50 mod add-box-shadow2"
                 style={{ background: "white", padding: "5px" }}
               >
-                <div className="ow-img wt-img-effect zoom-slow home-about-static-image">
-                  <img
-                    src={image.src}
-                    srcSet={buildResponsiveCloudinarySrcSet(
-                      image.src,
-                      ABOUT_IMAGE_WIDTHS
-                    )}
-                    sizes="(min-width: 1200px) 615px, (min-width: 992px) 50vw, (min-width: 768px) 55vw, calc(100vw - 30px)"
-                    alt={image.alt}
-                    data-pin-description={image.dataPin}
-                    data-caption={image.caption}
-                    loading="lazy"
-                    decoding="async"
-                    width={image.width}
-                    height={image.height}
-                  />
-                </div>
+                <HomeAboutPhoto image={image} />
               </div>
             </div>
           </div>

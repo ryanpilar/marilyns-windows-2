@@ -1,3 +1,4 @@
+import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
 import {HashLink} from "react-router-hash-link";
 import { designProcessImages } from "../../content/services";
 
@@ -5,12 +6,10 @@ const ProcessImage = ({ image }) => (
     <img
         loading="lazy"
         decoding="async"
-        src={image.src}
+        {...responsivePhoto(image, "(min-width: 1200px) 480px, (min-width: 992px) 445px, (min-width: 768px) 710px, calc(100vw - 40px)")}
         alt={image.alt}
         data-caption={image.caption}
         data-pin-description={image.dataPin}
-        width={image.width}
-        height={image.height}
     />
 );
 
