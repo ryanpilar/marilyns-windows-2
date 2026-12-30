@@ -1,14 +1,54 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 
 import { homeServices } from "../../content/homeContent";
+import { centerCrop, limitWidth } from "../../utils/responsiveCloudinaryImage";
+
+const { src: fabric, height } = homeServices.backgroundImage;
+const fabricSizes = {
+  "--fabric-wide": `url("${fabric}")`,
+  "--fabric-desktop": `url("${limitWidth(fabric, 1920)}")`,
+  "--fabric-tablet": `url("${centerCrop(fabric, 1600, height)}")`,
+  "--fabric-mobile": `url("${centerCrop(fabric, 900, height)}")`,
+};
+
+const FabricSection = ({ children }) => {
+  const section = useRef(null);
+
+  useEffect(() => {
+    const element = section.current;
+    const reveal = () => element.removeAttribute("data-defer-background");
+    if (!window.IntersectionObserver) {
+      reveal();
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        reveal();
+        observer.disconnect();
+      }
+    }, { rootMargin: "700px 0px" });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={section}
+      id="services"
+      className="section-full p-t90 p-b50 overlay-wraper bg-top-center bg-parallax tm-facts-wrap"
+      data-stellar-background-ratio="0.5"
+      data-defer-background=""
+      style={fabricSizes}
+    >
+      {children}
+    </div>
+  );
+};
 
 const Services = ({ showButton }) => (
-  <div
-    id="services"
-    className="section-full p-t90 p-b50 overlay-wraper bg-top-center bg-parallax tm-facts-wrap"
-    data-stellar-background-ratio="0.5"
-    style={{ backgroundImage: `url(${homeServices.backgroundImage})` }}
-  >
+  <FabricSection>
     <div className="overlay-main opacity-08 bg-black" />
     <div className="container">
       <div className="section-content">
@@ -104,7 +144,7 @@ const Services = ({ showButton }) => (
         </div>
       </div>
     </div>
-  </div>
+  </FabricSection>
 );
 
 export default Services;

@@ -33,8 +33,11 @@ export const homeAboutSecondary = {
 };
 
 export const homeServices = {
-  backgroundImage:
-    "https://res.cloudinary.com/ryan-pilar/image/upload/f_auto/q_auto/v1667358106/marilyns-windows/backgrounds-banners/fabric-bolts_pukzuj.jpg",
+  backgroundImage: {
+    src: "https://res.cloudinary.com/ryan-pilar/image/upload/f_auto/q_auto/v1667358106/marilyns-windows/backgrounds-banners/fabric-bolts_pukzuj.jpg",
+    width: 3025,
+    height: 1519,
+  },
   heading: "Services - a quick view",
   introduction: [
     "We are a Canadian workroom! Specializing in high-end blinds, shades, and shutters, and we also love to finish off rooms and spaces with custom throw pillows, cushions, and other soft furnishings.",

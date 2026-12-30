@@ -555,3 +555,24 @@ code {
 }
 
 html { scroll-padding-top: 100px; }
+
+/* Preserve the existing parallax positioning and top/center alignment. */
+#services.tm-facts-wrap {
+  background-image: var(--fabric-desktop);
+}
+
+@media (min-width: 1921px) {
+  #services.tm-facts-wrap { background-image: var(--fabric-wide); }
+}
+
+@media (hover: none) and (max-width: 1199px) {
+  #services.tm-facts-wrap { background-image: var(--fabric-tablet); }
+}
+
+@media (hover: none) and (max-width: 767px) {
+  #services.tm-facts-wrap { background-image: var(--fabric-mobile); }
+}
+
+@media (scripting: enabled) {
+  #services.tm-facts-wrap[data-defer-background] { background-image: none; }
+}
