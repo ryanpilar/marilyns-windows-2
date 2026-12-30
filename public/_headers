@@ -33,7 +33,3 @@
 
 /assets/plugins/*
   Cache-Control: public, max-age=3600, must-revalidate
-
-# HTML and other unfingerprinted files are revalidated before reuse.
-/*
-  Cache-Control: public, max-age=0, must-revalidate

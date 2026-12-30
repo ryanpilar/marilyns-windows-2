@@ -1,3 +1,4 @@
+import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
 import React from "react";
 import { Link } from "react-router-dom";
 import { normalizeAltText } from "../../utils/contentfulText";
@@ -32,6 +33,8 @@ const BlogCard2 = ({ item, index }) => {
                 >
                   <img
                     src={item.fields.blogImages[0].secure_url}
+      {...responsivePhoto(item.fields.blogImages[0].secure_url, "(max-width: 640px) 92vw, 360px", 1000)}
+      loading="lazy" decoding="async"
                     alt={normalizeAltText(
                       item.fields.blogImages[0].context.custom.alt,
                       item.fields.title

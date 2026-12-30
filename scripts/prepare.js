@@ -1,5 +1,6 @@
 const fs = require("node:fs/promises");
 const assert = require("node:assert/strict");
+const sharp = require("sharp");
 const { createClient } = require("contentful");
 const serializeSlide = require("../generate-hero-slides");
 require("dotenv").config();
@@ -74,6 +75,24 @@ function details(entries, article) {
   });
 }
 
+async function images() {
+  const output = "src/generated/responsive";
+  await fs.mkdir(output, { recursive: true });
+  const sources = [];
+  for (const name of ["veranda", "pool-patio", "patio-corner", "covered-patio"]) {
+    const input = sharp("src/images/maxx-zip/product/maxx-zip-" + name + ".webp");
+    const { width } = await input.metadata();
+    const variants = [];
+    for (const size of [480, 800, 1200, 1600].filter(w => w < width)) {
+      const filename = name + "-" + size + ".webp";
+      await input.clone().resize(size).webp({ quality: 78 }).toFile(output + "/" + filename);
+      variants.push("require('./" + filename + "') + ' " + size + "w'");
+    }
+    sources.push(JSON.stringify(name) + ": [" + variants.join(", ") + "].join(', ')");
+  }
+  await fs.writeFile(output + "/index.js", "const responsive = {\n" + sources.join(",\n") + "\n};\nexport default responsive;\n");
+}
+
 async function prepare() {
   const client = createClient({
     space: process.env.REACT_APP_CONTENTFUL_SPACE,
@@ -109,6 +128,7 @@ async function prepare() {
       ({ fields: { title, companyWebsite, logo: logo.map(image) } })),
   };
   assert(site.slides.length && site.posts.length && site.rooms.length, "Incomplete site data");
+  await images();
   await fs.writeFile("src/generated/site.json", JSON.stringify(site));
   console.log("Prepared %d articles and %d projects", site.posts.length, site.rooms.length);
 }

@@ -1,3 +1,4 @@
+import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
 import React from "react";
 
 export const BannerBackgroundImage = ({ src }) => {
@@ -9,6 +10,7 @@ export const BannerBackgroundImage = ({ src }) => {
     <img
       className="banner-background-image"
       src={src}
+      {...responsivePhoto(src)}
       alt=""
       aria-hidden="true"
       width={1920}

@@ -1,3 +1,4 @@
+import responsive from "../../generated/responsive";
 import { Link, useLocation } from "react-router-dom";
 
 import Header3 from "../Common/Header3";
@@ -247,6 +248,8 @@ const MaxxZip = () => {
           <img
             className="maxx-zip-hero__image"
             src={heroImage}
+            srcSet={responsive["veranda"] + ", " + heroImage + " 2160w"}
+            sizes="100vw"
             alt="Covered outdoor lounge with black-framed Maxxmar roller shades beside a pool"
             width="2160"
             height="1440"
@@ -312,6 +315,8 @@ const MaxxZip = () => {
                 <figure className="maxx-zip-framed-image maxx-zip-framed-image--portrait-shift">
                   <img
                     src={poolPatioImage}
+                    srcSet={responsive["pool-patio"] + ", " + poolPatioImage + " 1981w"}
+                    sizes="(max-width: 991px) 100vw, 600px"
                     alt="Three Maxxmar exterior shades fitted around a bright covered patio"
                     width="1981"
                     height="1321"
@@ -590,6 +595,8 @@ const MaxxZip = () => {
             <figure>
               <img
                 src={cornerPatioImage}
+                srcSet={responsive["patio-corner"] + ", " + cornerPatioImage + " 1722w"}
+                sizes="(max-width: 767px) 100vw, 50vw"
                 alt="Exterior roller shade over a dining patio facing the water and mountains"
                 width="1722"
                 height="1260"
@@ -601,6 +608,8 @@ const MaxxZip = () => {
             <figure>
               <img
                 src={eveningPatioImage}
+                srcSet={responsive["covered-patio"] + ", " + eveningPatioImage + " 1728w"}
+                sizes="(max-width: 767px) 100vw, 50vw"
                 alt="Maxxmar exterior shade lowered over a poolside dining area at dusk"
                 width="1728"
                 height="1153"

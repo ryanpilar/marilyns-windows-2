@@ -26,3 +26,11 @@ export const buildResponsiveCloudinarySrcSet = (url, widths) =>
         `${buildResponsiveCloudinaryImageUrl(url, width)} ${width}w`
     )
     .join(", ");
+
+export const responsivePhoto = (url, sizes = "100vw", max = 2000) =>
+  url?.includes("res.cloudinary.com") && CLOUDINARY_VERSION_SEGMENT.test(url)
+    ? {
+        srcSet: buildResponsiveCloudinarySrcSet(url, [360, 480, 640, 800, 1000, 1280, 1600, 2000].filter(n => n <= max)),
+        sizes,
+      }
+    : {};

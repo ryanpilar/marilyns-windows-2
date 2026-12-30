@@ -1,3 +1,4 @@
+import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
 import { Link, useParams } from "react-router-dom";
 
 import EmblaCarousel from "../Common/EmblaCarousel";
@@ -181,6 +182,7 @@ const BlogPost = () => {
 
                                 <img
                                   src={item.secure_url}
+                                  {...responsivePhoto(item.secure_url, "(min-width: 1000px) 1000px, 100vw", 1000)}
                                   loading={index === 0 ? "eager" : "lazy"}
                                   alt={normalizeAltText(
                                     item?.context?.custom?.alt,

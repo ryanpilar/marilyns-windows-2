@@ -1,5 +1,6 @@
 import { useParams, NavLink } from "react-router-dom";
 import { rooms } from "../../content/published";
+import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
 import NotFound from "./NotFound";
 import SEO from "../Segments/SEO";
 import Header3 from "../Common/Header3";
@@ -68,6 +69,7 @@ const GallerySingle = () => {
                       >
                         <img
                           src={photo.secure_url}
+                          {...responsivePhoto(photo.secure_url, "(min-width: 1200px) 1170px, 100vw")}
                           fetchpriority="high"
                           alt={
                             imageData.fields.largeImage[0]?.context?.custom?.alt
