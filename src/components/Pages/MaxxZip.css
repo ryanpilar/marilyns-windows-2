@@ -749,6 +749,12 @@
   }
 }
 
+@media (min-width: 1200px) {
+  .maxx-zip-hero__content {
+    padding-top: 64px;
+  }
+}
+
 @media (max-width: 1199.98px) {
   .maxx-zip-hero__content {
     padding-left: 15px;
