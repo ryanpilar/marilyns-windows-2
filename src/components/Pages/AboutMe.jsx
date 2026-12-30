@@ -10,7 +10,7 @@ import AboutColumns from "../Segments/AboutColumns";
 import LatestProjects from "../Segments/LatestProjectsEmbla";
 import Footer from "../Common/Footer";
 import { banners } from "../../content/banners";
-import { about } from "../../content/published";
+import { aboutImages } from "../../content/about";
 import {SEO_IMAGES} from "../../content/seoImages";
 
 const AboutMe = () => {
@@ -62,7 +62,7 @@ const AboutMe = () => {
                         {/* BREADCRUMB END  */}
 
                         {/* INTRO & 1ST SET OF IMAGES START */}
-                        <About2 images={about} />
+                        <About2 images={aboutImages.intro} />
 
                         {/* 1ST COLUMNER TEXT */}
                         <AboutColumns>
@@ -168,7 +168,7 @@ const AboutMe = () => {
                         </AboutColumns>
 
                         {/* 2ND SET OF IMAGES */}
-                        {about.images2 && <AboutImages id="aboutImages2" images={about.images2}/>}
+                        <AboutImages images={aboutImages.afterBackToMyRoots} />
 
                         {/* 2ND COLUMNER TEXT */}
                         <AboutColumns>
@@ -264,9 +264,7 @@ const AboutMe = () => {
                         </AboutColumns>
 
                         {/* 3RD SET OF IMAGES */}
-                        {about.images3 && (
-                            <AboutImages id="aboutImages3" images={about.images3}/>
-                        )}
+                        <AboutImages images={aboutImages.afterFostering} />
 
                         {/* 3RD COLUMNER TEXT */}
                         <AboutColumns>

@@ -1,9 +1,7 @@
 
-import AboutImages2 from "./AboutImages2";
+import AboutImages from "./AboutImages";
 
 const About2 = ({ images }) => {
-  const hasImages = images?.images?.length;
-
   return (
     <>
       <div className="section-content ">
@@ -213,22 +211,7 @@ const About2 = ({ images }) => {
             {/* <div className="m-about m-l50 m-r50"> */}
 
             <div className="">
-              {hasImages ? (
-                <AboutImages2 images={images} id="aboutImages2" />
-              ) : (
-                <div className="row" aria-hidden="true">
-                  <div className="col-lg-6 col-md-6 col-sm-12">
-                    <div className="add-box-shadow p-a10 m-a10">
-                      <div className="skeleton skeleton-image-landscape" />
-                    </div>
-                  </div>
-                  <div className="col-lg-6 col-md-6 col-sm-12">
-                    <div className="add-box-shadow p-a10 m-a10">
-                      <div className="skeleton skeleton-image-landscape" />
-                    </div>
-                  </div>
-                </div>
-              )}
+              <AboutImages images={images} className=" " />
             </div>
 
             {/* </div> */}

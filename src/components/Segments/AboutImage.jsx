@@ -22,13 +22,13 @@ const AboutImage = ( {image} ) => {
           <div className={blackOpacity.isHover ? "" : "img-opacity"}>
             <img
               className=""
-              src={image.secure_url}
-              alt={image.context.custom.alt}
-              data-pin-description={image.context.custom.dataPin}
-              data-caption={image.context.custom.caption}
+              src={image.src}
+              alt={image.alt}
+              data-pin-description={image.dataPin}
+              data-caption={image.caption}
 
-              width={1000}
-              height={600}
+              width={image.width}
+              height={image.height}
             />
           </div>
         </div>
