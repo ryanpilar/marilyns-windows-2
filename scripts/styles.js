@@ -8,7 +8,7 @@ const esbuild = require("esbuild");
 module.exports = async function buildStyles(pages) {
   const styles = await new PurgeCSS().purge({
     content: [
-      { raw: [...pages.values()].join("\n"), extension: "html" },
+      { raw: pages.join("\n"), extension: "html" },
       "src/components/**/*.{js,jsx}",
     ],
     css: ["public/assets/css/bootstrap.min.css", "public/assets/css/style.css"],

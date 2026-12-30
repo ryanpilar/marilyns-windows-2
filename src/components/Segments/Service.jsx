@@ -47,7 +47,7 @@ const Service = () => {
                                 </div>
 
                                 <div className="col-md-6 col-sm-12">
-                                    <div className="wt-box our-story-detail" id="consultation">
+                                    <div className="wt-box our-story-detail" data-design-step="" id="consultation">
                                         <h3 className="font-24 font-weight-500 text-uppercase ">
                                             1. Book a consultation
                                         </h3>
@@ -73,7 +73,7 @@ const Service = () => {
                             {/* DRAPERY IDEAS */}
                             <div className="row p-b50">
                                 <div className="col-md-6 col-sm-12">
-                                    <div className="wt-box our-story-detail" id="ideas">
+                                    <div className="wt-box our-story-detail" data-design-step="" id="ideas">
                                         <h3 className="font-24 font-weight-500 text-uppercase ">
                                             2. Drapery Ideas, Fabric Samples and Measurements
                                         </h3>
@@ -102,7 +102,7 @@ const Service = () => {
                                 </div>
 
                                 <div className="col-md-6 col-sm-12">
-                                    <div className="wt-box our-story-detail" id="install">
+                                    <div className="wt-box our-story-detail" data-design-step="" id="install">
                                         <h3 className="font-24 font-weight-500 text-uppercase ">
                                             3. Professional Installs
                                         </h3>
@@ -119,7 +119,7 @@ const Service = () => {
                             {/* MAINTENANCE AND WARRANTY */}
                             <div className="row p-b50">
                                 <div className="col-md-6 col-sm-12 ">
-                                    <div className="wt-box our-story-detail" id="warranty">
+                                    <div className="wt-box our-story-detail" data-design-step="" id="warranty">
                                         <h3 className="font-24 font-weight-500 text-uppercase ">
                                             4. Maintenance and Warranty
                                         </h3>

@@ -1,13 +1,13 @@
 import { matchPath } from "react-router-dom";
 import articles from "../generated/blog/articles";
-import maxxZip from "../content/maxxZip.json";
+import { guides } from "../content/guides";
 import { articlePattern } from "../utils/articlePath";
 
 export const pages = [
   { name: "home", path: "/", load: () => import(/* webpackChunkName: "home" */ "./Pages/Home2") },
   { name: "about", path: "/aboutme", load: () => import(/* webpackChunkName: "about" */ "./Pages/AboutMe") },
   { name: "services", path: "/services", load: () => import(/* webpackChunkName: "services" */ "./Pages/Services") },
-  { name: "maxx-zip", path: maxxZip.path, load: () => import(/* webpackChunkName: "maxx-zip" */ "./Pages/MaxxZip") },
+  ...guides,
   { name: "contact", path: "/contact", load: () => import(/* webpackChunkName: "contact" */ "./Pages/ContactPage") },
   { name: "gallery", path: "/gallery", load: () => import(/* webpackChunkName: "gallery" */ "./Pages/Gallery22") },
   { name: "blog", path: "/blog", load: () => import(/* webpackChunkName: "blog" */ "./Pages/Blog") },

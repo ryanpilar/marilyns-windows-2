@@ -55,7 +55,7 @@ export const heroSlides = [
       width: 5897,
       height: 3932
     },
-    // Contentful stores "t" for all three fields. Preserve the existing slide fallback.
+    // The original record has "t" for all three fields. Preserve the existing slide fallback.
     alt: "Marilyn's Windows custom window treatments",
     caption: "",
     dataPin: ""

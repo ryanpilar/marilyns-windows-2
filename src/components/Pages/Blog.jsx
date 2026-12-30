@@ -1,5 +1,4 @@
 import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
-import React from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { blogEntries, blogBanner } from "../../content/published";
 import SEO from "../Segments/SEO";
@@ -7,28 +6,20 @@ import Header3 from "../Common/Header3";
 import Banner from "../Segments/Banner";
 import RelatedBlog from "../Segments/RelatedBlog";
 import Footer from "../Common/Footer";
-import { normalizeAltText } from "../../utils/contentfulText";
+import { normalizeAltText } from "../../utils/imageAlt";
 
 const Blog = () => {
   const featured = blogEntries[0];
-  const [blackOpacity, setBlackOpacity] = React.useState({
-    isHover: false,
-  });
   const featuredImage = featured.image;
 
-  const cononicalLocation = useLocation();
-
-  // Black opacity image rollover
-  const handleHover = () => {
-    setBlackOpacity({ isHover: !blackOpacity.isHover });
-  };
+  const canonicalLocation = useLocation();
 
   return (
     <>
       <SEO
         title={`Blog | Writings & Insights About Drapery and More`}
         description={`Interesting articles about window treatments and the wonderful world of drapery. Learn about industry trends, gain good advice, or read frequently asked questions.`}
-        location={ cononicalLocation.pathname }
+        location={ canonicalLocation.pathname }
         robots={'index, follow'}
         image={featuredImage.src}
         imageAlt={featuredImage.alt || featured.descriptiveTitle}
@@ -119,18 +110,8 @@ const Blog = () => {
                   <div className="">
                     <div className="blog-post blog-md date-style-1 clearfix bdr-2 bdr-gray-light m-b60 bg-gray add-box-shadow">
                       <div className="wt-post-media wt-img-effect zoom-slow">
-                        <div
-                          className={
-                            blackOpacity.isHover ? "" : "wt-img-black-bg"
-                          }
-                          onMouseEnter={handleHover}
-                          onMouseLeave={handleHover}
-                        >
-                          <div
-                            className={
-                              blackOpacity.isHover ? "" : "img-opacity"
-                            }
-                          >
+                        <div className="wt-img-black-bg">
+                          <div className="img-opacity">
                             <Link
                               to={featured.path}
                               aria-label={`Read blog post: ${featured.descriptiveTitle}`}

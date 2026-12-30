@@ -1,5 +1,6 @@
-// Build from rendered customer-facing copy so the answers and comparison tables stay aligned.
-const text = node => node.textContent.trim().replace(/\s+/g, " ");
+const { path: productPath, definition, serviceDescription } = require("../src/content/maxxZip.json");
+const compact = value => value.trim().replace(/\s+/g, " ");
+const text = node => compact(node.textContent);
 const select = (node, selector) => Array.from(node.querySelectorAll(selector));
 const bullet = (label, url) => "- [" + label + "](" + url + ")";
 
@@ -10,9 +11,20 @@ function tableMarkdown(table) {
   return rows.map(row => "| " + row.join(" | ") + " |").join("\n");
 }
 
-module.exports = function references(documents, business, origin) {
-  const productPath = "/maxx-zip-exterior-roller-shades";
+// Use published records directly. Read rich copy and tables from their rendered HTML.
+module.exports = function references(documents, { business, CANONICAL_ORIGIN: origin, projects, blogEntries, maxxZipDetails }) {
+  const { PRODUCT_SPECS_URL, popularFabrics, faqGroups } = maxxZipDetails;
   const product = documents.get(productPath);
+  const guideUrl = origin + productPath;
+  const summary = definition + " " + serviceDescription;
+  const facts = select(product, ".maxx-zip-fact-strip dt").map(term =>
+    "- **" + text(term) + "** — " + text(term.nextElementSibling));
+  const guideCopy = id => select(product.getElementById(id), "h2, h3, p:not(.maxx-zip-kicker), dt, dd")
+    .map((node, i) => {
+      if (i === 0 && node.matches("h2, h3")) return "### [" + text(node) + "](" + guideUrl + "#" + id + ")";
+      if (node.matches("h3, dt")) return "#### " + text(node);
+      return text(node);
+    });
   const services = documents.get("/services");
   const directory = [...documents].filter(([url]) => !url.includes("/", 1))
     .map(([url, doc]) => bullet(doc.title.split(" | ")[0], origin + url));
@@ -27,7 +39,11 @@ module.exports = function references(documents, business, origin) {
     "## Workroom, services and projects",
     directory.join("\n"),
   ];
-  const index = [...profile, "## Detailed reference",
+  const index = [...profile, "## Maxx-Zip outdoor shades", summary,
+    bullet("How the system works", guideUrl + "#how-it-works"),
+    bullet("Shade sizes and controls", guideUrl + "#specifications"),
+    bullet("In-home consultation and installation", guideUrl + "#consultation"),
+    "## Detailed reference",
     bullet("Consultation, product limits, common questions, installations and guides", origin + "/llms-full.txt"),
   ].join("\n\n") + "\n";
 
@@ -35,40 +51,49 @@ module.exports = function references(documents, business, origin) {
     ...profile, "## From consultation to installation",
     bullet("Service and installation process", origin + "/services#designProcess"),
     ...select(services, "#workroom-overview p").map(text),
-    ...select(services, ".our-story-detail").map(step =>
+    ...select(services, "[data-design-step]").map(step =>
       "### " + text(step.querySelector("h3")) + "\n\n" + text(step.querySelector("p"))),
     "## Ordering, timing and installation",
     bullet("Workroom questions", origin + "/services#faq"),
-    ...select(services, "#faq .wt-panel").map(row =>
-      "### " + text(row.querySelector("h3")) + "\n\n" +
-        select(row, ".acod-content li").map(text).join("\n\n")),
+    ...select(services, "#faq [aria-controls]").map(question => {
+      const answer = services.getElementById(question.getAttribute("aria-controls"));
+      return "### " + text(question) + "\n\n" + select(answer, "li").map(text).join("\n\n");
+    }),
     "## Maxxmar Maxx-Zip exterior roller shades",
-    bullet("Exterior shades and installation", origin + productPath),
-    bullet("Maxxmar specifications", product.querySelector('#specifications a[href$=".pdf"]').href),
-    "### Screen openness",
+    summary,
+    bullet("Exterior shades and installation", guideUrl),
+    bullet("Maxxmar specifications", PRODUCT_SPECS_URL),
+    facts.join("\n"),
+    ...guideCopy("applications"),
+    ...guideCopy("how-it-works"),
+    ...guideCopy("outdoor-living"),
+    ...guideCopy("fabric-openness"),
     tableMarkdown(product.querySelector("#fabrics table")),
+    ...guideCopy("fabric-options"),
     "### Sample colours and fabric codes",
-    select(product, ".maxx-zip-swatch__label").map(label =>
-      "- " + Array.from(label.children, text).join(" · ")).join("\n"),
-    "### Operating systems and sizing",
-    bullet("Sizing and mounting constraints", origin + productPath + "#specifications"),
-    ...select(product, "#specifications .maxx-zip-copy p").slice(1).map(text),
+    popularFabrics.map(({ openness, colour, code }) =>
+      "- " + [openness, colour, code].join(" · ")).join("\n"),
+    "### Controls and sizing",
+    bullet("Sizing and mounting constraints", guideUrl + "#specifications"),
+    ...select(product, "#specifications h2 ~ p").map(text),
+    ...guideCopy("sizing-example"),
+    ...guideCopy("controls"),
     tableMarkdown(product.querySelector("#specifications table")),
-    ...select(product, ".maxx-zip-spec-notes p").map(text),
-    ...select(product, "details").map(row =>
-      "### " + text(row.querySelector("summary")) + "\n\n" + text(row.querySelector("p"))),
+    ...select(product, "[data-spec-notes] p").map(text),
+    ...guideCopy("care"),
+    ...guideCopy("consultation"),
+    bullet("Maxx-Zip questions and answers", guideUrl + "#faq"),
+    ...faqGroups.flatMap(({ title, questions }) => [
+      "### " + title,
+      ...questions.map(({ question, answer }) => "#### " + question + "\n\n" + answer),
+    ]),
+    "## Completed installations",
+    ...projects.map(project =>
+      bullet(compact(project.title), origin + project.path) + " — " + compact(project.description)),
+    "## Window treatment guides",
+    // Maxx-Zip already has its own detailed section above.
+    ...blogEntries.filter(entry => entry.path !== productPath).map(entry =>
+      bullet(compact(entry.descriptiveTitle), origin + entry.path) + " — " + (entry.metaDescription || entry.blogSummary).trim()),
   ];
-  for (const [label, prefix, selector] of [
-    ["Completed installations", "/gallery/room/", ".gallery-single-description"],
-    ["Window treatment guides", "/blog/post/", 'meta[name="description"]'],
-  ]) {
-    sections.push("## " + label);
-    for (const [url, page] of documents) {
-      if (!url.startsWith(prefix)) continue;
-      const detail = page.querySelector(selector);
-      sections.push(bullet(text(page.querySelector("h1")), origin + url) + " — " +
-        (detail.content || text(detail)));
-    }
-  }
   return { index, full: sections.join("\n\n") + "\n" };
 };

@@ -1,10 +1,10 @@
-import { blogEntries, contentfulPosts } from "./published";
+import { blogEntries, posts } from "./published";
 import maxxZip from "./maxxZip.json";
 
 jest.mock("../generated/blog/index.json", () => ({
   posts: [
-    { fields: { slug: "older", dateCreated: "2022-01-01", blogImages: [{ src: "older.webp" }] } },
-    { fields: { slug: "newer", dateCreated: "2099-01-01", blogImages: [{ src: "newer.webp" }] } },
+    { slug: "older", dateCreated: "2022-01-01", images: [{ src: "older.webp" }] },
+    { slug: "newer", dateCreated: "2099-01-01", images: [{ src: "newer.webp" }] },
   ],
 }), { virtual: true });
 
@@ -17,5 +17,5 @@ test("a newer article takes over the feature while the local entry keeps its own
     "/blog/post/newer", maxxZip.path, "/blog/post/older",
   ]);
   expect(blogEntries[1].image).toMatchObject({ src: "patio.webp", alt: maxxZip.imageAlt });
-  expect(contentfulPosts.map(post => post.fields.slug)).toEqual(["older", "newer"]);
+  expect(posts.map(post => post.slug)).toEqual(["newer", "older"]);
 });

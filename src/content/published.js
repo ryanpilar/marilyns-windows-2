@@ -1,19 +1,19 @@
-import snapshot from "../generated/blog/index.json";
-import veranda from "../generated/responsive/veranda";
+import blog from "../generated/blog/index.json";
+import banners from "./blog/banners.json";
+import { guides } from "./guides";
 import { articlePath } from "../utils/articlePath";
-import maxxZip from "./maxxZip.json";
 
-export const { posts: contentfulPosts, blogBanner, articleBanner } = snapshot;
+export const { blogBanner, articleBanner } = banners;
+export const { articleSizes } = blog;
 
-// Cards link to a page's existing URL. Only Contentful articles need a generated article route.
 export const blogEntries = [
-  { ...maxxZip, image: { ...veranda, alt: maxxZip.imageAlt } },
-  ...contentfulPosts.map(({ fields }) => ({
-    path: articlePath(fields.slug),
-    title: fields.title || fields.descriptiveTitle,
-    descriptiveTitle: fields.descriptiveTitle,
-    dateCreated: fields.dateCreated,
-    blogSummary: fields.blogSummary,
-    image: fields.blogImages[0],
+  ...guides,
+  ...blog.posts.map(post => ({
+    ...post,
+    path: articlePath(post.slug),
+    image: post.images[0],
   })),
 ].sort((a, b) => Date.parse(b.dateCreated) - Date.parse(a.dateCreated));
+
+// Only Markdown entries have article bodies and need a generated post route.
+export const posts = blogEntries.filter(entry => entry.slug);

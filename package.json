@@ -3,13 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@contentful/rich-text-react-renderer": "^15.12.1",
     "@emailjs/browser": "^3.7.0",
     "@testing-library/jest-dom": "^5.14.1",
     "@testing-library/react": "^11.2.7",
     "@testing-library/user-event": "^12.8.3",
-    "contentful": "^9.2.5",
-    "dotenv": "^16.0.3",
     "embla-carousel-autoplay": "^8.6.0",
     "embla-carousel-fade": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
@@ -34,6 +31,7 @@
     "dev": "npm run generate-content && react-scripts --openssl-legacy-provider start",
     "build": "npm run generate-content && react-scripts build --stats && node scripts/render.js && npm run check-seo",
     "test": "react-scripts test",
+    "test:blog": "node --test scripts/blog.test.js",
     "generate-content": "node scripts/prepare.js",
     "check-seo": "node scripts/check-seo.js",
     "check-delivery": "node scripts/check-delivery.js",
@@ -61,6 +59,7 @@
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "esbuild": "^0.27.7",
     "jsdom": "^26.1.0",
+    "markdown-it": "^14.5.0",
     "purgecss": "^9.1.0",
     "sharp": "^0.34.5"
   }

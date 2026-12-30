@@ -1,17 +1,16 @@
 const { SitemapStream, streamToPromise } = require("sitemap");
 const { gzipSync } = require("node:zlib");
 const { writeFileSync } = require("node:fs");
-const { posts } = require("./src/generated/site.json");
 
-module.exports = async function writeSitemap(hostname, paths, projects) {
+module.exports = async function writeSitemap(hostname, paths, projects, posts) {
   const entries = new Map();
-  for (const { fields, sys } of posts) {
-    entries.set("/blog/post/" + fields.slug, {
-      lastmod: sys.updatedAt, img: fields.blogImages.map(image => ({ url: image.secure_url })),
+  for (const { path, updatedAt, images } of posts) {
+    entries.set(path, {
+      lastmod: updatedAt, img: images.map(image => ({ url: image.src })),
     });
   }
-  for (const { slug, image, updatedAt } of projects) {
-    entries.set("/gallery/room/" + slug, {
+  for (const { path, image, updatedAt } of projects) {
+    entries.set(path, {
       lastmod: updatedAt, img: [{ url: image.src }],
     });
   }

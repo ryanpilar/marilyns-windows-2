@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { blogEntries } from "../../content/published";
 import { useShuffledEntries } from "../../utils/useShuffledEntries";
-import BlogCard2 from "./BlogCard2";
+import BlogCard from "./BlogCard";
 
 import EmblaCarousel from "../Common/EmblaCarousel";
 
@@ -49,7 +49,7 @@ const RelatedBlog = ({ currentPath }) => {
                   showNavigation
                 >
                   {posts.map(item => (
-                    <BlogCard2 item={item} key={item.path} />
+                    <BlogCard item={item} key={item.path} />
                   ))}
                 </EmblaCarousel>
               </div>

@@ -1,87 +1,66 @@
-import { useState } from "react";
-import { articlePath } from "../../utils/articlePath";
+import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
 import { Link } from "react-router-dom";
-import { normalizeAltText } from "../../utils/contentfulText";
+import { normalizeAltText } from "../../utils/imageAlt";
 
-const BlogCard = ({ passItem, passIndex }) => {
-
-  const post = passItem;
-  const image = post.fields.blogImages[0];
-
-  const [blackOpacity, setBlackOpacity] = useState({
-    isHover: false,
-  });
-
-  const handleHover = () => {
-    setBlackOpacity({ isHover: !blackOpacity.isHover });
-  };
+const BlogCard = ({ item }) => {
+  const { image, path, title } = item;
+  const postTitle = item.descriptiveTitle || title;
+  const postLinkLabel = `Read blog post: ${postTitle}`;
 
   return (
-    <div>
-      <div
-        key={post.sys.id}
-        className={`masonry-item col-xl-3 col-lg-4 col-md-6 col-sm-6 m-b30`}
-      >
-        <div className="blog-post blog-masonry date-style-1">
-          <div className="wt-post-media wt-img-effect zoom-slow wt-img-black-bg">
-            <div
-              className={blackOpacity.isHover ? "" : "wt-img-black-bg"}
-              onMouseEnter={handleHover}
-              onMouseLeave={handleHover}
-            >
-              <div className={blackOpacity.isHover ? "" : "img-opacity"}>
-
-                <Link to={articlePath(post.fields.slug)}>
-                  <img
-                    src={image.src}
-                    alt={normalizeAltText(
-                      image.alt,
-                      post.fields.descriptiveTitle
-                        ? `${post.fields.descriptiveTitle} image`
-                        : "Blog post image"
-                    )}
-                    data-pin-description={image.dataPin}
-                    data-caption={image.caption}
-                    width={image.width}
-                    height={image.height}
-                  />
-                </Link>
-
-              </div>
-            </div>
-          </div>
-          <div className="wt-post-info p-a20 bg-gray text-black box-size">
-            <div className="wt-post-title ">
-              <h2 className="post-title">
-                <Link
-                  to={articlePath(post.fields.slug)}
-                  className="text-black font-16 letter-spacing-2 font-weight-600"
-                >
-                  {post.fields.descriptiveTitle}
-                </Link>
-              </h2>
-            </div>
-            <div className="wt-post-meta ">
-              <ul>
-                <li className="post-date">
-                  <strong> {post.fields.dateCreated}</strong>{" "}
-                </li>
-              </ul>
-            </div>
-            <div className="wt-post-text">
-              <p>{post.fields.blogSummary}</p>
-            </div>
+    <div className="blog-post blog-grid date-style-1 add-box-shadow m-r15">
+      <div className="wt-post-media wt-img-effect zoom-slow bg-black ">
+        <div className="wt-img-black-bg">
+          <div className="img-opacity">
             <Link
-              to={articlePath(post.fields.slug)}
-              className="site-button black radius-no text-uppercase "
+              to={path}
+              aria-label={postLinkLabel}
             >
-              <span className="font-12 letter-spacing-5"> Read Post </span>
+              <img
+                {...responsivePhoto(image, "(max-width: 640px) 92vw, 360px", 1000)}
+                loading="lazy" decoding="async"
+                alt={normalizeAltText(
+                  image.alt,
+                  title
+                    ? `${title} image`
+                    : "Blog post image"
+                )}
+              />
             </Link>
           </div>
         </div>
       </div>
+      <div className="wt-post-info p-a20 bg-gray text-black">
+        <div className="wt-post-title ">
+          <h3 className="post-title">
+            <Link
+              to={path}
+              className="text-black letter-spacing-1 font-weight-600 "
+              aria-label={postLinkLabel}
+            >
+              <span className="font-16 no-line-height">{title}</span>
+            </Link>
+          </h3>
+        </div>
+        <div className="wt-post-meta ">
+          <ul>
+            <li className="post-date">
+              <strong> {item.dateCreated}</strong>{" "}
+            </li>
+          </ul>
+        </div>
+        <div className="wt-post-text">
+          <p>{item.blogSummary}</p>
+        </div>
+        <Link
+          to={path}
+          className="site-button black radius-no text-uppercase"
+          aria-label={postLinkLabel}
+        >
+          <span className="font-12 letter-spacing-5"> Read Post </span>{" "}
+        </Link>
+      </div>
     </div>
-
   );
 };
 

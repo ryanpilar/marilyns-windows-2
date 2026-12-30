@@ -579,7 +579,7 @@ story======================================
 ======================================
 
 ======================================
-48. Contentful
+48. Blog articles
 ======================================
 
 
@@ -5007,6 +5007,12 @@ ol.list-num-count p {
 }
 .img-opacity {
   opacity: 0.65;
+}
+.blog-post .wt-post-media .wt-img-black-bg:hover {
+  background: transparent;
+}
+.blog-post .wt-post-media .wt-img-black-bg:hover > .img-opacity {
+  opacity: 1;
 }
 
 /* 10.1 image-opacity */
@@ -10035,7 +10041,7 @@ img.ril-image-current {
 }
 
 /*=========================
-48. Contentful
+48. Blog articles
 =========================*/
 .youtube-wrapper {
   margin: auto;

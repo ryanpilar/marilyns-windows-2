@@ -23,7 +23,7 @@ export const alternateImages = {
         width: 6000,
         height: 3600
       },
-      contentfulSize: { width: 5732, height: 3439 }
+      recordedSize: { width: 5732, height: 3439 }
     },
     {
       src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_scale,q_auto,w_2000/f_auto/q_auto/v1675679635/marilyns-windows/about-me/marilyn-making-pillows-2_crop.webp",
@@ -42,7 +42,7 @@ export const alternateImages = {
       original: {
         src: "https://res.cloudinary.com/ryan-pilar/image/upload/v1675678493/marilyns-windows/about-me/marilyn-making-pillows-2_crop2.jpg"
       },
-      contentfulSize: { width: 3616, height: 2170 }
+      recordedSize: { width: 3616, height: 2170 }
     },
     {
       src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,q_auto,w_2000/f_auto/q_auto/v1675678350/marilyns-windows/about-me/marilyn-making-pillows-2_crop.webp",
@@ -53,7 +53,7 @@ export const alternateImages = {
         width: 6000,
         height: 3600
       },
-      contentfulSize: { width: 4794, height: 2877 }
+      recordedSize: { width: 4794, height: 2877 }
     },
     {
       src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,h_1200,q_auto,w_2000/f_auto/q_auto/v1672099278/marilyns-windows/gallery/Marilyn-11-min_lbuigy.webp",
@@ -106,7 +106,7 @@ export const alternateImages = {
         width: 2864,
         height: 787
       },
-      contentfulSize: { width: 6000, height: 3600 }
+      recordedSize: { width: 6000, height: 3600 }
     },
     {
       src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,h_1200,q_auto,w_2000/f_auto/q_auto/v1673134672/marilyns-windows/backgrounds-banners/sewing-thread-reels_1_-min_uqhcoh.webp",

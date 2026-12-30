@@ -2,8 +2,9 @@ import { articlePath } from "../utils/articlePath";
 import articles from "../generated/blog/articles";
 import { loadPage, pages } from "./routes";
 
-// Tests can run before fetching the Contentful snapshot.
+// Tests can run before generating the local article loaders.
 jest.mock("../generated/blog/articles", () => new Map(), { virtual: true });
+jest.mock("../generated/responsive/veranda", () => ({}), { virtual: true });
 jest.mock("./Pages/BlogPost", () => () => null);
 jest.mock("./Pages/NotFound", () => () => null);
 
@@ -36,11 +37,21 @@ test("do not retry application errors", async () => {
 });
 
 test("load only the matched article, including on trailing-slash URLs", async () => {
-  const load = jest.fn().mockResolvedValue({ default: { content: [] } });
+  const load = jest.fn().mockResolvedValue({ default: { html: "<p>Test</p>" } });
   articles.set("window-seat", { name: "article-window-seat", load });
   const page = await loadPage(articlePath("window-seat") + "/");
   expect(page.chunks).toEqual(["article", "article-window-seat"]);
-  expect(page.postContent).toEqual({ content: [] });
+  expect(page.postContent).toEqual({ html: "<p>Test</p>" });
   expect((await loadPage(articlePath("missing"))).chunks).toEqual(["not-found"]);
   expect(load).toHaveBeenCalledTimes(1);
+});
+
+test("custom guides resolve through their own loader without an article bundle", async () => {
+  const guide = pages.find(page => page.name === "maxx-zip");
+  const Page = () => null;
+  jest.spyOn(guide, "load").mockResolvedValue({ default: Page });
+  const page = await loadPage(guide.path);
+  expect(page.Page).toBe(Page);
+  expect(page.chunks).toEqual([guide.name]);
+  expect(page.postContent).toBeUndefined();
 });

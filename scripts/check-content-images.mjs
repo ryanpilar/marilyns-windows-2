@@ -2,6 +2,7 @@
 // node scripts/check-content-images.mjs reading-room
 // node scripts/check-content-images.mjs              (all local collections)
 import { measureImage } from "./image-dimensions.js";
+import { readdir, readFile } from "node:fs/promises";
 import { projects } from "../src/content/gallery/index.js";
 import { aboutImages } from "../src/content/about.js";
 import { alternateImages } from "../src/content/alternateImages.js";
@@ -38,6 +39,14 @@ for (const project of projects) {
 if (slug && !checks.size) throw new Error(`Unknown project: ${slug}`);
 
 if (!slug) {
+  const blog = "src/content/blog";
+  const load = async file => JSON.parse(await readFile(blog + "/" + file, "utf8"));
+  for (const [label, photo] of Object.entries(await load("banners.json"))) add(label, photo);
+  for (const folder of await readdir(blog, { withFileTypes: true })) {
+    if (!folder.isDirectory()) continue;
+    const { images } = await load(folder.name + "/metadata.json");
+    images.forEach((photo, index) => add(folder.name + "[" + index + "]", photo));
+  }
   add("homeAbout.image", homeAbout.image);
   add("homeAboutSecondary.image", homeAboutSecondary.image);
   add("homeServices.backgroundImage", homeServices.backgroundImage);
