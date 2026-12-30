@@ -1,3 +1,4 @@
+import "./Home2.css";
 
 
 import SEO from "../Segments/SEO";

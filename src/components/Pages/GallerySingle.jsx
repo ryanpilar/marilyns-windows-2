@@ -1,3 +1,4 @@
+import "./GallerySingle.css";
 import { useParams, NavLink } from "react-router-dom";
 import { projects } from "../../content/gallery";
 import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";

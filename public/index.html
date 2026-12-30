@@ -13,20 +13,6 @@
 
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
     <link rel="dns-prefetch" href="//res.cloudinary.com" />
-    <link
-      rel="preload"
-      href="%PUBLIC_URL%/assets/fonts/google/poppins-400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="%PUBLIC_URL%/assets/fonts/hatton/Hatton-Medium.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
 
     <title>Marilyn's Windows &amp; Interiors | Custom Drapery in Milton, Ontario</title>
 
@@ -44,35 +30,36 @@
       href="%PUBLIC_URL%/assets/css/style.css"
     />
 
-    <!-- <meta http-equiv="Content-Security-Policy" 
-        content="policy definition here" /> -->
-    <noscript>
-      <style>
-        .contact-form .form-group, .contact-form button,
-        .embla-section-carousel__navigation, .hero-carousel button,
-        .navbar-toggle, .masonry-filter { display: none !important; }
-        .site-header .header-nav { display: block !important; position: static; height: auto; }
-      </style>
-    </noscript>
+    <!-- Also enabled if the initial route cannot start. -->
+    <style id="static-controls" media="(scripting: none)">
+      .contact-form .form-group, .contact-form button, .share-icon-btn,
+      .embla-section-carousel__navigation, .hero-carousel button,
+      .navbar-toggle, .submenu-toogle, .masonry-filter { display: none !important; }
+      #site-navigation {
+        display: block !important;
+        position: static;
+        width: auto !important;
+        height: auto !important;
+        max-height: none;
+      }
+      .wt-accordion .acod-body.collapse { display: block !important; visibility: visible !important; }
+    </style>
   </head>
 
   <body>
 
+    <div id="startup-error" role="alert" hidden>
+      Some features couldn't load. <button type="button">Reload page</button>
+    </div>
     <div id="root"></div>
-
-    <!-- JAVASCRIPT  FILES ========================================= -->
-    <script defer src="%PUBLIC_URL%/assets/js/jquery-1.12.4.min.js"></script>
-    <!-- JQUERY.MIN JS -->
-    <script defer src="%PUBLIC_URL%/assets/js/bootstrap.min.js"></script>
-    <!-- BOOTSTRAP.MIN JS -->
-
-
-    <script defer src="%PUBLIC_URL%/assets/js/custom.js"></script>
-    <!-- IMAGE POPUP -->
-
-    <!-- MASONRY.js loaded on the gallery route. -->
-
-    <!-- WAYPOINTS + shortcode scripts removed (unused). -->
-
+    <script>
+      // Deferred scripts run before DOMContentLoaded. If the entry script
+      // never ran, keep the same native links as a no-JavaScript visit.
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!document.getElementById("root").hasAttribute("data-started")) {
+          document.getElementById("static-controls").media = "all";
+        }
+      });
+    </script>
   </body>
 </html>

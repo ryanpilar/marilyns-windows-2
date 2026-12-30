@@ -1,0 +1,15 @@
+.contact-page-intro {
+  max-width: 900px;
+}
+
+.contact-page-intro p {
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.contact-page-intro a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

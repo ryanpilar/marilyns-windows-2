@@ -1,4 +1,5 @@
 import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
+import { articlePath } from "../../utils/articlePath";
 import React from "react";
 import { Link } from "react-router-dom";
 import { normalizeAltText } from "../../utils/contentfulText";
@@ -29,7 +30,7 @@ const BlogCard2 = ({ item, index }) => {
             >
               <div className={blackOpacity.isHover ? "" : "img-opacity"}>
                 <Link
-                  to={`/blog/post/${item.fields.slug}`}
+                  to={articlePath(item.fields.slug)}
                   aria-label={postLinkLabel}
                 >
                   <img
@@ -50,7 +51,7 @@ const BlogCard2 = ({ item, index }) => {
             <div className="wt-post-title ">
               <h3 className="post-title">
                 <Link
-                  to={`/blog/post/${item.fields.slug}`}
+                  to={articlePath(item.fields.slug)}
                   className="text-black letter-spacing-1 font-weight-600 "
                   aria-label={postLinkLabel}
                 >
@@ -70,7 +71,7 @@ const BlogCard2 = ({ item, index }) => {
               <p>{item.fields.blogSummary}</p>
             </div>
             <Link
-              to={`/blog/post/${item.fields.slug}`}
+              to={articlePath(item.fields.slug)}
               className="site-button black radius-no text-uppercase"
               aria-label={postLinkLabel}
             >

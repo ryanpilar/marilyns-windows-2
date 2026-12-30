@@ -1,7 +1,10 @@
-import React from "react";
+import { useState } from "react";
+import "./FAQ.css";
 import Icon from "../Common/Icon";
 
 const FAQ = () => {
+  const [openIndex, setOpen] = useState(null);
+  const [selected, setSelected] = useState(0);
   const faqList = [
     {
       question: "Are your drapes made in Canada",
@@ -200,77 +203,52 @@ const FAQ = () => {
                 <div className="section-content p-b0">
                   <div className="wt-accordion acc-bg-gray" id="accordion9">
                     {faqList.map((faq, index) => {
-                        if (index === 0) {
-                          return (
-                            <div className="panel wt-panel" key={index}>
-                              <div className="acod-head acc-actives">
-                                <h3 className="acod-title text-uppercase">
-                                  <a
-                                    id={`faq-toggle-${index}`}
-                                    data-toggle="collapse"
-                                    href={`#collapse${index}9`}
-                                    className="collapsed"
-                                    data-parent="#accordion9"
-                                    role="button"
-                                    aria-expanded="false"
-                                    aria-controls={`collapse${index}9`}
-                                  >
-                                    {faq.question}
-                                    <Icon name="question" className="text-orange p-l5" />
-                                    <span className="indicator">
-                                      <Icon name="plus" />
-                                    </span>
-                                  </a>
-                                </h3>
-                              </div>
-
-                              <div
-                                id={`collapse${index}9`}
-                                className="acod-body collapse"
-                                aria-labelledby={`faq-toggle-${index}`}
+                      const open = openIndex === index;
+                      return (
+                        <div className="panel wt-panel" key={index}>
+                          <div className={selected === index ? "acod-head acc-actives" : "acod-head"}>
+                            <h3 className="acod-title text-uppercase">
+                              <a
+                                id={`faq-toggle-${index}`}
+                                onClick={event => {
+                                  event.preventDefault();
+                                  setSelected(index);
+                                  setOpen(open ? null : index);
+                                }}
+                                onKeyDown={event => {
+                                  if (event.key === " ") {
+                                    event.preventDefault();
+                                    event.currentTarget.click();
+                                  }
+                                }}
+                                href={`#collapse${index}9`}
+                                className={open ? "" : "collapsed"}
+                                role="button"
+                                aria-expanded={open}
+                                aria-controls={`collapse${index}9`}
                               >
-                                <div className="acod-content p-tb15">
-                                  {faq.answer()}
-                                </div>
+                                {faq.question}
+                                <Icon name="question" className="text-orange p-l5" />
+                                <span className="indicator">
+                                  <Icon name="plus" />
+                                </span>
+                              </a>
+                            </h3>
+                          </div>
+
+                          <div
+                            id={`collapse${index}9`}
+                            className={open ? "acod-body collapse in" : "acod-body collapse"}
+                            aria-labelledby={`faq-toggle-${index}`}
+                          >
+                            <div className="faq-panel">
+                              <div className="acod-content p-tb15">
+                                {faq.answer()}
                               </div>
                             </div>
-                          );
-                        } else {
-                          return (
-                            <div className="panel wt-panel" key={index}>
-                              <div className="acod-head">
-                                <h3 className="acod-title text-uppercase">
-                                  <a
-                                    id={`faq-toggle-${index}`}
-                                    data-toggle="collapse"
-                                    href={`#collapse${index}9`}
-                                    className="collapsed"
-                                    data-parent="#accordion9"
-                                    role="button"
-                                    aria-expanded="false"
-                                    aria-controls={`collapse${index}9`}
-                                  >
-                                    {faq.question}
-                                    <Icon name="question" className="text-orange p-l5" />
-                                    <span className="indicator">
-                                      <Icon name="plus" />
-                                    </span>
-                                  </a>
-                                </h3>
-                              </div>
-
-                              <div
-                                id={`collapse${index}9`}
-                                className="acod-body collapse"
-                                aria-labelledby={`faq-toggle-${index}`}
-                              >
-                                <div className="acod-content p-tb15">
-                                  {faq.answer()}
-                                </div>
-                              </div>
-                            </div>
-                          );
-                        }
+                          </div>
+                        </div>
+                      );
                     })}
                   </div>
                 </div>

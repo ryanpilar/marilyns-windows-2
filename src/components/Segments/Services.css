@@ -1,0 +1,40 @@
+.locations-inline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.locations-inline-list li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.locations-inline-list li + li::before {
+  content: "|";
+  margin: 0 10px;
+  opacity: 0.9;
+}
+
+/* Preserve the existing parallax positioning and top/center alignment. */
+#services.tm-facts-wrap {
+  background-image: var(--fabric-desktop);
+}
+
+@media (min-width: 1921px) {
+  #services.tm-facts-wrap { background-image: var(--fabric-wide); }
+}
+
+@media (hover: none) and (max-width: 1199px) {
+  #services.tm-facts-wrap { background-image: var(--fabric-tablet); }
+}
+
+@media (hover: none) and (max-width: 767px) {
+  #services.tm-facts-wrap { background-image: var(--fabric-mobile); }
+}
+
+@media (scripting: enabled) {
+  #services.tm-facts-wrap[data-defer-background] { background-image: none; }
+}

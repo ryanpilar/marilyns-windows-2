@@ -6,7 +6,7 @@ export const BannerBackgroundImage = ({ image }) => {
     return null;
   }
 
-  return (
+  const background = (
     <img
       className="banner-background-image"
       {...responsivePhoto(image)}
@@ -15,6 +15,13 @@ export const BannerBackgroundImage = ({ image }) => {
       loading="eager"
       fetchpriority="high"
     />
+  );
+  if (!image.webp) return background;
+  return (
+    <picture>
+      <source type="image/webp" srcSet={image.webp} sizes={image.sizes} />
+      {background}
+    </picture>
   );
 };
 

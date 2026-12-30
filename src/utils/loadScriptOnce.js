@@ -18,7 +18,11 @@ const loadScriptOnce = (src) => {
     script.defer = false;
     script.setAttribute("data-load-once", src);
     script.addEventListener("load", () => resolve());
-    script.addEventListener("error", (event) => reject(event));
+    script.addEventListener("error", (event) => {
+      scriptPromises.delete(src);
+      script.remove();
+      reject(event);
+    });
     document.body.appendChild(script);
   });
 

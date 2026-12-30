@@ -8,6 +8,7 @@ build
 
 # Generated before compilation
 src/generated/site.json
+src/generated/blog/
 src/generated/responsive/
 netlify/generated/routes.js
 public/sitemap.xml

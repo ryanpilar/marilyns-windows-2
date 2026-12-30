@@ -1,7 +1,8 @@
+import responsiveWidths from "./responsiveWidths";
+
 // Work on a versioned upload URL only. Retain every crop, offset and gravity
 // in order. Apply format and quality once when creating a new derivative.
 const UPLOAD = /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)((?:[^/]+\/)*?)(v\d+\/.+)$/;
-const WIDTHS = [360, 480, 640, 800, 1000, 1280, 1600, 2000];
 
 function variant(src, actions) {
   const match = src?.match(UPLOAD);
@@ -21,12 +22,10 @@ export function centerCrop(src, width, height) {
   return variant(src, ["c_crop,g_center,w_" + width + ",h_" + height]);
 }
 
-export function responsiveSource({ src, width }, sizes = "100vw", maxWidth = 2000) {
+export function responsiveSource({ src, width }, sizes = "100vw", maxWidth) {
   if (!UPLOAD.test(src) || !Number.isInteger(width) || width <= 0) return {};
 
-  // A limit resize cannot upscale. Include the exact cap even for unusual crops.
-  const cap = Math.min(width, maxWidth);
-  const candidates = [...WIDTHS.filter(w => w < cap), cap].map(w => {
+  const candidates = responsiveWidths(width, maxWidth).map(w => {
     const url = w === width ? src : limitWidth(src, w);
     return url + " " + w + "w";
   });

@@ -1,4 +1,5 @@
 import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
+import { articlePath } from "../../utils/articlePath";
 import React from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { posts, blogBanner } from "../../content/published";
@@ -132,7 +133,7 @@ const Blog = () => {
                             }
                           >
                             <Link
-                              to={`/blog/post/${featured.fields.slug}`}
+                              to={articlePath(featured.fields.slug)}
                               aria-label={`Read blog post: ${featured.fields.descriptiveTitle}`}
                             >
                               <img
@@ -154,7 +155,7 @@ const Blog = () => {
                         <div className="wt-post-title ">
                           <h3 className="post-title">
                             <Link
-                              to={`/blog/post/${featured.fields.slug}`}
+                              to={articlePath(featured.fields.slug)}
                               className="text-black font-18 letter-spacing-1 font-weight-600"
                               aria-label={`Read blog post: ${featured.fields.descriptiveTitle}`}
                             >
@@ -175,7 +176,7 @@ const Blog = () => {
                           <p>{featured.fields.blogSummary}</p>
                         </div>
                         <Link
-                          to={`/blog/post/${featured.fields.slug}`}
+                          to={articlePath(featured.fields.slug)}
                           aria-label={`Read blog post: ${featured.fields.descriptiveTitle}`}
                           className="link-style font-14 letter-spacing-4 text-uppercase"
                         >
@@ -215,7 +216,7 @@ const Blog = () => {
                           {posts?.map((post, index) => (
                             <li key={index} className="p-a5 m-a5">
                               <Link
-                                to={`/blog/post/${post.fields.slug}`}
+                                to={articlePath(post.fields.slug)}
                                 className="text-uppercase link-style font-14"
                                 aria-label={`Read blog post: ${post.fields.descriptiveTitle}`}
                               >

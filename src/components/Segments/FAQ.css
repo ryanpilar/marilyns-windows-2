@@ -1,0 +1,21 @@
+.wt-accordion .acod-body.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+.wt-accordion .acod-body.collapse.in {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.faq-panel {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wt-accordion .acod-body.collapse {
+    transition: grid-template-rows 350ms ease, visibility 350ms;
+  }
+}

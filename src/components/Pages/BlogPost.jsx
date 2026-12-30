@@ -1,4 +1,7 @@
+import "./BlogPost.css";
+import { articlePath } from "../../utils/articlePath";
 import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
+import responsiveContentfulImage from "../../utils/responsiveContentfulImage";
 import { Link, useParams } from "react-router-dom";
 
 import EmblaCarousel from "../Common/EmblaCarousel";
@@ -20,79 +23,74 @@ import {
   normalizeAltText,
 } from "../../utils/contentfulText";
 
-const BlogPost = () => {
+const articleSizes = "(min-width: 1200px) 991px, (min-width: 992px) 940px, (min-width: 768px) 720px, calc(100vw - 30px)";
+
+const BlogPost = ({ postContent }) => {
 
   const { slug } = useParams();
   const singleBlogPost = posts.find(post => post.fields.slug === slug);
-  if (!singleBlogPost) return <NotFound />;
+  if (!singleBlogPost || !postContent) return <NotFound />;
   const { descriptiveTitle, metaDescription, blogAuthor, blogImages, dateCreated } = singleBlogPost.fields;
-  const path = "/blog/post/" + slug;
+  const path = articlePath(slug);
   const hero = blogImages[0];
 
   // Rich text config for data coming from Contenful
   const richTextConversion = () => {
-    if (singleBlogPost?.fields?.postContent) {
-      const contentfulOptions = {
-        renderNode: {
-          "embedded-asset-block": (node) => (
-            (() => {
-              const asset = node?.data?.target?.fields;
-              const assetFile = asset?.file;
-              const assetDetails = assetFile?.details?.image;
-              const rawAlt = asset?.description || asset?.title;
-              const fallbackAlt = singleBlogPost?.fields?.descriptiveTitle
-                ? `${singleBlogPost.fields.descriptiveTitle} image`
-                : "Blog post image";
-              const altText = normalizeAltText(rawAlt, fallbackAlt);
+    const contentfulOptions = {
+      renderNode: {
+        "embedded-asset-block": (node) => (
+          (() => {
+            const asset = node?.data?.target?.fields;
+            const assetFile = asset?.file;
+            const rawAlt = asset?.description || asset?.title;
+            const fallbackAlt = singleBlogPost?.fields?.descriptiveTitle
+              ? `${singleBlogPost.fields.descriptiveTitle} image`
+              : "Blog post image";
+            const altText = normalizeAltText(rawAlt, fallbackAlt);
 
-              return (
-                <img
-                  className="blog-post-content-image m-t20 m-b30"
-                  src={assetFile?.url}
-                  loading="lazy" decoding="async"
-                  alt={altText}
-                  width={assetDetails?.width}
-                  height={assetDetails?.height}
-                />
-              );
-            })()
-          ),
-          [BLOCKS.HEADING_1]: createHeadingRenderer("h2"),
-          [BLOCKS.HEADING_2]: createHeadingRenderer("h2"),
-          [BLOCKS.HEADING_3]: createHeadingRenderer(slug === "creating-a-home-office-with-personality" ? "h2" : "h3"),
-          [BLOCKS.HEADING_4]: createHeadingRenderer("h4"),
-          [BLOCKS.HEADING_5]: createHeadingRenderer("h5"),
-          [BLOCKS.HEADING_6]: createHeadingRenderer("h6"),
-          [BLOCKS.QUOTE]: (node, children) => (
-            <div className="p-4 m-lr30">
-              <blockquote className="blockquote">
-                <div className="p pt-2">{children}</div>
-              </blockquote>
-            </div>
-          ),
-          [BLOCKS.UL_LIST]: (node, children) => (
-            <ul className="list-angle-right m-tb60 m-lr20">{children}</ul>
-          ),
-          [BLOCKS.OL_LIST]: (node, children) => (
-            <ol className="list-num-count m-tb40 m-lr20">{children}</ol>
-          ),
-          [BLOCKS.LIST_ITEM]: (node, children) => (
-            <li className="p-tb10">{children}</li>
-          ),
-        },
-        renderText: (text) => {
-          return text.split("\n").reduce((children, textSegment, index) => {
-            return [...children, index > 0 && <br key={index} />, textSegment];
-          }, []);
-        },
-      };
-      return documentToReactComponents(
-        singleBlogPost?.fields?.postContent,
-        contentfulOptions
-      );
-    } else {
-      console.log("NO CONTENT PRESENT");
-    }
+            return (
+              <img
+                className="blog-post-content-image m-t20 m-b30"
+                {...responsiveContentfulImage(assetFile, articleSizes)}
+                loading="lazy" decoding="async"
+                alt={altText}
+              />
+            );
+          })()
+        ),
+        [BLOCKS.HEADING_1]: createHeadingRenderer("h2"),
+        [BLOCKS.HEADING_2]: createHeadingRenderer("h2"),
+        [BLOCKS.HEADING_3]: createHeadingRenderer(slug === "creating-a-home-office-with-personality" ? "h2" : "h3"),
+        [BLOCKS.HEADING_4]: createHeadingRenderer("h4"),
+        [BLOCKS.HEADING_5]: createHeadingRenderer("h5"),
+        [BLOCKS.HEADING_6]: createHeadingRenderer("h6"),
+        [BLOCKS.QUOTE]: (node, children) => (
+          <div className="p-4 m-lr30">
+            <blockquote className="blockquote">
+              <div className="p pt-2">{children}</div>
+            </blockquote>
+          </div>
+        ),
+        [BLOCKS.UL_LIST]: (node, children) => (
+          <ul className="list-angle-right m-tb60 m-lr20">{children}</ul>
+        ),
+        [BLOCKS.OL_LIST]: (node, children) => (
+          <ol className="list-num-count m-tb40 m-lr20">{children}</ol>
+        ),
+        [BLOCKS.LIST_ITEM]: (node, children) => (
+          <li className="p-tb10">{children}</li>
+        ),
+      },
+      renderText: (text) => {
+        return text.split("\n").reduce((children, textSegment, index) => {
+          return [...children, index > 0 && <br key={index} />, textSegment];
+        }, []);
+      },
+    };
+    return documentToReactComponents(
+      postContent,
+      contentfulOptions
+    );
   };
   return (
     <>
@@ -181,7 +179,7 @@ const BlogPost = () => {
                               <div className="aon-thum-bx">
 
                                 <img
-                                  {...responsivePhoto(item, "(min-width: 1200px) 991px, (min-width: 992px) 940px, (min-width: 768px) 720px, calc(100vw - 30px)", 1000)}
+                                  {...responsivePhoto(item, articleSizes, 1000)}
                                   loading={index === 0 ? "eager" : "lazy"}
                                   alt={normalizeAltText(
                                     item.alt,

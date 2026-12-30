@@ -1,6 +1,7 @@
 const fs = require("node:fs/promises");
 const assert = require("node:assert/strict");
 const sharp = require("sharp");
+const contactBanner = require("../src/content/contactBanner.json");
 const { createClient } = require("contentful");
 const { measureBlogImages } = require("./image-dimensions");
 require("dotenv").config();
@@ -60,22 +61,34 @@ function publishedPosts(entries) {
   });
 }
 
-async function generateProductImages() {
+async function generateResponsiveImages() {
   const output = "src/generated/responsive";
   await fs.mkdir(output, { recursive: true });
-  const sources = [];
-  for (const name of ["veranda", "pool-patio", "patio-corner", "covered-patio"]) {
-    const input = sharp("src/images/maxx-zip/product/maxx-zip-" + name + ".webp");
-    const { width } = await input.metadata();
+  async function variantsFor(name, file, sizes, includeOriginal = false) {
+    const input = sharp(file);
+    const { width, height } = await input.metadata();
     const variants = [];
-    for (const size of [480, 800, 1200, 1600].filter(w => w < width)) {
+    const widths = sizes.filter(w => w < width);
+    if (includeOriginal) widths.push(width);
+    for (const size of widths) {
       const filename = name + "-" + size + ".webp";
       await input.clone().resize(size).webp({ quality: 78 }).toFile(output + "/" + filename);
       variants.push("require('./" + filename + "') + ' " + size + "w'");
     }
-    sources.push(JSON.stringify(name) + ": [" + variants.join(", ") + "].join(', ')");
+    return { width, height, srcSet: "[" + variants.join(", ") + "].join(', ')" };
+  }
+
+  const sources = [];
+  for (const name of ["veranda", "pool-patio", "patio-corner", "covered-patio"]) {
+    const file = "src/images/maxx-zip/product/maxx-zip-" + name + ".webp";
+    const { srcSet } = await variantsFor(name, file, [480, 800, 1200, 1600]);
+    sources.push(JSON.stringify(name) + ": " + srcSet);
   }
   await fs.writeFile(output + "/index.js", "const responsive = {\n" + sources.join(",\n") + "\n};\nexport default responsive;\n");
+
+  const { width, height, srcSet } = await variantsFor("contact", "public" + contactBanner.src, [560, 800, 1000, 1200], true);
+  const banner = JSON.stringify({ ...contactBanner, width, height });
+  await fs.writeFile(output + "/contact.js", `const banner = { ...${banner}, webp: ${srcSet} };\nexport default banner;\n`);
 }
 
 async function fetchBlog() {
@@ -97,12 +110,32 @@ async function fetchBlog() {
   return { posts: published, blogBanner, articleBanner };
 }
 
+// Keep the complete snapshot for build checks. Browsers load summaries on
+// blog routes and a single rich-text body when opening an article.
+async function writeBlogModules({ year, posts, blogBanner, articleBanner }) {
+  const dir = "src/generated/blog";
+  await fs.mkdir(dir, { recursive: true });
+  const summaries = [];
+  const loaders = [];
+  for (const post of posts) {
+    const { postContent, ...fields } = post.fields;
+    summaries.push({ ...post, fields });
+    const name = "article-" + fields.slug;
+    await fs.writeFile(dir + "/" + name + ".json", JSON.stringify(postContent));
+    loaders.push(`  ["${fields.slug}", { name: "${name}", load: () => import(/* webpackChunkName: "${name}" */ "./${name}.json") }],`);
+  }
+  await fs.writeFile(dir + "/articles.js", "const articles = new Map([\n" + loaders.join("\n") + "\n]);\nexport default articles;\n");
+  await fs.writeFile(dir + "/index.json", JSON.stringify({ posts: summaries, blogBanner, articleBanner }));
+  await fs.writeFile(dir + "/year.json", JSON.stringify(year));
+}
+
 async function prepare() {
-  const [blog] = await Promise.all([fetchBlog(), generateProductImages()]);
+  const [blog] = await Promise.all([fetchBlog(), generateResponsiveImages()]);
   assert(blog.posts.length, "No published blog posts");
   const site = { year: new Date().getUTCFullYear(), ...blog };
   await fs.writeFile("src/generated/site.json", JSON.stringify(site));
-  console.log("Prepared %d blog articles and responsive product images", blog.posts.length);
+  await writeBlogModules(site);
+  console.log("Prepared %d blog articles and responsive images", blog.posts.length);
 }
 
 prepare().catch(error => {

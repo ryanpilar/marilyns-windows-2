@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import "./Gallery22.css";
+import "../Common/GalleryCards.css";
+import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { banners } from "../../content/banners";
 import { projects } from "../../content/gallery";
-import loadMasonryAssets from "../../utils/loadMasonryAssets";
+import useMasonry from "../../utils/useMasonry";
 
 import SEO from "../Segments/SEO";
 import Header3 from "../Common/Header3";
@@ -24,11 +26,7 @@ const Gallery22 = () => {
 
   const cononicalLocation = useLocation();
 
-  
-
-  useEffect(() => {
-    loadMasonryAssets();
-  }, []);
+  const grid = useMasonry(activeFilter);
 
   const toggleCardOverlay = (slug) => {
     setOpenCards((previous) => ({
@@ -198,6 +196,7 @@ const Gallery22 = () => {
             {/* GALLERY CONTENT START */}
             <section
               id="gallery-grid"
+              ref={grid}
               role="tabpanel"
               aria-labelledby={`gallery-filter-tab-${filterTabs.findIndex(
                 (tab) => tab.filter === activeFilter

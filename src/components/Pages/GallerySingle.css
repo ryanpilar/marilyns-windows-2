@@ -1,0 +1,47 @@
+@media (max-width: 575.98px) {
+  .gallery-single-description {
+    padding-right: 0 !important;
+  }
+
+  .gallery-single-related-spacing {
+    padding-top: 45px !important;
+  }
+
+  .gallery-single-mobile-gutter {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  .gallery-single-content-gutter {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .gallery-single-related-spacing {
+    padding-top: 45px !important;
+  }
+
+  .gallery-single-mobile-gutter {
+    padding-left: 26px !important;
+    padding-right: 26px !important;
+  }
+
+  .gallery-single-content-gutter {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .gallery-single-mobile-gutter {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  .gallery-single-content-gutter {
+    padding-left: 25px !important;
+    padding-right: 25px !important;
+  }
+}

@@ -38,6 +38,24 @@ for (const route of [...routes, ...legal, "/404"]) {
     return found[0];
   };
   one("main");
+  for (const script of all(doc, "script[src]")) {
+    const { pathname } = new URL(script.src);
+    assert(pathname.startsWith("/static/js/") && fs.existsSync("build" + pathname),
+      route + " missing fingerprinted script " + pathname);
+  }
+  const bodies = all(doc, 'script[src^="/static/js/article-"]');
+  if (route.startsWith("/blog/post/")) {
+    assert.equal(bodies.length, 1, route);
+    assert(bodies[0].src.includes("/article-" + route.split("/").pop() + "."), route);
+  } else {
+    assert.equal(bodies.length, 0, route + " unexpectedly includes article data");
+  }
+  one('link[rel="stylesheet"][href^="/static/css/theme."]');
+  for (const link of all(doc, 'link[rel="stylesheet"]')) {
+    const { pathname } = new URL(link.href);
+    assert(pathname.startsWith("/static/css/") && fs.existsSync("build" + pathname),
+      route + " missing fingerprinted stylesheet " + pathname);
+  }
   assert(compact(one("h1").textContent), route + " empty H1");
   assert(one("title").textContent.trim(), route + " missing title");
   const robots = one('meta[name="robots"]').content;

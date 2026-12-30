@@ -1,3 +1,4 @@
+import "../Common/GalleryCards.css";
 import { useEffect, useMemo, useRef } from "react";
 import { projects } from "../../content/gallery";
 import { useShuffledEntries } from "../../utils/useShuffledEntries";

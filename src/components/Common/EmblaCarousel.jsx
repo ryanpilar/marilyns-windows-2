@@ -2,6 +2,7 @@ import { Children, useCallback, useEffect, useState } from "react";
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import Icon from "./Icon";
+import useNearViewport from "../../utils/useNearViewport";
 
 import "./EmblaCarousel.css";
 
@@ -18,6 +19,7 @@ const EmblaCarousel = ({
   slideClassName,
 }) => {
   const slides = Children.toArray(children);
+  const [section, near] = useNearViewport(slides.length > 1);
   const [autoplayPlugin] = useState(() =>
     autoplay && slides.length > 1
       ? Autoplay({
@@ -96,12 +98,13 @@ const EmblaCarousel = ({
 
   return (
     <div
+      ref={section}
       className={joinClasses("embla-section-carousel", className)}
       role="region"
       aria-label={ariaLabel}
       aria-roledescription="carousel"
     >
-      <div className="embla-section-carousel__viewport" ref={emblaRef}>
+      <div className="embla-section-carousel__viewport" ref={near && slides.length > 1 ? emblaRef : null}>
         <div className="embla-section-carousel__container" aria-live="off">
           {slides.map((slide, index) => (
             <div

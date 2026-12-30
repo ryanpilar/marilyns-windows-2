@@ -1,4 +1,4 @@
-import { year as currentYear } from "../../content/published";
+import currentYear from "../../generated/blog/year.json";
 import { Link } from "react-router-dom";
 
 import logoDark from "../../images/logo-dark.webp";

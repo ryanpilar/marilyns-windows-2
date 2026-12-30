@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import "./Services.css";
+import useNearViewport from "../../utils/useNearViewport";
 import { Link } from "react-router-dom";
 
 import { homeServices } from "../../content/homeContent";
@@ -13,25 +14,7 @@ const fabricSizes = {
 };
 
 const FabricSection = ({ children }) => {
-  const section = useRef(null);
-
-  useEffect(() => {
-    const element = section.current;
-    const reveal = () => element.removeAttribute("data-defer-background");
-    if (!window.IntersectionObserver) {
-      reveal();
-      return;
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        reveal();
-        observer.disconnect();
-      }
-    }, { rootMargin: "700px 0px" });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+  const [section, near] = useNearViewport();
 
   return (
     <div
@@ -39,7 +22,7 @@ const FabricSection = ({ children }) => {
       id="services"
       className="section-full p-t90 p-b50 overlay-wraper bg-top-center bg-parallax tm-facts-wrap"
       data-stellar-background-ratio="0.5"
-      data-defer-background=""
+      data-defer-background={near ? undefined : ""}
       style={fabricSizes}
     >
       {children}
@@ -87,14 +70,12 @@ const Services = ({ showButton }) => (
         </div>
       </div>
 
-      <div className="section-content circle-block-outer" data-toggle="tab-hover">
+      <div className="section-content circle-block-outer">
         <div className="row">
           <div className="col-md-6 col-sm-12 m-b30">
             {homeServices.leftItems.map((item) => (
               <div
                 className="wt-icon-box-wraper right p-a20 m-b50 text-white"
-                data-target={`#tab${item.counter}`}
-                data-toggle="tab"
                 key={item.counter}
               >
                 <div className="icon-content">
@@ -109,8 +90,6 @@ const Services = ({ showButton }) => (
             {homeServices.rightItems.map((item) => (
               <div
                 className="wt-icon-box-wraper left p-a20 m-b50 text-white"
-                data-target={`#tab${item.counter}`}
-                data-toggle="tab"
                 key={item.counter}
               >
                 <div className="icon-content">

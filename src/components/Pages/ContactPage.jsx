@@ -1,16 +1,12 @@
+import "./ContactPage.css";
 import { Link, useLocation } from "react-router-dom";
+import contactBannerImage from "../../generated/responsive/contact";
 
 import Footer from "../Common/Footer";
 import Header3 from "../Common/Header3";
 import Banner from "../Segments/Banner";
 import Contact from "../Segments/Contact";
 import SEO from "../Segments/SEO";
-
-const contactBannerImage = {
-  src: "/assets/media/images/banners/contact-sewing-banner-v2.jpg",
-  width: 1619,
-  height: 971,
-};
 
 const ContactPage = () => {
   const canonicalLocation = useLocation();

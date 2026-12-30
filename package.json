@@ -32,7 +32,7 @@
   "scripts": {
     "start": "npm run dev",
     "dev": "npm run generate-content && react-scripts --openssl-legacy-provider start",
-    "build": "npm run generate-content && react-scripts build && node scripts/render.js && npm run check-seo",
+    "build": "npm run generate-content && react-scripts build --stats && node scripts/render.js && npm run check-seo",
     "test": "react-scripts test",
     "generate-content": "node scripts/prepare.js",
     "check-seo": "node scripts/check-seo.js",
@@ -61,6 +61,7 @@
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "esbuild": "^0.27.7",
     "jsdom": "^26.1.0",
+    "purgecss": "^9.1.0",
     "sharp": "^0.34.5"
   }
 }
