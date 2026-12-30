@@ -33,7 +33,8 @@ export function responsiveSource({ src, width }, sizes = "100vw", maxWidth) {
 }
 
 // Local content and the prepared blog use the same delivered image record.
-export function responsivePhoto({ src, width, height }, sizes, maxWidth) {
+export function responsivePhoto({ src, width, height, srcSet }, sizes, maxWidth) {
+  if (srcSet) return { src, width, height, srcSet, sizes };
   return { src, width, height, ...responsiveSource({ src, width }, sizes, maxWidth) };
 }
 

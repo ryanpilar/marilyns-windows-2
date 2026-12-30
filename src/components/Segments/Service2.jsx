@@ -1,6 +1,7 @@
 import ServiceCard from "./ServiceCard";
 import { Link } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
+import maxxZip from "../../content/maxxZip.json";
 
 const Service2 = ({ testimonial }) => {
   const selectServices = [
@@ -329,6 +330,11 @@ const Service2 = ({ testimonial }) => {
                               className="text-uppercase link-style font-14"
                             >
                               <div className="m-l10">Roller Shades</div>
+                            </Link>
+                          </li>
+                          <li className="m-l10">
+                            <Link to={maxxZip.path} className="text-uppercase link-style font-14">
+                              <div className="m-l10">{maxxZip.title}</div>
                             </Link>
                           </li>
                           <li className="m-l10">

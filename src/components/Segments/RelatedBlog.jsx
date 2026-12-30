@@ -1,14 +1,27 @@
 import { useMemo } from "react";
-import { posts } from "../../content/published";
+import { blogEntries } from "../../content/published";
 import { useShuffledEntries } from "../../utils/useShuffledEntries";
 import BlogCard2 from "./BlogCard2";
 
 import EmblaCarousel from "../Common/EmblaCarousel";
 
-const RelatedBlog = ({ slug }) => {
+export function RelatedBlogSection({ currentPath }) {
+  return (
+    <div className="page-content">
+      <div className="section-full p-tb90 tm-blog-single-wrap">
+        <div className="container">
+          <div className="max-mid-container">
+            <RelatedBlog currentPath={currentPath} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-  const related = useMemo(() => posts.filter(post => post.fields.slug !== slug), [slug]);
-  const blogPost = useShuffledEntries(related);
+const RelatedBlog = ({ currentPath }) => {
+  const related = useMemo(() => blogEntries.filter(post => post.path !== currentPath), [currentPath]);
+  const posts = useShuffledEntries(related);
 
   return (
     <>
@@ -26,7 +39,7 @@ const RelatedBlog = ({ slug }) => {
           {/* TITLE END */}
 
           <div className="section-content ">
-            {blogPost && (
+            {posts.length > 0 && (
               <div className="">
                 <EmblaCarousel
                   ariaLabel="More blog posts"
@@ -35,8 +48,8 @@ const RelatedBlog = ({ slug }) => {
                   navigationClassName="embla-related-blog__navigation"
                   showNavigation
                 >
-                  {blogPost.map((item, index) => (
-                    <BlogCard2 item={item} key={index} />
+                  {posts.map(item => (
+                    <BlogCard2 item={item} key={item.path} />
                   ))}
                 </EmblaCarousel>
               </div>

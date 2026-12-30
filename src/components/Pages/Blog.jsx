@@ -1,8 +1,7 @@
 import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
-import { articlePath } from "../../utils/articlePath";
 import React from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
-import { posts, blogBanner } from "../../content/published";
+import { blogEntries, blogBanner } from "../../content/published";
 import SEO from "../Segments/SEO";
 import Header3 from "../Common/Header3";
 import Banner from "../Segments/Banner";
@@ -11,11 +10,11 @@ import Footer from "../Common/Footer";
 import { normalizeAltText } from "../../utils/contentfulText";
 
 const Blog = () => {
-  const featured = posts[0];
+  const featured = blogEntries[0];
   const [blackOpacity, setBlackOpacity] = React.useState({
     isHover: false,
   });
-  const featuredImage = featured?.fields?.blogImages?.[0];
+  const featuredImage = featured.image;
 
   const cononicalLocation = useLocation();
 
@@ -32,7 +31,7 @@ const Blog = () => {
         location={ cononicalLocation.pathname }
         robots={'index, follow'}
         image={featuredImage.src}
-        imageAlt={featuredImage.alt || featured.fields.descriptiveTitle}
+        imageAlt={featuredImage.alt || featured.descriptiveTitle}
         breadcrumbs={[
           {name: "Home", path: "/"},
           {name: "Blog", path: "/blog"},
@@ -133,15 +132,15 @@ const Blog = () => {
                             }
                           >
                             <Link
-                              to={articlePath(featured.fields.slug)}
-                              aria-label={`Read blog post: ${featured.fields.descriptiveTitle}`}
+                              to={featured.path}
+                              aria-label={`Read blog post: ${featured.descriptiveTitle}`}
                             >
                               <img
                                 {...responsivePhoto(featuredImage, "(min-width: 992px) 650px, (min-width: 768px) 716px, calc(100vw - 34px)")}
                                 alt={normalizeAltText(
                                   featuredImage.alt,
-                                  featured.fields.descriptiveTitle
-                                    ? `${featured.fields.descriptiveTitle} image`
+                                  featured.descriptiveTitle
+                                    ? `${featured.descriptiveTitle} image`
                                     : "Blog post image"
                                 )}
                                 loading="eager"
@@ -155,11 +154,11 @@ const Blog = () => {
                         <div className="wt-post-title ">
                           <h3 className="post-title">
                             <Link
-                              to={articlePath(featured.fields.slug)}
+                              to={featured.path}
                               className="text-black font-18 letter-spacing-1 font-weight-600"
-                              aria-label={`Read blog post: ${featured.fields.descriptiveTitle}`}
+                              aria-label={`Read blog post: ${featured.descriptiveTitle}`}
                             >
-                              {featured.fields.descriptiveTitle}
+                              {featured.descriptiveTitle}
                             </Link>
                           </h3>
                         </div>
@@ -167,17 +166,17 @@ const Blog = () => {
                           <ul>
                             <li className="post-date">
                               <strong>
-                                {featured.fields.dateCreated}
+                                {featured.dateCreated}
                               </strong>{" "}
                             </li>
                           </ul>
                         </div>
                         <div className="wt-post-text">
-                          <p>{featured.fields.blogSummary}</p>
+                          <p>{featured.blogSummary}</p>
                         </div>
                         <Link
-                          to={articlePath(featured.fields.slug)}
-                          aria-label={`Read blog post: ${featured.fields.descriptiveTitle}`}
+                          to={featured.path}
+                          aria-label={`Read blog post: ${featured.descriptiveTitle}`}
                           className="link-style font-14 letter-spacing-4 text-uppercase"
                         >
                           Read Post
@@ -193,7 +192,7 @@ const Blog = () => {
 
           {featured && (
             <>
-              <RelatedBlog slug={featured.fields.slug} />
+              <RelatedBlog currentPath={featured.path} />
               <div className="section-full p-tb20 tm-work-wrap">
                 <div className="container-fluid">
                   <div className="">
@@ -213,14 +212,14 @@ const Blog = () => {
                       {/* MAKE A LIST OF BLOG LINKs START */}
                       <div className="link-container m-b50">
                         <ul className="list-arrow ">
-                          {posts?.map((post, index) => (
-                            <li key={index} className="p-a5 m-a5">
+                          {blogEntries.map(post => (
+                            <li key={post.path} className="p-a5 m-a5">
                               <Link
-                                to={articlePath(post.fields.slug)}
+                                to={post.path}
                                 className="text-uppercase link-style font-14"
-                                aria-label={`Read blog post: ${post.fields.descriptiveTitle}`}
+                                aria-label={`Read blog post: ${post.descriptiveTitle}`}
                               >
-                                {post.fields.descriptiveTitle}
+                                {post.descriptiveTitle}
                               </Link>
                             </li>
                           ))}

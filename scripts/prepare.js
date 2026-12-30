@@ -78,13 +78,17 @@ async function generateResponsiveImages() {
     return { width, height, srcSet: "[" + variants.join(", ") + "].join(', ')" };
   }
 
-  const sources = [];
+  // Separate modules let the blog reuse the veranda image without importing the entire page.
   for (const name of ["veranda", "pool-patio", "patio-corner", "covered-patio"]) {
-    const file = "src/images/maxx-zip/product/maxx-zip-" + name + ".webp";
-    const { srcSet } = await variantsFor(name, file, [480, 800, 1200, 1600]);
-    sources.push(JSON.stringify(name) + ": " + srcSet);
+    const file = "images/maxx-zip/product/maxx-zip-" + name + ".webp";
+    const { width, height, srcSet } = await variantsFor(name, "src/" + file, [480, 800, 1200, 1600]);
+    await fs.writeFile(output + "/" + name + ".js", [
+      `import src from "../../${file}";`,
+      `const photo = { src, width: ${width}, height: ${height}, srcSet: ${srcSet} + ", " + src + " ${width}w" };`,
+      "export default photo;",
+      "",
+    ].join("\n"));
   }
-  await fs.writeFile(output + "/index.js", "const responsive = {\n" + sources.join(",\n") + "\n};\nexport default responsive;\n");
 
   const { width, height, srcSet } = await variantsFor("contact", "public" + contactBanner.src, [560, 800, 1000, 1200], true);
   const banner = JSON.stringify({ ...contactBanner, width, height });

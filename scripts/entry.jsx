@@ -4,14 +4,14 @@ import { HelmetProvider } from "react-helmet-async";
 import App from "../src/App";
 import { pages, legal, loadPage } from "../src/components/routes";
 import { projects } from "../src/content/gallery";
-import { posts } from "../src/content/published";
+import { contentfulPosts } from "../src/content/published";
 import { articlePath } from "../src/utils/articlePath";
 export { projects };
 export { business, CANONICAL_ORIGIN } from "../src/content/business";
 
 export const publicPaths = [
   ...pages.map(page => page.path),
-  ...posts.map(post => articlePath(post.fields.slug)),
+  ...contentfulPosts.map(post => articlePath(post.fields.slug)),
   ...projects.map(project => "/gallery/room/" + project.slug),
 ];
 export const legalPaths = legal.map(page => page.path);

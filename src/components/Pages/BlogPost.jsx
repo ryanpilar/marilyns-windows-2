@@ -10,13 +10,13 @@ import Header3 from "../Common/Header3";
 import Footer from "../Common/Footer";
 import Banner3 from "../Segments/Banner3";
 import SEO from "../Segments/SEO";
-import RelatedBlog from "../Segments/RelatedBlog";
+import { RelatedBlogSection } from "../Segments/RelatedBlog";
 
 // Social Media Share Buttons:
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
 import { BLOCKS } from "@contentful/rich-text-types";
 
-import { posts, articleBanner as blogPostBanner } from "../../content/published";
+import { contentfulPosts, articleBanner as blogPostBanner } from "../../content/published";
 import NotFound from "./NotFound";
 import {
   createHeadingRenderer,
@@ -28,7 +28,7 @@ const articleSizes = "(min-width: 1200px) 991px, (min-width: 992px) 940px, (min-
 const BlogPost = ({ postContent }) => {
 
   const { slug } = useParams();
-  const singleBlogPost = posts.find(post => post.fields.slug === slug);
+  const singleBlogPost = contentfulPosts.find(post => post.fields.slug === slug);
   if (!singleBlogPost || !postContent) return <NotFound />;
   const { descriptiveTitle, metaDescription, blogAuthor, blogImages, dateCreated } = singleBlogPost.fields;
   const path = articlePath(slug);
@@ -235,15 +235,7 @@ const BlogPost = ({ postContent }) => {
 
         </div>
         </article>
-        <div className="page-content ">
-          <div className="section-full p-tb90 tm-blog-single-wrap">
-            <div className="container">
-              <div className="max-mid-container">
-                <RelatedBlog slug={slug} />
-              </div>
-            </div>
-          </div>
-        </div>
+        <RelatedBlogSection currentPath={path} />
       </main>
         <Footer />
     </>

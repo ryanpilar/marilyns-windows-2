@@ -4,6 +4,11 @@ import { heroSlides } from "../content/heroSlides";
 const upload = "https://res.cloudinary.com/example/image/upload/";
 const crop = upload + "c_fill,g_center,h_500,q_auto,w_800,x_83,y_885/f_auto/q_auto/v123/shade.webp";
 
+test("local blog images retain the generated candidates and take the card's display size", () => {
+  const photo = { src: "p.webp", srcSet: "small.webp 480w, p.webp 800w", width: 800, height: 520 };
+  expect(responsivePhoto({ ...photo, alt: "Patio" }, "360px")).toEqual({ ...photo, sizes: "360px" });
+});
+
 test("keeps the crop and offsets before resizing and applies delivery options once", () => {
   expect(limitWidth(crop, 480)).toBe(
     upload + "c_fill,g_center,h_500,w_800,x_83,y_885/c_limit,w_480/f_auto/q_auto/v123/shade.webp"

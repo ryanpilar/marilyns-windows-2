@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { business, CANONICAL_ORIGIN, SITE_NAME, BUSINESS_ID, WEBSITE_ID } from "../../content/business";
+import maxxZip from "../../content/maxxZip.json";
 
 export { CANONICAL_ORIGIN, SITE_NAME };
 
@@ -171,7 +172,7 @@ export default function SEO({
 
   const service = {
     "/services": "Custom window treatments, measurement and installation",
-    "/maxx-zip-exterior-roller-shades": "Maxxmar Maxx-Zip exterior shade installation",
+    [maxxZip.path]: "Maxxmar Maxx-Zip exterior shade installation",
   }[normalizedPath];
   const subject = service ? {
     "@type": "Service",

@@ -1,15 +1,16 @@
-import responsive from "../../generated/responsive";
+import maxxZip from "../../content/maxxZip.json";
 import { Link, useLocation } from "react-router-dom";
 
 import Header3 from "../Common/Header3";
 import Footer from "../Common/Footer";
 import EmblaCarousel from "../Common/EmblaCarousel";
 import SEO from "../Segments/SEO";
+import { RelatedBlogSection } from "../Segments/RelatedBlog";
 
-import heroImage from "../../images/maxx-zip/product/maxx-zip-veranda.webp";
-import cornerPatioImage from "../../images/maxx-zip/product/maxx-zip-patio-corner.webp";
-import poolPatioImage from "../../images/maxx-zip/product/maxx-zip-pool-patio.webp";
-import eveningPatioImage from "../../images/maxx-zip/product/maxx-zip-covered-patio.webp";
+import veranda from "../../generated/responsive/veranda";
+import cornerPatioImage from "../../generated/responsive/patio-corner";
+import poolPatioImage from "../../generated/responsive/pool-patio";
+import eveningPatioImage from "../../generated/responsive/covered-patio";
 import systemAngleImage from "../../images/maxx-zip/product/maxx-zip-system-angle.webp";
 import systemFrontImage from "../../images/maxx-zip/product/maxx-zip-system-front.webp";
 
@@ -229,30 +230,39 @@ const MaxxZip = () => {
         description="Explore Maxxmar Maxx-Zip exterior roller shades, fabric openness, operating systems, sizing and custom installation with Marilyn's Windows in Milton."
         location={canonicalLocation.pathname}
         robots="index, follow"
-        image={heroImage}
+        image={veranda.src}
         imageAlt="Maxxmar exterior roller shades surrounding a covered pool patio"
         breadcrumbs={[
           { name: "Home", path: "/" },
           { name: "Services", path: "/services" },
           {
             name: "Maxx-Zip exterior shades",
-            path: "/maxx-zip-exterior-roller-shades",
+            path: maxxZip.path,
           },
         ]}
       />
 
       <Header3 />
 
-      <main className="page-content maxx-zip-page">
+      <main>
+        <MaxxZipGuide />
+        <RelatedBlogSection currentPath={maxxZip.path} />
+      </main>
+
+      <Footer />
+    </>
+  );
+};
+
+function MaxxZipGuide() {
+  return (
+      <div className="page-content maxx-zip-page">
         <section className="maxx-zip-hero" aria-labelledby="maxx-zip-title">
           <img
             className="maxx-zip-hero__image"
-            src={heroImage}
-            srcSet={responsive["veranda"] + ", " + heroImage + " 2160w"}
+            {...veranda}
             sizes="100vw"
-            alt="Covered outdoor lounge with black-framed Maxxmar roller shades beside a pool"
-            width="2160"
-            height="1440"
+            alt={maxxZip.imageAlt}
             loading="eager"
             fetchpriority="high"
           />
@@ -265,8 +275,7 @@ const MaxxZip = () => {
               built for outdoor living.
             </h1>
             <p className="maxx-zip-hero__intro">
-              Custom exterior roller shades for patios, pergolas, balconies
-              and the spaces where summer happens.
+              {maxxZip.blogSummary}
             </p>
             <div className="maxx-zip-hero__actions">
               <a
@@ -314,12 +323,9 @@ const MaxxZip = () => {
               <div className="col-md-7 col-sm-12">
                 <figure className="maxx-zip-framed-image maxx-zip-framed-image--portrait-shift">
                   <img
-                    src={poolPatioImage}
-                    srcSet={responsive["pool-patio"] + ", " + poolPatioImage + " 1981w"}
+                    {...poolPatioImage}
                     sizes="(max-width: 991px) 100vw, 600px"
                     alt="Three Maxxmar exterior shades fitted around a bright covered patio"
-                    width="1981"
-                    height="1321"
                     loading="lazy"
                     decoding="async"
                   />
@@ -594,12 +600,9 @@ const MaxxZip = () => {
           <div className="maxx-zip-image-pause" role="group" aria-label="Maxx-Zip exterior shade installations">
             <figure>
               <img
-                src={cornerPatioImage}
-                srcSet={responsive["patio-corner"] + ", " + cornerPatioImage + " 1722w"}
+                {...cornerPatioImage}
                 sizes="(max-width: 767px) 100vw, 50vw"
                 alt="Exterior roller shade over a dining patio facing the water and mountains"
-                width="1722"
-                height="1260"
                 loading="lazy"
                 decoding="async"
               />
@@ -607,12 +610,9 @@ const MaxxZip = () => {
             </figure>
             <figure>
               <img
-                src={eveningPatioImage}
-                srcSet={responsive["covered-patio"] + ", " + eveningPatioImage + " 1728w"}
+                {...eveningPatioImage}
                 sizes="(max-width: 767px) 100vw, 50vw"
                 alt="Maxxmar exterior shade lowered over a poolside dining area at dusk"
-                width="1728"
-                height="1153"
                 loading="lazy"
                 decoding="async"
               />
@@ -645,12 +645,8 @@ const MaxxZip = () => {
             </div>
           </div>
         </section>
-
-      </main>
-
-      <Footer />
-    </>
+      </div>
   );
-};
+}
 
 export default MaxxZip;

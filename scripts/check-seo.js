@@ -3,6 +3,7 @@ const { gunzipSync } = require("node:zlib");
 const assert = require("node:assert/strict");
 const { JSDOM } = require("jsdom");
 const snapshot = require("../src/generated/site.json");
+const maxxZip = require("../src/content/maxxZip.json");
 
 const origin = "https://www.marilynswindows.com";
 const read = path => fs.readFileSync("build/" + path, "utf8");
@@ -98,6 +99,9 @@ for (const route of [...routes, ...legal, "/404"]) {
   descriptions.add(description);
   titles.add(doc.title);
   const nodes = JSON.parse(one('script[type="application/ld+json"]').textContent)["@graph"];
+  if (route === maxxZip.path) {
+    assert(nodes.some(n => n["@type"] === "Service" && n.url === url), "Missing Maxx-Zip service");
+  }
   assert(nodes.some(n => n["@type"] === "LocalBusiness" && n.telephone && n.address));
   assert(nodes.some(n => n["@id"] === url && n.isPartOf["@id"] === origin + "/#website"), route);
   if (route !== "/") {
@@ -149,11 +153,7 @@ for (let i = 0; i < 2; i++) for (const url of [...reached]) {
   for (const next of edges.get(url)) reached.add(next);
 }
 for (const route of routes) {
-  if (route === "/maxx-zip-exterior-roller-shades" && !reached.has(route)) {
-    console.warn(route + " has no link within two steps of home.");
-  } else {
-    assert(reached.has(route), route + " not within two links of home");
-  }
+  assert(reached.has(route), route + " not within two links of home");
 }
 
 const projectPaths = routes.filter(route => route.startsWith("/gallery/room/"));
@@ -165,8 +165,23 @@ for (const url of projectPaths) {
   assert(description && compact(description.textContent), "Missing project description " + url);
   assert(compact(reference).includes(compact(description.textContent)), "Missing project reference " + url);
 }
-for (const post of snapshot.posts) assert(edges.get("/blog").has("/blog/post/" + post.fields.slug));
-const product = documents.get("/maxx-zip-exterior-roller-shades");
+const blog = documents.get("/blog");
+const entries = [
+  maxxZip,
+  ...snapshot.posts.map(({ fields }) => ({ path: "/blog/post/" + fields.slug, dateCreated: fields.dateCreated })),
+];
+const ordered = entries.sort((a, b) => Date.parse(b.dateCreated) - Date.parse(a.dateCreated)).map(entry => entry.path);
+assert.deepEqual(all(blog, "main .link-container a").map(link => link.pathname), ordered, "Blog archive order");
+assert.equal(blog.querySelector(".news-listing .post-title a").pathname, ordered[0], "Featured post");
+for (const path of ["/blog", ...ordered]) {
+  const excluded = path === "/blog" ? ordered[0] : path;
+  const links = all(documents.get(path), ".embla-related-blog .post-title a");
+  assert.deepEqual(links.map(link => link.pathname).sort(), ordered.filter(url => url !== excluded).sort(),
+    path + " must link to all other entries exactly once in More From Marilyn");
+}
+assert(edges.get("/services").has(maxxZip.path), "Missing Maxx-Zip link on Services");
+assert(!routes.includes("/blog/post" + maxxZip.path), "Duplicate Maxx-Zip article route");
+const product = documents.get(maxxZip.path);
 assert.equal(all(product, "table caption").length, 2);
 for (const row of all(product, "tbody tr")) {
   const cells = Array.from(row.cells, cell => compact(cell.textContent));
