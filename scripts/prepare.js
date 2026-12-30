@@ -59,7 +59,7 @@ function publishedPosts(entries) {
   });
 }
 
-async function images() {
+async function generateProductImages() {
   const output = "src/generated/responsive";
   await fs.mkdir(output, { recursive: true });
   const sources = [];
@@ -77,26 +77,29 @@ async function images() {
   await fs.writeFile(output + "/index.js", "const responsive = {\n" + sources.join(",\n") + "\n};\nexport default responsive;\n");
 }
 
-async function prepare() {
+async function fetchBlog() {
   const client = createClient({
     space: process.env.REACT_APP_CONTENTFUL_SPACE,
     accessToken: process.env.REACT_APP_CONTENTFUL_TOKEN,
   });
-  const fetch = (type, order) => collection(client, type, order);
   const [posts, blog, article] = await Promise.all([
-    fetch("blogPosts", "-fields.dateCreated"),
-    fetch("blog"), fetch("blogPostBanner"),
+    collection(client, "blogPosts", "-fields.dateCreated"),
+    collection(client, "blog"),
+    collection(client, "blogPostBanner"),
   ]);
-  const site = {
-    year: new Date().getUTCFullYear(),
+  return {
     posts: publishedPosts(posts),
     blogBanner: image(blog[0].fields.backgroundImage[0]).secure_url,
     articleBanner: image(article[0].fields.image[0]).secure_url,
   };
-  assert(site.posts.length, "No published blog posts");
-  await images();
+}
+
+async function prepare() {
+  const [blog] = await Promise.all([fetchBlog(), generateProductImages()]);
+  assert(blog.posts.length, "No published blog posts");
+  const site = { year: new Date().getUTCFullYear(), ...blog };
   await fs.writeFile("src/generated/site.json", JSON.stringify(site));
-  console.log("Prepared %d articles", site.posts.length);
+  console.log("Prepared %d blog articles and responsive product images", blog.posts.length);
 }
 
 prepare().catch(error => {
