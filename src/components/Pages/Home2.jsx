@@ -9,7 +9,7 @@ import About22 from '../Segments/About22';
 import Services from "./../Segments/Services";
 import ClientsLogoEmbla from "./../Segments/ClientsLogoEmbla";
 import TestimonialsEmbla from "./../Segments/TestimonialsEmbla";
-import LatestProjectsEmbla from "./../Segments/LatestProjectsEmbla";
+import LatestProjects from "../Segments/LatestProjects";
 
 import Contact from "../Segments/Contact";
 import Footer from "../Common/Footer";
@@ -41,7 +41,7 @@ const Home2 = () => {
         <About22 />
 
         <Services showButton={true} />
-        <LatestProjectsEmbla />
+        <LatestProjects />
         <ClientsLogoEmbla content={homeSuppliers} />
         <TestimonialsEmbla />
         <Contact />

@@ -48,4 +48,5 @@ export const projects = [
   kitchenPantry,
   modernLivingRoom,
   homeOffice,
-].sort((a, b) => a.priority - b.priority);
+].sort((a, b) => a.priority - b.priority)
+  .map(project => ({ ...project, path: "/gallery/room/" + project.slug }));

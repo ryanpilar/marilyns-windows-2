@@ -7,7 +7,7 @@ import Banner from "../Segments/Banner";
 import About2 from "../Segments/About2";
 import AboutImages from "../Segments/AboutImages";
 import AboutColumns from "../Segments/AboutColumns";
-import LatestProjects from "../Segments/LatestProjectsEmbla";
+import LatestProjects from "../Segments/LatestProjects";
 import Footer from "../Common/Footer";
 import { banners } from "../../content/banners";
 import { aboutImages } from "../../content/about";

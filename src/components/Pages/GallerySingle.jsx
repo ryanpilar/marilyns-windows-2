@@ -5,7 +5,7 @@ import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
 import NotFound from "./NotFound";
 import SEO from "../Segments/SEO";
 import Header3 from "../Common/Header3";
-import LatestProjects2 from "../Segments/LatestProjects2";
+import RelatedProjects from "../Segments/RelatedProjects";
 import Footer from "../Common/Footer";
 
 const GallerySingle = () => {
@@ -13,8 +13,7 @@ const GallerySingle = () => {
   const project = projects.find(item => item.slug === slug);
   if (!project) return <NotFound />;
 
-  const { title, description, metaDescription, image } = project;
-  const path = "/gallery/room/" + slug;
+  const { title, description, metaDescription, image, path } = project;
   return (
     <>
       <SEO
@@ -104,11 +103,7 @@ const GallerySingle = () => {
           </div>
         </div>
         <div className="page-content">
-          <LatestProjects2
-            excludedSlug={slug}
-            sectionClassName="gallery-single-related-spacing"
-            outerContainerClassName="p-lr10 gallery-single-mobile-gutter"
-          />
+          <RelatedProjects excludedSlug={slug} />
         </div>
       </main>
       <Footer />

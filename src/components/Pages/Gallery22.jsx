@@ -1,5 +1,5 @@
 import "./Gallery22.css";
-import "../Common/GalleryCards.css";
+import ProjectCard from "../Common/ProjectCard";
 import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { banners } from "../../content/banners";
@@ -12,7 +12,6 @@ import Banner from "../Segments/Banner";
 import Footer from "../Common/Footer";
 
 const Gallery22 = () => {
-  const [openCards, setOpenCards] = useState({});
   const [activeFilter, setActiveFilter] = useState("*");
   const filters = [
     { label: "Bed", filter: ".Bedroom" },
@@ -27,26 +26,6 @@ const Gallery22 = () => {
   const cononicalLocation = useLocation();
 
   const grid = useMasonry(activeFilter);
-
-  const toggleCardOverlay = (slug) => {
-    setOpenCards((previous) => ({
-      ...previous,
-      [slug]: !previous[slug],
-    }));
-  };
-
-  const closeCardOverlay = (event, slug) => {
-    event.preventDefault();
-    event.stopPropagation();
-    const card = event.currentTarget.closest(".gallery-click-overlay-card");
-    setOpenCards((previous) => ({
-      ...previous,
-      [slug]: false,
-    }));
-    if (card) {
-      card.focus();
-    }
-  };
 
   const handleFilterTabKeyDown = (event, index) => {
     const horizontalKeys = ["ArrowRight", "ArrowLeft", "Home", "End"];
@@ -213,74 +192,7 @@ const Gallery22 = () => {
                       className={`${project.filter} masonry-item col-lg-3 col-md-6 col-sm-6 m-b30 `}
                     >
                       <div className="add-box-shadow p-a5">
-                        <div
-                          className="wt-img-effect wt-img-black-bg gallery-click-overlay-card"
-                          onClick={() => toggleCardOverlay(project.slug)}
-                          onKeyDown={(event) => {
-                            if (event.key === "Enter" || event.key === " ") {
-                              event.preventDefault();
-                              toggleCardOverlay(project.slug);
-                            }
-                          }}
-                          role="button"
-                          tabIndex={0}
-                          aria-label={`Toggle details for ${project.title}`}
-                        >
-                          <div className="img-opacity ">
-                            <img
-                              src={project.image.thumbnail.src}
-                              alt={project.image.alt}
-                              loading="lazy"
-                              decoding="async"
-                              fetchpriority="low"
-                              data-caption={project.image.caption}
-                              data-pin-description={project.image.dataPin}
-                              width={project.image.thumbnail.width}
-                              height={project.image.thumbnail.height}
-                            />
-                          </div>
-                          <div
-                            className={`overlay-bx-2 gallery-click-overlay${
-                              openCards[project.slug] ? " is-open" : ""
-                            }`}
-                            aria-hidden={!openCards[project.slug]}
-                            inert={openCards[project.slug] ? undefined : ""}
-                          >
-                            <div className="line-amiation">
-                              <div className="text-white font-weight-300 p-a40">
-                                <button
-                                  type="button"
-                                  className="gallery-click-overlay-close"
-                                  aria-label="Close card details"
-                                  onClick={(event) =>
-                                    closeCardOverlay(event, project.slug)
-                                  }
-                                >
-                                  <span
-                                    className="gallery-click-overlay-close-icon"
-                                    aria-hidden="true"
-                                  ></span>
-                                </button>
-                                <h3 className="gallery-click-overlay-title text-white font-20 letter-spacing-1 text-uppercase">
-                                  {project.title}
-                                </h3>
-                                <p className="gallery-click-overlay-description">
-                                  {project.description}
-                                </p>
-                                <NavLink
-                                  to={`/gallery/room/${project.slug}`}
-                                  className="gallery-click-overlay-see-more"
-                                  onClick={(event) => event.stopPropagation()}
-                                >
-                                  View Project
-                                  <span className="sr-only">
-                                    : {project.title}
-                                  </span>
-                                </NavLink>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
+                        <ProjectCard project={project} />
                       </div>
                     </div>
                   ))}
