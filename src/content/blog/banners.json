@@ -1,0 +1,18 @@
+{
+  "blogBanner": {
+    "src": "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_south_east,q_auto,w_2000/f_auto/q_auto/v1675763150/marilyns-windows/backgrounds-banners/marilyn-computer-2_crop2.webp",
+    "alt": "marilyn on the computer doing work",
+    "caption": "marilyn on the computer doing work",
+    "dataPin": "marilyn on the computer doing work",
+    "width": 2000,
+    "height": 1200
+  },
+  "articleBanner": {
+    "src": "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,q_auto,w_2000/f_auto/q_auto/v1675936823/marilyns-windows/about-me/marilyn-sewing-2_crop4.webp",
+    "alt": "marilyn sewing custom made pillows with her favourite bernina",
+    "caption": "marilyn sewing with her favourite bernina",
+    "dataPin": "marilyn sewing custom made pillows with her favourite bernina",
+    "width": 2000,
+    "height": 1200
+  }
+}
