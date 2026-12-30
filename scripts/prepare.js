@@ -2,17 +2,15 @@ const fs = require("node:fs/promises");
 const assert = require("node:assert/strict");
 const sharp = require("sharp");
 const { createClient } = require("contentful");
-const serializeSlide = require("../generate-hero-slides");
 require("dotenv").config();
 
-// A null order preserves the original site's default Contentful query.
 async function collection(client, type, order = "-sys.createdAt") {
   const items = [];
   let total;
   do {
     const result = await client.getEntries({
       content_type: type, skip: items.length, limit: 100,
-      ...(order ? { order: order + ",sys.id" } : {}),
+      order: order + ",sys.id",
     });
     total ??= result.total;
     assert.equal(result.total, total, type + " changed during pagination");
@@ -99,17 +97,16 @@ async function prepare() {
     accessToken: process.env.REACT_APP_CONTENTFUL_TOKEN,
   });
   const fetch = (type, order) => collection(client, type, order);
-  const [posts, rooms, about, gallery, blog, article, services, slider] = await Promise.all([
+  const [posts, rooms, about, gallery, blog, article, services] = await Promise.all([
     fetch("blogPosts", "-fields.dateCreated"), fetch("gallery", "fields.priority"),
     fetch("aboutFull"), fetch("banner"), fetch("blog"), fetch("blogPostBanner"),
-    fetch("servicesFull"), fetch("slider", null),
+    fetch("servicesFull"),
   ]);
   const story = about[0].fields;
   const service = services[0].fields;
   const site = {
     year: new Date().getUTCFullYear(),
     posts: details(posts, true), rooms: details(rooms, false),
-    slides: slider.map(serializeSlide).filter(Boolean),
     galleryBanner: image(gallery[0].fields.backgroundImage[0]).secure_url,
     blogBanner: image(blog[0].fields.backgroundImage[0]).secure_url,
     articleBanner: image(article[0].fields.image[0]).secure_url,
@@ -125,7 +122,7 @@ async function prepare() {
       warranty: { image: image(service.warrantyImage[0]) },
     },
   };
-  assert(site.slides.length && site.posts.length && site.rooms.length, "Incomplete site data");
+  assert(site.posts.length && site.rooms.length, "Incomplete site data");
   await images();
   await fs.writeFile("src/generated/site.json", JSON.stringify(site));
   console.log("Prepared %d articles and %d projects", site.posts.length, site.rooms.length);

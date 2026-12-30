@@ -10,6 +10,8 @@ const SliderSingle = ({
     return <div className="hero-carousel__image-placeholder" aria-hidden="true" />;
   }
 
+  // Preserve the original aspect ratio used by the carousel before each crop loads.
+  const { width, height } = slide.original;
   return (
     <img
       className="hero-carousel__image"
@@ -22,8 +24,8 @@ const SliderSingle = ({
       loading="eager"
       fetchpriority={isPriority ? "high" : "low"}
       decoding="async"
-      width={slide.width || 2000}
-      height={slide.height || 1200}
+      width={width}
+      height={height}
       draggable="false"
       onLoad={onLoadComplete}
       onError={onLoadComplete}

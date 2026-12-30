@@ -2,11 +2,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import Fade from "embla-carousel-fade";
-import { slides } from "../../content/published";
+import { heroSlides as slides } from "../../content/heroSlides";
 import SliderSingle from "./SliderSingle";
 
 const AUTOPLAY_DELAY = 8000;
-
 
 const Slider22 = () => {
   const heroRef = useRef(null);
