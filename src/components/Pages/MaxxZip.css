@@ -11,7 +11,7 @@
 }
 
 .maxx-zip-page p,
-.maxx-zip-page li,
+.maxx-zip-numbered-list li,
 .maxx-zip-page td,
 .maxx-zip-page th,
 .maxx-zip-page dd {
@@ -36,9 +36,8 @@
   text-transform: capitalize;
 }
 
-.maxx-zip-page .hatton {
+.maxx-zip-hero .hatton {
   font-family: "Hatton", "Hatton-light", Georgia, serif;
-  font-weight: 400;
 }
 
 .maxx-zip-hero {
@@ -121,7 +120,8 @@
 }
 
 .maxx-zip-hero__explore,
-.maxx-zip-hero__contact {
+.maxx-zip-hero__contact,
+.maxx-zip-button {
   display: inline-block;
   font-size: 12px;
   font-weight: 600;
@@ -143,7 +143,8 @@
   color: #fff;
 }
 
-.maxx-zip-hero__contact {
+.maxx-zip-hero__contact,
+.maxx-zip-button {
   background: var(--maxx-ink);
   border: 1px solid var(--maxx-ink);
   color: #fff;
@@ -155,63 +156,67 @@
   color: var(--maxx-ink);
 }
 
-.maxx-zip-text-link {
-  border-bottom: 1px solid currentColor;
+.maxx-zip-button:hover,
+.maxx-zip-button:focus,
+.maxx-zip-button--outline {
+  background: transparent;
   color: var(--maxx-ink);
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1.6px;
-  padding-bottom: 5px;
-  text-transform: uppercase;
 }
 
-.maxx-zip-text-link:hover,
-.maxx-zip-text-link:focus {
-  color: #b87939;
-}
-
-.maxx-zip-text-link--light {
+.maxx-zip-button--outline:hover,
+.maxx-zip-button--outline:focus {
+  background: var(--maxx-ink);
   color: #fff;
 }
 
-.maxx-zip-breadcrumbs {
+.maxx-zip-spec-link {
   align-items: center;
   display: flex;
-  flex-wrap: wrap;
-  font-size: 12px;
-  gap: 8px;
-  letter-spacing: 0.5px;
-  padding: 22px 0;
-  text-transform: uppercase;
-}
-
-.maxx-zip-breadcrumbs a {
-  color: inherit;
-}
-
-.maxx-zip-breadcrumbs a:hover,
-.maxx-zip-breadcrumbs a:focus {
-  color: #b87939;
+  gap: 7px;
+  justify-content: center;
 }
 
 .maxx-zip-section {
   padding: 92px 0;
 }
 
-.maxx-zip-copy h2,
-.maxx-zip-section-heading h2,
-.maxx-zip-fabric-intro h2,
-.maxx-zip-benefits h2,
-.maxx-zip-faq h2 {
+.maxx-zip-section.maxx-zip-introduction {
+  padding-top: 0;
+}
+
+/* Some sections sit under a parent heading and use an h3 in the outline. */
+.maxx-zip-article h2,
+.maxx-zip-section-title {
   font-size: clamp(43px, 4.5vw, 68px);
+  font-weight: 500;
   letter-spacing: -1.3px;
   line-height: 1.04;
+  text-transform: capitalize;
+  text-wrap: balance;
+}
+
+.maxx-zip-page h2 {
   margin: 0 0 28px;
 }
 
+.maxx-zip-guide-block h2,
+.maxx-zip-section-title {
+  margin: 0;
+}
+
+.maxx-zip-page h3:not(.maxx-zip-section-title),
+.maxx-zip-page h4,
+.maxx-zip-guide-list dt {
+  font-family: "PT Serif", Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+  /* Georgia falls back to regular at 500. */
+  -webkit-text-stroke: 0.016em currentColor;
+}
+
 .maxx-zip-copy p,
-.maxx-zip-section-heading p,
 .maxx-zip-fabric-intro p {
   max-width: 620px;
 }
@@ -221,14 +226,18 @@
   line-height: 1.65 !important;
 }
 
-.maxx-zip-editorial-row,
-.maxx-zip-specification-row {
+.maxx-zip-editorial-row {
   align-items: center;
   display: flex;
 }
 
 .maxx-zip-copy--intro {
+  align-self: flex-end;
   padding-right: 50px;
+}
+
+.maxx-zip-copy--intro p:last-child {
+  margin-bottom: 0;
 }
 
 .maxx-zip-framed-image {
@@ -286,7 +295,7 @@
   margin-bottom: 62px;
 }
 
-.maxx-zip-section-heading--narrow {
+.maxx-zip-section-heading--narrow h2 {
   max-width: 770px;
 }
 
@@ -349,11 +358,7 @@
 }
 
 .maxx-zip-numbered-list h3 {
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: 0.8px;
   margin: 0 0 4px;
-  text-transform: capitalize;
 }
 
 .maxx-zip-numbered-list p {
@@ -372,9 +377,13 @@
   color: #d8c0ad !important;
 }
 
-.maxx-zip-benefits__intro {
+.maxx-zip-benefits__intro,
+.maxx-zip-swatch-heading {
   align-items: end;
   display: flex;
+}
+
+.maxx-zip-benefits__intro {
   margin-bottom: 58px;
 }
 
@@ -382,10 +391,6 @@
   color: rgba(255, 255, 255, 0.78);
   font-size: 18px;
   line-height: 1.7;
-}
-
-.maxx-zip-benefits h2 {
-  font-size: clamp(43px, 4vw, 56px);
 }
 
 .maxx-zip-benefit-grid {
@@ -411,12 +416,17 @@
 }
 
 .maxx-zip-benefit h3 {
-  color: #fff;
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.35;
   margin: 0 0 14px;
-  text-transform: capitalize;
+}
+
+@media (min-width: 992px) {
+  .maxx-zip-section-heading h2 + p {
+    max-width: calc(100% * 2 / 3);
+  }
+
+  .maxx-zip-benefit h3 {
+    min-height: 2lh;
+  }
 }
 
 .maxx-zip-benefit p {
@@ -455,7 +465,7 @@
 }
 
 .maxx-zip-table thead th {
-  background: var(--maxx-ink);
+  background: var(--maxx-charcoal);
   color: #fff;
   font-size: 11px;
   font-weight: 600;
@@ -470,34 +480,149 @@
   white-space: nowrap;
 }
 
+.maxx-zip-fabrics .maxx-zip-table tr > :nth-child(2),
+.maxx-zip-fabrics .maxx-zip-table tr > :nth-child(3) {
+  white-space: nowrap;
+}
+
 .maxx-zip-table tbody tr:hover {
   background: rgba(233, 230, 223, 0.65);
 }
 
 .maxx-zip-swatch-heading {
-  align-items: end;
-  display: grid;
-  gap: 80px;
-  grid-template-columns: minmax(0, 1fr) 380px;
-  margin: 82px 0 34px;
+  margin-top: 82px;
+  margin-bottom: 34px;
+}
+
+.maxx-zip-swatch-heading p:last-child {
+  margin-bottom: 0;
+}
+
+.maxx-zip-page #applications,
+.maxx-zip-page #fabric-options {
   scroll-margin-top: 120px;
 }
 
-.maxx-zip-swatch-heading h3 {
-  font-size: clamp(38px, 4vw, 56px);
-  line-height: 1.05;
+.maxx-zip-specifications .maxx-zip-guide-block {
+  margin-top: 92px;
+}
+
+.maxx-zip-introduction .maxx-zip-guide-block {
+  margin-top: 108px;
+}
+
+.maxx-zip-note {
+  display: grid;
+  gap: 20px 40px;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 24px;
+}
+
+.maxx-zip-note p {
   margin: 0;
 }
 
-.maxx-zip-swatch-heading > p {
-  font-size: 14px;
-  line-height: 1.65;
+.maxx-zip-guide-list {
+  display: grid;
+  gap: 30px 40px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 36px 0;
+}
+
+.maxx-zip-introduction .maxx-zip-guide-list,
+.maxx-zip-care .maxx-zip-guide-list {
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 0;
+}
+
+.maxx-zip-guide-list > div {
+  border-top: 1px solid rgba(27, 27, 25, 0.22);
+  padding-top: 20px;
+}
+
+.maxx-zip-guide-list dt {
+  margin-bottom: 10px;
+}
+
+:is(.maxx-zip-introduction, .maxx-zip-care) .maxx-zip-guide-list > div:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+@media (min-width: 768px) {
+  :is(.maxx-zip-introduction, .maxx-zip-care) .maxx-zip-guide-list > div:nth-child(2) {
+    border-top: none;
+    padding-top: 0;
+  }
+}
+
+.maxx-zip-guide-list dd {
+  line-height: 1.6;
+  margin: 0;
+}
+
+.maxx-zip-example {
+  margin-top: 10px;
+}
+
+.maxx-zip-example h3 {
+  margin: 0 0 10px;
+  text-transform: none;
+}
+
+.maxx-zip-example p:last-child {
+  margin: 0;
+}
+
+.maxx-zip-care {
+  background: var(--maxx-charcoal);
+  color: #fff;
+}
+
+.maxx-zip-care .maxx-zip-guide-list > div {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.maxx-zip-care .maxx-zip-guide-list dd {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.maxx-zip-consultation {
+  background: #fff;
+}
+
+.maxx-zip-example__actions,
+.maxx-zip-consultation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  text-align: center;
+}
+
+.maxx-zip-example__actions {
+  justify-content: center;
+}
+
+@media (max-width: 540px) {
+  .maxx-zip-example__actions {
+    flex-direction: column;
+    margin-inline: auto;
+    width: fit-content;
+  }
+
+  .maxx-zip-consultation__actions {
+    flex-direction: column;
+  }
+
+  .maxx-zip-swatch-carousel .maxx-zip-button,
+  .maxx-zip-consultation__actions .maxx-zip-button {
+    padding-inline: 10px;
+  }
 }
 
 .maxx-zip-swatch-carousel {
   --embla-slide-gap: 24px;
   --embla-slide-size: calc(33.333333% - 16px);
-  padding-bottom: 56px;
 }
 
 .maxx-zip-swatch-carousel__slide {
@@ -506,14 +631,29 @@
 }
 
 .maxx-zip-swatch-carousel .embla-section-carousel__navigation {
-  bottom: 0;
-  height: 36px;
-  position: absolute;
-  right: 0;
+  align-items: center;
+  display: flex;
+  height: auto;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.maxx-zip-swatch-carousel .embla-section-carousel__navigation::before {
+  border-left: 1px solid rgba(27, 27, 25, 0.22);
+  content: "";
+  height: 35px;
+  margin-inline: clamp(10px, 3vw, 20px);
+}
+
+.maxx-zip-swatch-carousel .maxx-zip-button {
+  order: -1;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .maxx-zip-swatch-carousel .embla-section-carousel__button {
   background: var(--maxx-ink);
+  flex-shrink: 0;
 }
 
 .maxx-zip-swatch {
@@ -551,10 +691,6 @@
 }
 
 .maxx-zip-swatch__label h4 {
-  font-family: "PT Serif", "Poppins", serif;
-  font-size: 29px;
-  font-weight: 400;
-  line-height: 1.1;
   margin: 0 0 7px;
 }
 
@@ -607,12 +743,32 @@
 }
 
 .maxx-zip-specifications {
+  --size-gutter: 15px;
   background: #fff;
   padding-bottom: 0;
 }
 
-.maxx-zip-specification-row .maxx-zip-copy {
-  padding-right: 50px;
+.maxx-zip-specification-row,
+.maxx-zip-example {
+  display: grid;
+  column-gap: 60px;
+}
+
+@media (min-width: 992px) {
+  .maxx-zip-specification-row,
+  .maxx-zip-example {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Let the sizing text set the row height. */
+  .maxx-zip-system-front {
+    contain: size;
+  }
+
+  .maxx-zip-system-front img {
+    height: 100%;
+    object-fit: contain;
+  }
 }
 
 .maxx-zip-system-front {
@@ -620,21 +776,37 @@
   box-shadow:
     0 0 0 10px #fff,
     8px 12px 10px rgba(0, 0, 0, 0.2);
-  margin: 10px 12px 28px 0;
-  padding: 55px;
+  margin: 4px 12px 28px 0;
+  padding: 18px;
+}
+
+.maxx-zip-specifications .maxx-zip-guide-list,
+.maxx-zip-spec-notes {
+  column-gap: calc(2 * var(--size-gutter));
 }
 
 .maxx-zip-size-table-wrap {
-  margin-top: 72px;
+  margin-top: 36px;
+  margin-inline: calc(-1 * var(--size-gutter));
+  width: auto;
 }
 
 .maxx-zip-size-table {
   min-width: 620px;
+  table-layout: fixed;
+}
+
+.maxx-zip-size-table th,
+.maxx-zip-size-table td {
+  padding-inline: var(--size-gutter);
+}
+
+.maxx-zip-size-table tbody th {
+  white-space: normal;
 }
 
 .maxx-zip-spec-notes {
   display: grid;
-  gap: 30px;
   grid-template-columns: repeat(3, 1fr);
   margin-top: 30px;
 }
@@ -664,27 +836,14 @@
   max-width: 310px;
 }
 
-.maxx-zip-faq__call {
-  background: var(--maxx-ink);
-  border: 1px solid var(--maxx-ink);
-  color: #fff;
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1.6px;
-  padding: 13px 20px;
-  text-transform: uppercase;
-  transition: background-color 0.2s ease, color 0.2s ease;
+.maxx-zip-faq__items section + section {
+  margin-top: 48px;
 }
 
-.maxx-zip-faq__call:hover,
-.maxx-zip-faq__call:focus {
-  background: transparent;
-  color: var(--maxx-ink);
-}
-
-.maxx-zip-faq__items {
-  border-top: 1px solid rgba(27, 27, 25, 0.22);
+.maxx-zip-faq__items h3 {
+  border-bottom: 1px solid rgba(27, 27, 25, 0.22);
+  margin: 0;
+  padding-bottom: 16px;
 }
 
 .maxx-zip-faq details {
@@ -773,17 +932,25 @@
 
   .maxx-zip-editorial-row,
   .maxx-zip-benefits__intro,
+  .maxx-zip-swatch-heading,
   .maxx-zip-fabric-intro,
-  .maxx-zip-faq__layout,
-  .maxx-zip-specification-row {
+  .maxx-zip-faq__layout {
     display: block;
   }
 
   .maxx-zip-copy,
-  .maxx-zip-copy--intro,
-  .maxx-zip-specification-row .maxx-zip-copy {
+  .maxx-zip-copy--intro {
     margin-bottom: 50px;
     padding-right: 15px;
+  }
+
+  .maxx-zip-specification-row {
+    row-gap: 50px;
+  }
+
+  .maxx-zip-system-front {
+    margin-top: 10px;
+    padding: 25px 55px;
   }
 
   .maxx-zip-size-table-wrap {
@@ -800,17 +967,25 @@
     padding-left: 0;
   }
 
+  .maxx-zip-example > div:first-child {
+    margin-bottom: 24px;
+  }
+
   .maxx-zip-system-grid {
     gap: 45px;
     grid-template-columns: 1fr;
   }
 
-  .maxx-zip-benefits__intro > div:last-child {
-    margin-left: 0;
-  }
-
   .maxx-zip-swatch-carousel {
     --embla-slide-size: calc(50% - 12px);
+  }
+
+  .maxx-zip-swatch-heading h3 {
+    margin-bottom: 20px;
+  }
+
+  .maxx-zip-consultation .maxx-zip-copy {
+    margin-bottom: 0;
   }
 
   .maxx-zip-image-pause {
@@ -833,7 +1008,7 @@
 
 @media (max-width: 767.98px) {
   .maxx-zip-page p,
-  .maxx-zip-page li,
+  .maxx-zip-numbered-list li,
   .maxx-zip-page td,
   .maxx-zip-page th,
   .maxx-zip-page dd {
@@ -868,16 +1043,8 @@
     letter-spacing: clamp(3px, 1.5vw, 7px);
   }
 
-  .maxx-zip-breadcrumbs {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-
-  .maxx-zip-copy h2,
-  .maxx-zip-section-heading h2,
-  .maxx-zip-fabric-intro h2,
-  .maxx-zip-benefits h2,
-  .maxx-zip-faq h2 {
+  .maxx-zip-article h2,
+  .maxx-zip-section-title {
     font-size: 42px;
   }
 
@@ -919,12 +1086,13 @@
   }
 
   .maxx-zip-swatch-heading {
-    display: block;
     margin-top: 75px;
   }
 
-  .maxx-zip-swatch-heading > p {
-    margin-top: 20px;
+  .maxx-zip-page .maxx-zip-guide-list,
+  .maxx-zip-note {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .maxx-zip-swatch-carousel {

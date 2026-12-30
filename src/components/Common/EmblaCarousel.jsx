@@ -13,6 +13,7 @@ const EmblaCarousel = ({
   autoplay,
   children,
   className,
+  navigationAction,
   navigationClassName,
   options,
   showNavigation = false,
@@ -130,6 +131,7 @@ const EmblaCarousel = ({
             navigationClassName
           )}
         >
+          {navigationAction}
           <button
             className="embla-section-carousel__button embla-section-carousel__button--previous"
             type="button"

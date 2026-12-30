@@ -123,6 +123,23 @@
   padding-top: 60px;
 }
 
+.embla-related-blog .embla-section-carousel__slide {
+  display: flex;
+}
+
+.embla-related-blog .blog-grid,
+.embla-related-blog .wt-post-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.embla-related-blog .wt-post-info > .site-button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
 .embla-related-blog .embla-section-carousel__navigation {
   left: 0;
   position: absolute;
