@@ -313,9 +313,17 @@ function masonryBox() {
 				stamp: '.stamp'
 			});
 			
-		$grid.imagesLoaded().progress( function() {
-				$grid.isotope('layout');
+		// The thumbnails reserve their dimensions. Reflow on native load events
+		// without forcing the browser to fetch every offscreen image.
+		var pendingLayout = false;
+		$grid.find('img').one('load', function() {
+			if (pendingLayout) return;
+			pendingLayout = true;
+			window.requestAnimationFrame(function() {
+				pendingLayout = false;
+				if ($grid[0].isConnected) $grid.isotope('layout');
 			});
+		});
 
 		jQuery('.masonry-filter li').on('click',function() {                           
 			var selector = jQuery(this).find("[data-filter]").first().attr('data-filter');
@@ -325,4 +333,4 @@ function masonryBox() {
 			return false;
 		});
 	}
-}	
+}
