@@ -1,25 +1,6 @@
 import EmblaCarousel from "../Common/EmblaCarousel";
 
-const normalizeSupplier = (supplier) => {
-  if (!supplier.fields) {
-    return supplier;
-  }
-
-  const logo = supplier.fields.logo?.[0];
-
-  return {
-    title: supplier.fields.title,
-    website: supplier.fields.companyWebsite,
-    image: {
-      src: logo?.secure_url,
-      alt: logo?.context?.custom?.alt || supplier.fields.title,
-    },
-  };
-};
-
-const ClientsLogo = ({ content = [], supplierList }) => {
-  const suppliers = content.map(normalizeSupplier);
-
+const ClientsLogo = ({ content: suppliers = [], supplierList }) => {
   return (
     <>
       <div

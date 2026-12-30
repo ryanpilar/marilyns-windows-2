@@ -99,10 +99,10 @@ async function prepare() {
     accessToken: process.env.REACT_APP_CONTENTFUL_TOKEN,
   });
   const fetch = (type, order) => collection(client, type, order);
-  const [posts, rooms, about, gallery, blog, article, services, suppliers, slider] = await Promise.all([
+  const [posts, rooms, about, gallery, blog, article, services, slider] = await Promise.all([
     fetch("blogPosts", "-fields.dateCreated"), fetch("gallery", "fields.priority"),
     fetch("aboutFull"), fetch("banner"), fetch("blog"), fetch("blogPostBanner"),
-    fetch("servicesFull"), fetch("affiliates", null), fetch("slider", null),
+    fetch("servicesFull"), fetch("slider", null),
   ]);
   const story = about[0].fields;
   const service = services[0].fields;
@@ -124,8 +124,6 @@ async function prepare() {
       install: { image: image(service.installImage[0]) },
       warranty: { image: image(service.warrantyImage[0]) },
     },
-    affiliates: suppliers.map(({ fields: { title, companyWebsite, logo } }) =>
-      ({ fields: { title, companyWebsite, logo: logo.map(image) } })),
   };
   assert(site.slides.length && site.posts.length && site.rooms.length, "Incomplete site data");
   await images();

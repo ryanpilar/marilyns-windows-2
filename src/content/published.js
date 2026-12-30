@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import snapshot from "../generated/site.json";
 
 export const {
-  year, posts, rooms, about, affiliates, slides, galleryBanner, blogBanner,
+  year, posts, rooms, about, slides, galleryBanner, blogBanner,
   articleBanner, serviceBanner, designProcess,
 } = snapshot;
 
