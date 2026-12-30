@@ -55,14 +55,11 @@ const GallerySingle = () => {
                     height={image.height}
                   >
                     <img
-                      src={image.src}
-                      {...responsivePhoto(image.src, "(min-width: 1200px) 1170px, 100vw")}
+                      {...responsivePhoto(image, "(min-width: 1200px) 1170px, 100vw")}
                       fetchpriority="high"
                       alt={image.alt}
                       data-caption={image.caption}
                       data-pin-description={image.dataPin}
-                      width={image.width}
-                      height={image.height}
                     />
                   </div>
                 </div>

@@ -40,7 +40,7 @@ const Services = () => {
           titleTag="div"
           titleDecorative={true}
           pagename="Services"
-          bgimage={banners.services.src}
+          bgimage={banners.services}
           posLeft={true}
           // posRight={true}
         />

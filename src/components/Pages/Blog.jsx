@@ -1,3 +1,4 @@
+import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
 import React from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { posts, blogBanner } from "../../content/published";
@@ -14,8 +15,6 @@ const Blog = () => {
     isHover: false,
   });
   const featuredImage = featured?.fields?.blogImages?.[0];
-  const featuredImageWidth = featuredImage?.width || 1200;
-  const featuredImageHeight = featuredImage?.height || 750;
 
   const cononicalLocation = useLocation();
 
@@ -31,8 +30,8 @@ const Blog = () => {
         description={`Interesting articles about window treatments and the wonderful world of drapery. Learn about industry trends, gain good advice, or read frequently asked questions.`}
         location={ cononicalLocation.pathname }
         robots={'index, follow'}
-        image={featuredImage.secure_url}
-        imageAlt={featuredImage.context.custom.alt || posts[0].fields.descriptiveTitle}
+        image={featuredImage.src}
+        imageAlt={featuredImage.alt || featured.fields.descriptiveTitle}
         breadcrumbs={[
           {name: "Home", path: "/"},
           {name: "Blog", path: "/blog"},
@@ -137,19 +136,13 @@ const Blog = () => {
                               aria-label={`Read blog post: ${featured.fields.descriptiveTitle}`}
                             >
                               <img
-                                src={
-                                  featured.fields.blogImages[0]
-                                    .secure_url
-                                }
+                                {...responsivePhoto(featuredImage, "(min-width: 992px) 650px, (min-width: 768px) 716px, calc(100vw - 34px)")}
                                 alt={normalizeAltText(
-                                  featured.fields.blogImages[0].context
-                                    .custom.alt,
+                                  featuredImage.alt,
                                   featured.fields.descriptiveTitle
                                     ? `${featured.fields.descriptiveTitle} image`
                                     : "Blog post image"
                                 )}
-                                width={featuredImageWidth}
-                                height={featuredImageHeight}
                                 loading="eager"
                                 fetchpriority="high"
                               />

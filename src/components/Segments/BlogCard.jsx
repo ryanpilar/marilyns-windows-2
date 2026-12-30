@@ -5,6 +5,7 @@ import { normalizeAltText } from "../../utils/contentfulText";
 const BlogCard = ({ passItem, passIndex }) => {
 
   const post = passItem;
+  const image = post.fields.blogImages[0];
 
   const [blackOpacity, setBlackOpacity] = useState({
     isHover: false,
@@ -31,19 +32,17 @@ const BlogCard = ({ passItem, passIndex }) => {
 
                 <Link to={`/blog/post/${post.fields.slug}`}>
                   <img
-                    src={post.fields.blogImages[0].secure_url}
+                    src={image.src}
                     alt={normalizeAltText(
-                      post.fields.blogImages[0].context.custom.alt,
+                      image.alt,
                       post.fields.descriptiveTitle
                         ? `${post.fields.descriptiveTitle} image`
                         : "Blog post image"
                     )}
-                    data-pin-description={
-                      post.fields.blogImages[0].context.custom.dataPin
-                    }
-                    data-caption={post.fields.blogImages[0].context.custom.caption}
-                    width={800}
-                    height={500}
+                    data-pin-description={image.dataPin}
+                    data-caption={image.caption}
+                    width={image.width}
+                    height={image.height}
                   />
                 </Link>
 

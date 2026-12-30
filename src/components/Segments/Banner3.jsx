@@ -16,7 +16,7 @@ const Banner3 = ({
       <div
         className="wt-bnr-inr3 overlay-wraper"
       >
-        <BannerBackgroundImage src={bgimage} />
+        <BannerBackgroundImage image={bgimage} />
         <div className="overlay-main bg-black opacity-01 " />
         <div className={`container ${posLeft ? `flex-bottom-left` : ''} ${posRight ? `flex-bottom-right` : ''}` }>
           {title && (

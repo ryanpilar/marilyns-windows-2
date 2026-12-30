@@ -101,7 +101,7 @@ const Gallery22 = () => {
         <Banner
           title={`Marilyn's Gallery`}
           pagename="Gallery"
-          bgimage={banners.gallery.src}
+          bgimage={banners.gallery}
           posLeft={true}
           // posRight={true}
         />

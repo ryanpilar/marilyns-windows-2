@@ -1,20 +1,17 @@
 import { responsivePhoto } from "../../utils/responsiveCloudinaryImage";
 import React from "react";
 
-export const BannerBackgroundImage = ({ src }) => {
-  if (!src) {
+export const BannerBackgroundImage = ({ image }) => {
+  if (!image?.src) {
     return null;
   }
 
   return (
     <img
       className="banner-background-image"
-      src={src}
-      {...responsivePhoto(src)}
+      {...responsivePhoto(image)}
       alt=""
       aria-hidden="true"
-      width={1920}
-      height={900}
       loading="eager"
       fetchpriority="high"
     />
@@ -36,7 +33,7 @@ const Banner = ({
       <div
         className="wt-bnr-inr overlay-wraper"
       >
-        <BannerBackgroundImage src={bgimage} />
+        <BannerBackgroundImage image={bgimage} />
         {/* <div className="overlay-main bg-black opacity-04 " /> */}
         <div className="overlay-main" />
         <div

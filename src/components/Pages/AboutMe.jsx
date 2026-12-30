@@ -39,7 +39,7 @@ const AboutMe = () => {
                 <Banner
                     title="Marilyn's Story"
                     pagename="About Us"
-                    bgimage={banners.about.src}
+                    bgimage={banners.about}
                     posLeft={true}
                     // posRight={true}
                 />

@@ -29,7 +29,7 @@ const PrivacyPolicy = () => {
             heading="Services"
             title="Privacy Policy"
             pagename=""
-            bgimage={banners.services.src}
+            bgimage={banners.services}
             posLeft={true}
             // posRight={true}
           />

@@ -33,6 +33,11 @@ export function responsiveSource({ src, width }, sizes = "100vw", maxWidth = 200
   return { srcSet: candidates.join(", "), sizes };
 }
 
+// Local content and the prepared blog use the same delivered image record.
+export function responsivePhoto({ src, width, height }, sizes, maxWidth) {
+  return { src, width, height, ...responsiveSource({ src, width }, sizes, maxWidth) };
+}
+
 export const buildResponsiveCloudinarySrcSet = (url, widths) =>
   widths
     .map(
@@ -40,11 +45,3 @@ export const buildResponsiveCloudinarySrcSet = (url, widths) =>
         `${limitWidth(url, width)} ${width}w`
     )
     .join(", ");
-
-export const responsivePhoto = (url, sizes = "100vw", max = 2000) =>
-  UPLOAD.test(url)
-    ? {
-        srcSet: buildResponsiveCloudinarySrcSet(url, [360, 480, 640, 800, 1000, 1280, 1600, 2000].filter(n => n <= max)),
-        sizes,
-      }
-    : {};

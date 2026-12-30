@@ -6,8 +6,11 @@ import Banner from "../Segments/Banner";
 import Contact from "../Segments/Contact";
 import SEO from "../Segments/SEO";
 
-const contactBannerImage =
-  "/assets/media/images/banners/contact-sewing-banner-v2.jpg";
+const contactBannerImage = {
+  src: "/assets/media/images/banners/contact-sewing-banner-v2.jpg",
+  width: 1619,
+  height: 971,
+};
 
 const ContactPage = () => {
   const canonicalLocation = useLocation();
@@ -23,7 +26,7 @@ const ContactPage = () => {
           { name: "Home", path: "/" },
           { name: "Contact", path: "/contact" },
         ]}
-        image={contactBannerImage}
+        image={contactBannerImage.src}
         imageAlt="Custom blue and green floral fabric being sewn in Marilyn's workroom"
       />
 

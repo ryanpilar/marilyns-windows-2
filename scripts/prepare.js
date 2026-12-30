@@ -2,6 +2,7 @@ const fs = require("node:fs/promises");
 const assert = require("node:assert/strict");
 const sharp = require("sharp");
 const { createClient } = require("contentful");
+const { measureBlogImages } = require("./image-dimensions");
 require("dotenv").config();
 
 async function collection(client, type, order = "-sys.createdAt") {
@@ -21,10 +22,10 @@ async function collection(client, type, order = "-sys.createdAt") {
   return items;
 }
 
-function image({ secure_url, width, height, context }) {
+function image({ secure_url, context }) {
   assert(secure_url?.startsWith("https://"), "Missing published image URL");
   const { alt, caption, dataPin } = context?.custom || {};
-  return { secure_url, width, height, context: { custom: { alt, caption, dataPin } } };
+  return { src: secure_url, alt, caption, dataPin };
 }
 
 // Keep public text and asset references, never full linked records or CMS metadata.
@@ -87,11 +88,13 @@ async function fetchBlog() {
     collection(client, "blog"),
     collection(client, "blogPostBanner"),
   ]);
-  return {
-    posts: publishedPosts(posts),
-    blogBanner: image(blog[0].fields.backgroundImage[0]).secure_url,
-    articleBanner: image(article[0].fields.image[0]).secure_url,
-  };
+  const published = publishedPosts(posts);
+  const blogBanner = image(blog[0].fields.backgroundImage[0]);
+  const articleBanner = image(article[0].fields.image[0]);
+  await measureBlogImages([
+    blogBanner, articleBanner, ...published.flatMap(post => post.fields.blogImages),
+  ]);
+  return { posts: published, blogBanner, articleBanner };
 }
 
 async function prepare() {

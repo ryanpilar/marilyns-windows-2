@@ -5,6 +5,7 @@ import { normalizeAltText } from "../../utils/contentfulText";
 
 
 const BlogCard2 = ({ item, index }) => {
+  const image = item.fields.blogImages[0];
   const postTitle = item.fields.descriptiveTitle || item.fields.title;
   const postLinkLabel = `Read blog post: ${postTitle}`;
 
@@ -32,17 +33,14 @@ const BlogCard2 = ({ item, index }) => {
                   aria-label={postLinkLabel}
                 >
                   <img
-                    src={item.fields.blogImages[0].secure_url}
-      {...responsivePhoto(item.fields.blogImages[0].secure_url, "(max-width: 640px) 92vw, 360px", 1000)}
-      loading="lazy" decoding="async"
+                    {...responsivePhoto(image, "(max-width: 640px) 92vw, 360px", 1000)}
+                    loading="lazy" decoding="async"
                     alt={normalizeAltText(
-                      item.fields.blogImages[0].context.custom.alt,
+                      image.alt,
                       item.fields.title
                         ? `${item.fields.title} image`
                         : "Blog post image"
                     )}
-                    width={800}
-                    height={500}
                   />
                 </Link>
               </div>

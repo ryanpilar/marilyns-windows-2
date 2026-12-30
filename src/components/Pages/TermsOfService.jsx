@@ -29,7 +29,7 @@ const TermsOfService = () => {
             heading="Services"
             title="Terms and Conditions"
             pagename="Services"
-            bgimage={banners.services.src}
+            bgimage={banners.services}
             posLeft={true}
             // posRight={true}
           />

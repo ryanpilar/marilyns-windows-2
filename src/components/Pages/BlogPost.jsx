@@ -111,11 +111,11 @@ const BlogPost = () => {
             headline: descriptiveTitle,
             description: metaDescription,
             author: blogAuthor,
-            image: hero.secure_url,
+            image: hero.src,
             datePublished: dateCreated,
             dateModified: singleBlogPost.sys.updatedAt,
           }}
-          imageAlt={normalizeAltText(hero.context.custom.alt, descriptiveTitle)}
+          imageAlt={normalizeAltText(hero.alt, descriptiveTitle)}
         />
 
         <Header3 />
@@ -181,21 +181,16 @@ const BlogPost = () => {
                               <div className="aon-thum-bx">
 
                                 <img
-                                  src={item.secure_url}
-                                  {...responsivePhoto(item.secure_url, "(min-width: 1000px) 1000px, 100vw", 1000)}
+                                  {...responsivePhoto(item, "(min-width: 1200px) 991px, (min-width: 992px) 940px, (min-width: 768px) 720px, calc(100vw - 30px)", 1000)}
                                   loading={index === 0 ? "eager" : "lazy"}
                                   alt={normalizeAltText(
-                                    item?.context?.custom?.alt,
+                                    item.alt,
                                     singleBlogPost?.fields?.descriptiveTitle
                                       ? `${singleBlogPost.fields.descriptiveTitle} image`
                                       : "Blog post image"
                                   )}
-                                  data-pin-description={
-                                    item.context.custom.dataPin
-                                  }
-                                  data-caption={item.context.custom.caption}
-                                  width="800"
-                                  height="500"
+                                  data-pin-description={item.dataPin}
+                                  data-caption={item.caption}
                                 />
 
                               </div>
