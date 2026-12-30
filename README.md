@@ -16,11 +16,13 @@ The site renders published React pages during the Netlify build. Visitors receiv
 
 ## Where to edit content
 
-The homepage slides, suppliers, non-blog banners, About photos and Services process photos live in `src/content/`. The image files remain on Cloudinary. Each record keeps the delivered image and its original separate. The hero preserves the original dimensions in its HTML for compatibility with the existing layout.
+The homepage slides, suppliers, non-blog banners, About photos and Services process photos live in `src/content/`. The image files remain on Cloudinary. Each record keeps the delivered image and its original separate. Homepage slides keep separate standard and wide crops. Smaller screens use a centered crop of the standard photo. When updating a slide, replace both crops or omit the optional `wide` entry, then run the image size check.
 
 Gallery projects live in `src/content/gallery/`. To add a project, create a file following an existing example and register it in `index.js`. Use a unique slug, set the display priority and update `updatedAt` when the project changes. The same records supply the gallery, project pages, carousels, sitemap and AI references.
 
 Only blog posts and the two blog banners come from Contentful. The build reads the published `blogPosts`, `blog` and `blogPostBanner` entries. It writes the blog data and footer year to `src/generated/site.json`. Changes to local content take effect from the code on the next build.
+
+Use the dimensions of the delivered photo for `width` and `height`. Contentful can report the original size even when Cloudinary serves a crop. During blog preparation, Sharp measures new Cloudinary images and caches their dimensions in `node_modules/.cache/blog-image-sizes.json`. A clean build needs access to those images. When replacing a photo, use its new versioned URL so the build measures it again. The manual image check always fetches the current files for local content.
 
 ## Run locally
 

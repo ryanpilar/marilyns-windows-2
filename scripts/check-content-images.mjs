@@ -1,11 +1,12 @@
 // Run manually after replacing a photo. Downloads images but never rewrites data.
 // node scripts/check-content-images.mjs reading-room
 // node scripts/check-content-images.mjs              (all local collections)
-import sharp from "sharp";
+import { measureImage } from "./image-dimensions.js";
 import { projects } from "../src/content/gallery/index.js";
 import { aboutImages } from "../src/content/about.js";
 import { alternateImages } from "../src/content/alternateImages.js";
 import { banners } from "../src/content/banners.js";
+import { homeAbout, homeAboutSecondary, homeServices } from "../src/content/homeContent.js";
 import { heroSlides } from "../src/content/heroSlides.js";
 import { designProcessImages } from "../src/content/services.js";
 import { suppliers } from "../src/content/suppliers.js";
@@ -26,6 +27,7 @@ function add(label, image) {
 function register(label, image) {
   add(label, image);
   add(label + ".original", image.original);
+  if (image.wide) add(label + ".wide", image.wide);
 }
 
 for (const project of projects) {
@@ -36,6 +38,9 @@ for (const project of projects) {
 if (slug && !checks.size) throw new Error(`Unknown project: ${slug}`);
 
 if (!slug) {
+  add("homeAbout.image", homeAbout.image);
+  add("homeAboutSecondary.image", homeAboutSecondary.image);
+  add("homeServices.backgroundImage", homeServices.backgroundImage);
   for (const supplier of suppliers) register(supplier.title, supplier.image);
   for (const [section, group] of Object.entries({
     aboutImages, banners, heroSlides, designProcessImages, alternateImages,
@@ -55,14 +60,7 @@ if (!slug) {
 
 async function verify([src, uses]) {
   try {
-    const response = await fetch(src, {
-      headers: { Accept: "image/webp,image/*,*/*;q=0.8" },
-      signal: AbortSignal.timeout(30000),
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const metadata = await sharp(Buffer.from(await response.arrayBuffer())).metadata();
-    // Account for photos whose orientation is stored in EXIF.
-    const { width, height } = metadata.autoOrient;
+    const { width, height } = await measureImage(src);
     for (const use of uses) {
       if (use.width !== width || use.height !== height) {
         console.error(`${use.label} stores ${use.width}×${use.height}, received ${width}×${height}`);
