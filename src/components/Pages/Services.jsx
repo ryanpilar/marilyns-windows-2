@@ -1,6 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
 import { banners } from "../../content/banners";
-import { designProcess } from "../../content/published";
 import { suppliers } from "../../content/suppliers";
 
 import SEO from "../Segments/SEO";
@@ -66,7 +65,7 @@ const Services = () => {
 
         <Service2 />
 
-        <Service process={designProcess} />
+        <Service />
 
         <ClientsLogo content={suppliers} supplierList={true} />
 

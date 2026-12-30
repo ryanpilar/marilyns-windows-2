@@ -97,23 +97,15 @@ async function prepare() {
     accessToken: process.env.REACT_APP_CONTENTFUL_TOKEN,
   });
   const fetch = (type, order) => collection(client, type, order);
-  const [posts, rooms, blog, article, services] = await Promise.all([
+  const [posts, rooms, blog, article] = await Promise.all([
     fetch("blogPosts", "-fields.dateCreated"), fetch("gallery", "fields.priority"),
     fetch("blog"), fetch("blogPostBanner"),
-    fetch("servicesFull"),
   ]);
-  const service = services[0].fields;
   const site = {
     year: new Date().getUTCFullYear(),
     posts: details(posts, true), rooms: details(rooms, false),
     blogBanner: image(blog[0].fields.backgroundImage[0]).secure_url,
     articleBanner: image(article[0].fields.image[0]).secure_url,
-    designProcess: {
-      consultation: { image: image(service.consultationImage[0]) },
-      ideas: { image: image(service.draperyIdeaImage[0]) },
-      install: { image: image(service.installImage[0]) },
-      warranty: { image: image(service.warrantyImage[0]) },
-    },
   };
   assert(site.posts.length && site.rooms.length, "Incomplete site data");
   await images();

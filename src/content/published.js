@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
 import snapshot from "../generated/site.json";
 
-export const {
-  year, posts, rooms, blogBanner,
-  articleBanner, designProcess,
-} = snapshot;
+export const { year, posts, rooms, blogBanner, articleBanner } = snapshot;
 
 // Match the generated HTML on first render, then shuffle as the original carousels did.
 export function useShuffledEntries(entries, exclude, count = entries.length) {

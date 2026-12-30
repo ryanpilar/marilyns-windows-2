@@ -1,6 +1,20 @@
 import {HashLink} from "react-router-hash-link";
+import { designProcessImages } from "../../content/services";
 
-const Service = ({process}) => {
+const ProcessImage = ({ image }) => (
+    <img
+        loading="lazy"
+        decoding="async"
+        src={image.src}
+        alt={image.alt}
+        data-caption={image.caption}
+        data-pin-description={image.dataPin}
+        width={image.width}
+        height={image.height}
+    />
+);
+
+const Service = () => {
 
     return (
         <>
@@ -29,18 +43,7 @@ const Service = ({process}) => {
                             <div className="row p-b50">
                                 <div className="col-md-6 col-sm-12">
                                     <div className="add-box-shadow p-a5 wt-media our-story-pic">
-                                        <img loading="lazy" decoding="async"
-                                            src={process.consultation.image.secure_url}
-                                            alt={process.consultation.image.context.custom.alt}
-                                            data-caption={
-                                                process.consultation.image.context.custom.caption
-                                            }
-                                            data-pin-description={
-                                                process.consultation.image.context.custom.dataPin
-                                            }
-                                            width={800}
-                                            height={500}
-                                        />
+                                        <ProcessImage image={designProcessImages.consultation} />
                                     </div>
                                 </div>
 
@@ -86,16 +89,7 @@ const Service = ({process}) => {
                                 </div>
                                 <div className="col-md-6 col-sm-12">
                                     <div className="add-box-shadow p-a5 wt-media our-story-pic">
-                                        <img loading="lazy" decoding="async"
-                                            src={process.ideas.image.secure_url}
-                                            alt={process.ideas.image.context.custom.alt}
-                                            data-caption={process.ideas.image.context.custom.caption}
-                                            data-pin-description={
-                                                process.ideas.image.context.custom.dataPin
-                                            }
-                                            width={800}
-                                            height={500}
-                                        />
+                                        <ProcessImage image={designProcessImages.ideas} />
                                     </div>
                                 </div>
                             </div>
@@ -104,16 +98,7 @@ const Service = ({process}) => {
                             <div className="row p-b50">
                                 <div className="col-md-6 col-sm-12">
                                     <div className="add-box-shadow p-a5 wt-media our-story-pic">
-                                        <img loading="lazy" decoding="async"
-                                            src={process.install.image.secure_url}
-                                            alt={process.install.image.context.custom.alt}
-                                            data-caption={process.install.image.context.custom.caption}
-                                            data-pin-description={
-                                                process.install.image.context.custom.dataPin
-                                            }
-                                            width={800}
-                                            height={500}
-                                        />
+                                        <ProcessImage image={designProcessImages.install} />
                                     </div>
                                 </div>
 
@@ -151,16 +136,7 @@ const Service = ({process}) => {
 
                                 <div className="col-md-6 col-sm-12">
                                     <div className="add-box-shadow p-a5 wt-media our-story-pic">
-                                        <img loading="lazy" decoding="async"
-                                            src={process.warranty.image.secure_url}
-                                            alt={process.warranty.image.context.custom.alt}
-                                            data-caption={process.warranty.image.context.custom.caption}
-                                            data-pin-description={
-                                                process.warranty.image.context.custom.dataPin
-                                            }
-                                            width={800}
-                                            height={500}
-                                        />
+                                        <ProcessImage image={designProcessImages.warranty} />
                                     </div>
                                 </div>
                             </div>
