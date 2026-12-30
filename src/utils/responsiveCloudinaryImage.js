@@ -1,34 +1,48 @@
-const CLOUDINARY_VERSION_SEGMENT = /\/v\d+\//;
+// Work on a versioned upload URL only. Retain every crop, offset and gravity
+// in order. Apply format and quality once when creating a new derivative.
+const UPLOAD = /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)((?:[^/]+\/)*?)(v\d+\/.+)$/;
+const WIDTHS = [360, 480, 640, 800, 1000, 1280, 1600, 2000];
 
-export const buildResponsiveCloudinaryImageUrl = (url, width) => {
-  if (!url || !width || !url.includes("res.cloudinary.com")) {
-    return url;
-  }
+function variant(src, actions) {
+  const match = src?.match(UPLOAD);
+  if (!match) return src;
+  const [, prefix, transforms, asset] = match;
+  const crop = transforms.split("/").map(step =>
+    step.split(",").filter(part => part !== "f_auto" && part !== "q_auto").join(",")
+  ).filter(Boolean);
+  return prefix + [...crop, ...actions, "f_auto", "q_auto", asset].join("/");
+}
 
-  const versionSegment = url.match(CLOUDINARY_VERSION_SEGMENT);
-  if (!versionSegment || versionSegment.index === undefined) {
-    return url;
-  }
+export function limitWidth(src, width) {
+  return variant(src, ["c_limit,w_" + width]);
+}
 
-  const safeWidth = Math.max(160, Math.round(width));
-  const versionIndex = versionSegment.index;
-  const transform = `c_limit,w_${safeWidth},f_auto,q_auto`;
+export function centerCrop(src, width, height) {
+  return variant(src, ["c_crop,g_center,w_" + width + ",h_" + height]);
+}
 
-  return `${url.slice(0, versionIndex)}/${transform}${url.slice(
-    versionIndex
-  )}`;
-};
+export function responsiveSource({ src, width }, sizes = "100vw", maxWidth = 2000) {
+  if (!UPLOAD.test(src) || !Number.isInteger(width) || width <= 0) return {};
+
+  // A limit resize cannot upscale. Include the exact cap even for unusual crops.
+  const cap = Math.min(width, maxWidth);
+  const candidates = [...WIDTHS.filter(w => w < cap), cap].map(w => {
+    const url = w === width ? src : limitWidth(src, w);
+    return url + " " + w + "w";
+  });
+  return { srcSet: candidates.join(", "), sizes };
+}
 
 export const buildResponsiveCloudinarySrcSet = (url, widths) =>
   widths
     .map(
       (width) =>
-        `${buildResponsiveCloudinaryImageUrl(url, width)} ${width}w`
+        `${limitWidth(url, width)} ${width}w`
     )
     .join(", ");
 
 export const responsivePhoto = (url, sizes = "100vw", max = 2000) =>
-  url?.includes("res.cloudinary.com") && CLOUDINARY_VERSION_SEGMENT.test(url)
+  UPLOAD.test(url)
     ? {
         srcSet: buildResponsiveCloudinarySrcSet(url, [360, 480, 640, 800, 1000, 1280, 1600, 2000].filter(n => n <= max)),
         sizes,

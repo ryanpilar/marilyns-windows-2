@@ -1,4 +1,4 @@
-import { buildHeroImageUrl, buildHeroSrcSet } from "../../utils/heroImage";
+import { limitWidth, responsiveSource } from "../../utils/responsiveCloudinaryImage";
 
 const SliderSingle = ({
   slide,
@@ -10,22 +10,19 @@ const SliderSingle = ({
     return <div className="hero-carousel__image-placeholder" aria-hidden="true" />;
   }
 
-  // Preserve the original aspect ratio used by the carousel before each crop loads.
-  const { width, height } = slide.original;
   return (
     <img
       className="hero-carousel__image"
-      src={buildHeroImageUrl(slide.src, 1920)}
-      srcSet={buildHeroSrcSet(slide.src)}
-      sizes="100vw"
+      src={limitWidth(slide.src, 1920)}
+      {...responsiveSource(slide)}
       alt={slide.alt || ""}
       data-caption={slide.caption || undefined}
       data-pin-description={slide.dataPin || undefined}
       loading="eager"
       fetchpriority={isPriority ? "high" : "low"}
       decoding="async"
-      width={width}
-      height={height}
+      width={slide.width}
+      height={slide.height}
       draggable="false"
       onLoad={onLoadComplete}
       onError={onLoadComplete}
