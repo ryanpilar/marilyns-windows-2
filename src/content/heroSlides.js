@@ -5,6 +5,11 @@ export const heroSlides = [
     src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,h_1200,q_auto,w_2000/f_auto/q_auto/v1672099217/marilyns-windows/gallery/Marilyn-4-min_jgrjtb.webp",
     width: 2000,
     height: 1200,
+    wide: {
+      src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,h_1536,w_2560/f_auto/q_auto/v1672099217/marilyns-windows/gallery/Marilyn-4-min_jgrjtb.webp",
+      width: 2560,
+      height: 1536
+    },
     original: {
       src: "https://res.cloudinary.com/ryan-pilar/image/upload/v1672099217/marilyns-windows/gallery/Marilyn-4-min_jgrjtb.jpg",
       width: 5915,
@@ -20,6 +25,11 @@ export const heroSlides = [
     src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,h_1200,q_auto,w_2000/f_auto/q_auto/v1672099217/marilyns-windows/gallery/Marilyn-3-min_gedxmc.webp",
     width: 2000,
     height: 1200,
+    wide: {
+      src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,g_auto,h_1536,w_2560/f_auto/q_auto/v1672099217/marilyns-windows/gallery/Marilyn-3-min_gedxmc.webp",
+      width: 2560,
+      height: 1536
+    },
     original: {
       src: "https://res.cloudinary.com/ryan-pilar/image/upload/v1672099217/marilyns-windows/gallery/Marilyn-3-min_gedxmc.jpg",
       width: 6005,
@@ -35,6 +45,11 @@ export const heroSlides = [
     src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,h_900,q_auto,w_1920/f_auto/q_auto/v1672042104/marilyns-windows/headers/Marilyn-1-min_erkgte.webp",
     width: 1920,
     height: 900,
+    wide: {
+      src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,h_1200,w_2560/f_auto/q_auto/v1672042104/marilyns-windows/headers/Marilyn-1-min_erkgte.webp",
+      width: 2560,
+      height: 1200
+    },
     original: {
       src: "https://res.cloudinary.com/ryan-pilar/image/upload/v1672042104/marilyns-windows/headers/Marilyn-1-min_erkgte.jpg",
       width: 5897,

@@ -34,18 +34,21 @@ function write(filename, body) {
   fs.writeFileSync(filename, body);
 }
 
-// Reuse the exact candidates in the page. A second, fixed-size preload would
-// download the desktop image as well as the selected mobile candidate.
+// Match the browser's picture selection so only the first visible crop is preloaded.
 function preloadHero(doc) {
   const image = doc.querySelector(".hero-carousel__image, .maxx-zip-hero__image");
-  if (!image?.srcset) return "";
-  const link = doc.createElement("link");
-  link.setAttribute("rel", "preload");
-  link.setAttribute("as", "image");
-  link.setAttribute("fetchpriority", "high");
-  link.setAttribute("imagesrcset", image.srcset);
-  link.setAttribute("imagesizes", image.sizes);
-  return link.outerHTML;
+  if (!image) return "";
+  const sources = image.closest("picture")?.querySelectorAll("source") || [image];
+  return Array.from(sources, source => {
+    const link = doc.createElement("link");
+    link.rel = "preload";
+    link.setAttribute("as", "image");
+    link.setAttribute("fetchpriority", "high");
+    if (source.media) link.media = source.media;
+    link.setAttribute("imagesrcset", source.srcset);
+    link.setAttribute("imagesizes", source.sizes);
+    return link.outerHTML;
+  }).join("");
 }
 
 async function generate() {

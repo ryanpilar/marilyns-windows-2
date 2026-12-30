@@ -59,9 +59,16 @@ for (const route of [...routes, ...legal, "/404"]) {
   assert.equal(one('meta[property="og:url"]').content, url);
   if (route === "/" || route === "/maxx-zip-exterior-roller-shades") {
     const hero = one(".hero-carousel__image, .maxx-zip-hero__image");
-    const hint = one('link[rel="preload"][as="image"]');
-    assert.equal(hint.getAttribute("imagesrcset"), hero.srcset);
-    assert.equal(hint.getAttribute("imagesizes"), hero.sizes);
+    const sources = hero.closest("picture")?.querySelectorAll("source") || [hero];
+    const hints = all(doc, 'link[rel="preload"][as="image"]');
+    assert.equal(hints.length, sources.length);
+    assert(hints.length > 0, "Missing hero image preload");
+    sources.forEach((source, i) => {
+      assert(source.srcset && source.sizes, "Missing responsive image data");
+      assert.equal(hints[i].getAttribute("media"), source.getAttribute("media"));
+      assert.equal(hints[i].getAttribute("imagesrcset"), source.srcset);
+      assert.equal(hints[i].getAttribute("imagesizes"), source.sizes);
+    });
   }
   const social = one('meta[property="og:image"]').content;
   assert(social.startsWith("https://"));

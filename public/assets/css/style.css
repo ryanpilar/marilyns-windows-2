@@ -10789,6 +10789,7 @@ New Menu Style for mobile device (august/2021)
   transform-origin: center center;
   will-change: transform;
 }
+.hero-carousel__picture,
 .hero-carousel__image,
 .hero-carousel__image-placeholder {
   width: 100%;
