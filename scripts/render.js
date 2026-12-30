@@ -1,0 +1,83 @@
+process.env.NODE_ENV = "production";
+const fs = require("node:fs");
+const path = require("node:path");
+const assert = require("node:assert/strict");
+const esbuild = require("esbuild");
+const { JSDOM } = require("jsdom");
+const preview = ["deploy-preview", "branch-deploy"].includes(process.env.CONTEXT);
+
+// Use CRA's emitted URLs on both sides of hydration, including responsive sources.
+async function loadRenderer() {
+  const { files } = require("../build/asset-manifest.json");
+  const outfile = "node_modules/.cache/marilyn-render.cjs";
+  await esbuild.build({
+    entryPoints: ["scripts/entry.jsx"], bundle: true, platform: "node",
+    packages: "external", outfile, jsx: "automatic",
+    loader: { ".js": "jsx", ".css": "empty" },
+    plugins: [{
+      name: "cra-images",
+      setup(build) {
+        build.onLoad({ filter: /\.(webp|jpg|png)$/ }, ({ path: filename }) => {
+          const url = files["static/media/" + path.basename(filename)];
+          assert(url, "Missing CRA image " + filename);
+          return { contents: "module.exports = " + JSON.stringify(url) };
+        });
+      },
+    }],
+  });
+  return require(path.resolve(outfile));
+}
+
+function write(filename, body) {
+  fs.mkdirSync(path.dirname(filename), { recursive: true });
+  fs.writeFileSync(filename, body);
+}
+
+// Reuse the exact candidates in the page. A second, fixed-size preload would
+// download the desktop image as well as the selected mobile candidate.
+function preloadHero(doc) {
+  const image = doc.querySelector(".hero-carousel__image, .maxx-zip-hero__image");
+  if (!image?.srcset) return "";
+  const link = doc.createElement("link");
+  link.setAttribute("rel", "preload");
+  link.setAttribute("as", "image");
+  link.setAttribute("fetchpriority", "high");
+  link.setAttribute("imagesrcset", image.srcset);
+  link.setAttribute("imagesizes", image.sizes);
+  return link.outerHTML;
+}
+
+async function generate() {
+  const { render, publicPaths, legalPaths } = await loadRenderer();
+  const paths = [...publicPaths, ...legalPaths];
+  const shell = fs.readFileSync("build/index.html", "utf8");
+  assert(shell.includes('<div id="root"></div>'), "Expected a fresh CRA build");
+  const redirects = [fs.readFileSync("public/_redirects", "utf8")];
+  const headers = [fs.readFileSync("public/_headers", "utf8")];
+  for (const route of [...paths, "/404"]) {
+    const { head, body } = render(route);
+    let html = shell.replace(/<title>.*?<\/title>/, () =>
+      head + (preview ? '<meta name="preview" content="true">' : ""))
+      .replace('<div id="root"></div>', () => '<div id="root">' + body + "</div>");
+    if (publicPaths.includes(route)) {
+      const doc = new JSDOM(html).window.document;
+      const preload = preloadHero(doc);
+      if (preload) html = html.replace(/<title\b/, () => preload + "<title");
+    }
+    const filename = route === "/" ? "/index.html" : route + ".html";
+    write("build" + filename, html);
+    if (route !== "/" && route !== "/404") redirects.push(route + " " + filename + " 200!");
+  }
+
+  // Unknown paths fall through to Netlify's native 404.html, including missing assets.
+  if (preview) headers.push("/*\n  X-Robots-Tag: noindex");
+  write("build/_headers", headers.join("\n") + "\n");
+  write("build/_redirects", redirects.join("\n") + "\n");
+  write("netlify/generated/routes.js", "export default " + JSON.stringify(paths, null, 2) + ";\n");
+  console.log("Rendered %d public pages, %d legal pages and 404.html", publicPaths.length, legalPaths.length);
+}
+
+generate().catch(err => {
+  console.error(err);
+  process.exitCode = 1;
+});

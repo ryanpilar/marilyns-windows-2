@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
   <head>
     <meta charset="utf-8" />
 
@@ -45,10 +45,18 @@
 
     <!-- <meta http-equiv="Content-Security-Policy" 
         content="policy definition here" /> -->
+    <noscript>
+      <style>
+        .contact-form .form-group, .contact-form button,
+        .embla-section-carousel__navigation, .hero-carousel button,
+        .navbar-toggle, .masonry-filter { display: none !important; }
+        .site-header .header-nav { display: block !important; position: static; height: auto; }
+      </style>
+    </noscript>
   </head>
 
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+
     <div id="root"></div>
 
     <!-- JAVASCRIPT  FILES ========================================= -->

@@ -20,6 +20,10 @@ class Contact extends React.Component {
     };
   }
 
+  componentDidMount() {
+    this.setState({ ready: true });
+  }
+
   toggleSpinner = () => {
     this.setState({ spinner: !this.state.spinner });
   };
@@ -193,6 +197,7 @@ class Contact extends React.Component {
                 {/* CONTACT FORM*/}
                 <div className="wt-box">
                   <form
+                    method="post"
                     onSubmit={this.submitHandler.bind(this)}
                     className="contact-form cons-contact-form"
                   >
@@ -265,7 +270,7 @@ class Contact extends React.Component {
                             name="submit"
                             className="site-button black radius-no text-uppercase m-r10"
                             aria-label="send email"
-                            disabled={this.state.spinner}
+                            disabled={!this.state.ready || this.state.spinner}
                           >
                             
                             { this.state.spinner ? <span className="font-12 letter-spacing-5"><Icon name="spinner" className="fa-spin" /></span> : <span className="font-12 letter-spacing-5">Submit</span>}

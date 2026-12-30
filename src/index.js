@@ -1,21 +1,21 @@
-import ReactDOM from 'react-dom';
-import reportWebVitals from './reportWebVitals.js';
-import { HelmetProvider } from 'react-helmet-async';
+import ReactDOM from "react-dom";
+import { BrowserRouter } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
+import "./index.css";
+import App from "./App";
+import reportWebVitals from "./reportWebVitals.js";
+import GA4React from "react-ga4";
 
-import './index.css';
-import App from './App.js';
-
-import GA4React from 'react-ga4';
-
-//Initialize GA4
 GA4React.initialize(process.env.REACT_APP_GOOGLE_ANALYTICS_MEASUREMENT_ID);
 
-ReactDOM.render(
+const root = document.getElementById("root");
+const render = root.hasChildNodes() ? ReactDOM.hydrate : ReactDOM.render;
+render(
   <HelmetProvider>
-    <App />
-  </HelmetProvider>,document.getElementById('root')
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </HelmetProvider>,
+  root
 );
-
-
-
 reportWebVitals();

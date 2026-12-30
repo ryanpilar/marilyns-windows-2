@@ -1,5 +1,4 @@
 
-import { useEffect } from 'react';
 
 import SEO from "../Segments/SEO";
 import Header3 from "../Common/Header3";
@@ -21,18 +20,6 @@ import { useLocation } from "react-router-dom";
 const Home2 = () => {
 
   const cononicalLocation = useLocation();
-
-  useEffect(() => {
-    window.addEventListener('load', () => {
-      window.scrollTo(0, 0);
-    });
-
-    return () => {
-      window.removeEventListener('load', () => {
-        window.scrollTo(0, 0);
-      });
-    };
-  }, []);
 
   return (
     <>

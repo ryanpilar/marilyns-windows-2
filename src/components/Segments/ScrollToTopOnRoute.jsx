@@ -1,14 +1,19 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useHistory } from "react-router-dom";
 
-const ScrollToTopOnRoute = () => {
-  const { pathname } = useLocation();
-
+export default function ScrollToTopOnRoute() {
+  const { pathname, hash } = useLocation();
+  const history = useHistory();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
+    if (!hash) {
+      if (history.action !== "POP") window.scrollTo(0, 0);
+      return;
+    }
+    // All destinations exist at first render. Leave ordinary history restoration alone.
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [history, pathname, hash]);
   return null;
-};
-
-export default ScrollToTopOnRoute;
+}
