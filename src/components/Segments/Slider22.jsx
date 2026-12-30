@@ -2,53 +2,42 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import Fade from "embla-carousel-fade";
-import { heroSlides as slides } from "../../content/heroSlides";
+import { heroSlides } from "../../content/heroSlides";
 import SliderSingle from "./SliderSingle";
 
 const AUTOPLAY_DELAY = 8000;
+const PREFETCH_DELAY = 3500;
 
 const Slider22 = () => {
   const heroRef = useRef(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [loadedSlides, setLoadedSlides] = useState({});
+  const [status, setStatus] = useState({});
   const [loadSecondarySlides, setLoadSecondarySlides] = useState(false);
+  const [requestedId, setRequestedId] = useState(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [autoplayPlugin] = useState(() =>
-    Autoplay({
-      delay: AUTOPLAY_DELAY,
-      playOnInit: false,
-      stopOnInteraction: false,
-      stopOnMouseEnter: false,
-    })
-  );
-  const [fadePlugin] = useState(() => Fade());
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    {
-      loop: slides.length > 1,
-      duration: 38,
-      skipSnaps: false,
-    },
-    [fadePlugin, autoplayPlugin]
-  );
 
-  const selectSlide = useCallback(() => {
-    if (emblaApi) {
-      setSelectedIndex(emblaApi.selectedScrollSnap());
-    }
-  }, [emblaApi]);
+  const slides = heroSlides.filter(slide => status[slide.id] !== "failed");
+  const firstReady = status[slides[0]?.id] === "loaded";
+  const ready = slides.length > 1 && slides.every(slide => status[slide.id] === "loaded");
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    { loop: slides.length > 1, duration: 38, watchDrag: ready },
+    [Fade(), Autoplay({
+      active: ready && !prefersReducedMotion,
+      delay: AUTOPLAY_DELAY,
+      stopOnInteraction: false,
+    })]
+  );
 
   useEffect(() => {
-    if (!emblaApi) {
-      return undefined;
-    }
-
+    if (!emblaApi) return;
+    const selectSlide = () => setSelectedIndex(emblaApi.selectedScrollSnap());
     selectSlide();
     emblaApi.on("select", selectSlide).on("reInit", selectSlide);
 
     return () => {
       emblaApi.off("select", selectSlide).off("reInit", selectSlide);
     };
-  }, [emblaApi, selectSlide]);
+  }, [emblaApi]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -67,40 +56,12 @@ const Slider22 = () => {
     return () => mediaQuery.removeListener(updateMotionPreference);
   }, []);
 
+  // Give the first photo a head start unless someone interacts first.
   useEffect(() => {
-    const firstSlide = slides[0];
-    if (!firstSlide || !loadedSlides[firstSlide.id]) {
-      return undefined;
-    }
-
-    const revealSecondarySlides = () => setLoadSecondarySlides(true);
-
-    if (window.requestIdleCallback) {
-      const idleCallback = window.requestIdleCallback(revealSecondarySlides, {
-        timeout: 1200,
-      });
-      return () => window.cancelIdleCallback(idleCallback);
-    }
-
-    const timeout = window.setTimeout(revealSecondarySlides, 250);
-    return () => window.clearTimeout(timeout);
-  }, [loadedSlides]);
-
-  useEffect(() => {
-    if (!emblaApi) {
-      return;
-    }
-
-    const autoplay = emblaApi.plugins().autoplay;
-    const allSlidesReady = slides.every((slide) => loadedSlides[slide.id]);
-
-    if (prefersReducedMotion || !allSlidesReady || slides.length < 2) {
-      autoplay.stop();
-      return;
-    }
-
-    autoplay.play();
-  }, [emblaApi, loadedSlides, prefersReducedMotion]);
+    if (!firstReady || loadSecondarySlides || prefersReducedMotion || slides.length < 2) return;
+    const timer = window.setTimeout(() => setLoadSecondarySlides(true), PREFETCH_DELAY);
+    return () => window.clearTimeout(timer);
+  }, [firstReady, loadSecondarySlides, prefersReducedMotion, slides.length]);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -147,49 +108,28 @@ const Slider22 = () => {
     };
   }, [prefersReducedMotion]);
 
-  const markSlideLoaded = useCallback((slideId) => {
-    setLoadedSlides((currentSlides) =>
-      currentSlides[slideId]
-        ? currentSlides
-        : { ...currentSlides, [slideId]: true }
-    );
+  const onImageStatus = useCallback((id, result) => {
+    setStatus(current => current[id] === result ? current : { ...current, [id]: result });
   }, []);
 
-  // The first image can finish loading before React attaches its load handler.
-  useEffect(() => {
-    const image = heroRef.current?.querySelector(".hero-carousel__image");
-    if (image?.complete && slides.length) markSlideLoaded(slides[0].id);
-  }, [markSlideLoaded]);
+  const scrollTo = (index) => {
+    setLoadSecondarySlides(true);
+    setRequestedId(slides[index].id);
+  };
 
-  const resetAutoplay = useCallback(() => {
-    if (emblaApi && !prefersReducedMotion) {
+  // An early click can beat the download. Failed slides can also shift indexes.
+  const requestedIndex = slides.findIndex(slide => slide.id === requestedId);
+  useEffect(() => {
+    if (!emblaApi || !requestedId || !status[requestedId]) return;
+    if (requestedIndex !== -1) {
+      emblaApi.scrollTo(requestedIndex);
       emblaApi.plugins().autoplay.reset();
     }
-  }, [emblaApi, prefersReducedMotion]);
+    setRequestedId(null);
+  }, [emblaApi, status, requestedId, requestedIndex]);
 
-  const scrollPrevious = useCallback(() => {
-    if (emblaApi) {
-      emblaApi.scrollPrev();
-      resetAutoplay();
-    }
-  }, [emblaApi, resetAutoplay]);
-
-  const scrollNext = useCallback(() => {
-    if (emblaApi) {
-      emblaApi.scrollNext();
-      resetAutoplay();
-    }
-  }, [emblaApi, resetAutoplay]);
-
-  const scrollTo = useCallback(
-    (index) => {
-      if (emblaApi) {
-        emblaApi.scrollTo(index);
-        resetAutoplay();
-      }
-    },
-    [emblaApi, resetAutoplay]
-  );
+  const scrollPrevious = () => scrollTo((selectedIndex + slides.length - 1) % slides.length);
+  const scrollNext = () => scrollTo((selectedIndex + 1) % slides.length);
 
   const handleKeyDown = (event) => {
     if (event.key === "ArrowLeft") {
@@ -212,6 +152,8 @@ const Slider22 = () => {
       className="hero-slider hero-carousel"
       aria-label="Featured interior design projects"
       aria-roledescription="carousel"
+      onPointerDownCapture={() => setLoadSecondarySlides(true)}
+      onFocusCapture={() => setLoadSecondarySlides(true)}
       onKeyDown={handleKeyDown}
     >
       <div className="hero-carousel__viewport" ref={emblaRef}>
@@ -230,7 +172,7 @@ const Slider22 = () => {
                   slide={slide}
                   isPriority={index === 0}
                   shouldLoad={index === 0 || loadSecondarySlides}
-                  onLoadComplete={() => markSlideLoaded(slide.id)}
+                  onImageStatus={onImageStatus}
                 />
               </div>
             </div>
