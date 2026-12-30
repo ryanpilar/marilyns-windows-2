@@ -4,6 +4,7 @@ const path = require("node:path");
 const assert = require("node:assert/strict");
 const esbuild = require("esbuild");
 const { JSDOM } = require("jsdom");
+const writeSitemap = require("../generate-sitemap");
 const preview = ["deploy-preview", "branch-deploy"].includes(process.env.CONTEXT);
 
 // Use CRA's emitted URLs on both sides of hydration, including responsive sources.
@@ -48,7 +49,7 @@ function preloadHero(doc) {
 }
 
 async function generate() {
-  const { render, publicPaths, legalPaths } = await loadRenderer();
+  const { render, publicPaths, legalPaths, CANONICAL_ORIGIN } = await loadRenderer();
   const paths = [...publicPaths, ...legalPaths];
   const shell = fs.readFileSync("build/index.html", "utf8");
   assert(shell.includes('<div id="root"></div>'), "Expected a fresh CRA build");
@@ -74,6 +75,7 @@ async function generate() {
   write("build/_headers", headers.join("\n") + "\n");
   write("build/_redirects", redirects.join("\n") + "\n");
   write("netlify/generated/routes.js", "export default " + JSON.stringify(paths, null, 2) + ";\n");
+  await writeSitemap(CANONICAL_ORIGIN, publicPaths);
   console.log("Rendered %d public pages, %d legal pages and 404.html", publicPaths.length, legalPaths.length);
 }
 

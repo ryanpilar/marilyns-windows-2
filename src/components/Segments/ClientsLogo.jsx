@@ -139,7 +139,7 @@ const ClientsLogo = ({ content = [], supplierList }) => {
                               |
                               <a
                                 className="p-lr10"
-                                href="https://www.alendelfabrics.com/"
+                                href="https://www.alendel.com/"
                                 target="_blank"
                                 rel="noreferrer noopener"
                                 aria-label="Alendel Fabric's home page"

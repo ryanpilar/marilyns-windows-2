@@ -8,6 +8,5 @@ http://marilyns-windows.netlify.app/* https://www.marilynswindows.com/:splat 301
 /blogs/* /blog 301
 /gallery/room/eloguent-dining-room* /gallery/room/elegant-dining-room 301!
 
-/sitemap.xml /sitemap.xml.gz 301!
 
-/* /index.html 200
+# Serve known static pages by their clean URL. Netlify serves 404.html for misses.

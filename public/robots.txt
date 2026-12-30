@@ -1,8 +1,4 @@
-# https://www.robotstxt.org/robotstxt.html
-
 User-agent: *
-
 Disallow:
 
 Sitemap: https://www.marilynswindows.com/sitemap.xml
-Sitemap: https://www.marilynswindows.com/sitemap.xml.gz

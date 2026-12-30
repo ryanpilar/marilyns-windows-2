@@ -32,10 +32,9 @@
   "scripts": {
     "start": "npm run dev",
     "dev": "npm run generate-content && react-scripts --openssl-legacy-provider start",
-    "build": "npm run generate-content && npm run generate-sitemap && react-scripts build && node scripts/render.js",
+    "build": "npm run generate-content && react-scripts build && node scripts/render.js",
     "test": "react-scripts test",
     "generate-content": "node scripts/prepare.js",
-    "generate-sitemap": "node generate-sitemap.js",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {

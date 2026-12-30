@@ -18,19 +18,19 @@ class Navigation extends React.Component {
             <NavLink to={"/services"}>Services</NavLink>
             <ul className="sub-menu v-sub-menu">
               <li>
-                <HashLink smooth to={"/services/#overview"}>Overview</HashLink>
+                <HashLink smooth to={"/services#overview"}>Overview</HashLink>
               </li>
               <li>
-                <HashLink smooth to={"/services/#locations"}>Location</HashLink>
+                <HashLink smooth to={"/services#locations"}>Location</HashLink>
               </li>
               <li>
-                <HashLink smooth to={"/services/#selectServices"}>Select Services</HashLink>
+                <HashLink smooth to={"/services#selectServices"}>Select Services</HashLink>
               </li>
               <li>
-                <HashLink smooth to={"/services/#designProcess"}>The Design Process</HashLink>
+                <HashLink smooth to={"/services#designProcess"}>The Design Process</HashLink>
               </li>
               <li>
-                <HashLink smooth to={"/services/#faq"}>FAQ</HashLink>
+                <HashLink smooth to={"/services#faq"}>FAQ</HashLink>
               </li>
             </ul>
           </li>
