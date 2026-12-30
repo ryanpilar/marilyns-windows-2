@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
 import { HashLink } from "react-router-hash-link";
 import { Link } from "react-router-dom";
 
-import createContentfulClient from "../../utils/createContentfulClient";
+import { serviceBanner } from "../../content/published";
 
 import SEO from "../Segments/SEO";
 import Header3 from "../Common/Header3";
@@ -11,48 +10,10 @@ import Footer from "../Common/Footer";
 
 const TermsOfService = () => {
 
-  const [banner, setBanner] = useState(null);
-
-  // Contentful Connect and Data Fetch
-  useEffect(() => {
-
-    const client = createContentfulClient()
-
-    const getContentfulContents = async () => {
-      try {
-        await client
-          .getEntries({ content_type: "servicesFull" })
-          .then((allEntries) => {
-            const servicesContent = allEntries.items;
-
-            setBanner({
-              image: servicesContent[0].fields.topBanner[0].secure_url,
-            });
-          });
-      } catch (error) {
-        console.log(
-          "this error arose from the client.getEntries() call to contentful"
-        );
-      }
-    };
-    getContentfulContents();
-  }, []);
-
-  useEffect(() => {
-    window.addEventListener("load", () => {
-      window.scrollTo(0, 0);
-    });
-
-    return () => {
-      window.removeEventListener("load", () => {
-        window.scrollTo(0, 0);
-      });
-    };
-  }, []);
-  
   return (
     <>
       <SEO
+        location="/terms"
         title={`Terms Of Service`}
         description={`Marilyn's Windows specializes in creating custom made drapes and window coverings. Learn more about our terms of service and commitment to customer satisfaction.`}
         robots={'noindex, follow'}
@@ -60,14 +21,15 @@ const TermsOfService = () => {
       />
 
       <Header3 />
+      <main>
 
       <div className="page-content">
-        {banner && (
+        {serviceBanner && (
           <Banner
             heading="Services"
             title="Terms and Conditions"
             pagename="Services"
-            bgimage={banner.image}
+            bgimage={serviceBanner}
             posLeft={true}
             // posRight={true}
           />
@@ -92,7 +54,7 @@ const TermsOfService = () => {
           </div>
         </div>
 
-        {banner && (
+        {serviceBanner && (
           <>
             <div className="square_shape1 ">
               <div className="section-full  p-t20 p-b90 tm-blog-single-wrap ">
@@ -401,6 +363,7 @@ const TermsOfService = () => {
           </>
         )}
       </div>
+      </main>
 
       <Footer />
     </>

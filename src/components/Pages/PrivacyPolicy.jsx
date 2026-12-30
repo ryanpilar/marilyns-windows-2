@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
 import { HashLink } from "react-router-hash-link";
 import { Link } from "react-router-dom";
-import createContentfulClient from "../../utils/createContentfulClient";
+import { serviceBanner } from "../../content/published";
 
 import SEO from "../Segments/SEO";
 import Header3 from "../Common/Header3";
@@ -11,46 +10,10 @@ import Footer from "../Common/Footer";
 
 const PrivacyPolicy = () => {
 
-  const [banner, setBanner] = useState(null);
-
-  useEffect(() => {
-    window.addEventListener("load", () => {
-      window.scrollTo(0, 0);
-    });
-
-    return () => {
-      window.removeEventListener("load", () => {
-        window.scrollTo(0, 0);
-      });
-    };
-  }, []);
-
-  // Contentful Connect and Data Fetch
-  useEffect(() => {
-    const client = createContentfulClient()
-
-    const getContentfulContents = async () => {
-      try {
-        await client
-          .getEntries({ content_type: "servicesFull" })
-          .then((allEntries) => {
-            const servicesContent = allEntries.items;
-
-            setBanner({
-              image: servicesContent[0].fields.topBanner[0].secure_url,
-            });
-          });
-      } catch (error) {
-        console.log(
-          "this error arose from the client.getEntries() call to contentful"
-        );
-      }
-    };
-    getContentfulContents();
-  }, []);
   return (
     <>
       <SEO
+        location="/privacy"
         title={`Privacy Policy`}
         description={`Our privacy policy outlines how we collect, use and protect your personal information. Learn more about how we keep your data safe and secure on our website.`}
         robots={'noindex, follow'}
@@ -58,14 +21,15 @@ const PrivacyPolicy = () => {
       />
 
       <Header3 />
+      <main>
 
       <div className="page-content">
-        {banner && (
+        {serviceBanner && (
           <Banner
             heading="Services"
             title="Privacy Policy"
             pagename=""
-            bgimage={banner.image}
+            bgimage={serviceBanner}
             posLeft={true}
             // posRight={true}
           />
@@ -90,7 +54,7 @@ const PrivacyPolicy = () => {
           </div>
         </div>
 
-        {banner && (
+        {serviceBanner && (
           <>
             <div className="square_shape1 ">
               <div className="section-full  p-t0 p-b90 tm-blog-single-wrap ">
@@ -340,6 +304,7 @@ const PrivacyPolicy = () => {
           </>
         )}
       </div>
+      </main>
 
       <Footer />
     </>

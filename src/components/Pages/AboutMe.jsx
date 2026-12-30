@@ -1,4 +1,3 @@
-import {useEffect, useState} from "react";
 import {NavLink, Link, useLocation} from "react-router-dom";
 import {HashLink} from "react-router-hash-link";
 
@@ -10,49 +9,11 @@ import AboutImages from "../Segments/AboutImages";
 import AboutColumns from "../Segments/AboutColumns";
 import LatestProjects from "../Segments/LatestProjectsEmbla";
 import Footer from "../Common/Footer";
-import createContentfulClient from "../../utils/createContentfulClient";
+import { about } from "../../content/published";
 import {SEO_IMAGES} from "../../content/seoImages";
 
 const AboutMe = () => {
-    const [banner, setBanner] = useState(null);
-    const [imageCarousel, setImageCarousel] = useState(null);
-    const [imagesTwo, setImagesTwo] = useState(null);
-    const [imagesThree, setImagesThree] = useState(null);
-
     const cononicalLocation = useLocation();
-
-    // Get content from Contentful:
-    useEffect(() => {
-        const getContentfulContents = async () => {
-            try {
-                const client = createContentfulClient()
-
-
-                await client.getEntries().then((allEntries) => {
-                    const contentfulContent = allEntries.items;
-                    const aboutContent = contentfulContent.filter(
-                        (entry) => entry.fields.location === "aboutFull"
-                    );
-
-                    setBanner({
-                        image: {
-                            data: aboutContent[0].fields.banner[0],
-                        },
-                    });
-                    setImageCarousel({
-                        images: aboutContent[0].fields.images,
-                    });
-                    setImagesTwo(aboutContent[0].fields.images2);
-                    setImagesThree(aboutContent[0].fields.images3);
-                });
-            } catch (error) {
-                console.log(
-                    "this error arose from the client.getEntries() call to contentful"
-                );
-            }
-        };
-        getContentfulContents();
-    }, []);
 
     return (
         <>
@@ -70,13 +31,14 @@ const AboutMe = () => {
             />
             {/* Navigation  */}
             <Header3/>
+      <main>
 
             <div className="page-content">
                 {/* BANNER  */}
                 <Banner
                     title="Marilyn's Story"
                     pagename="About Us"
-                    bgimage={banner?.image?.data?.secure_url}
+                    bgimage={about.banner}
                     posLeft={true}
                     // posRight={true}
                 />
@@ -99,7 +61,7 @@ const AboutMe = () => {
                         {/* BREADCRUMB END  */}
 
                         {/* INTRO & 1ST SET OF IMAGES START */}
-                        <About2 images={imageCarousel} />
+                        <About2 images={about} />
 
                         {/* 1ST COLUMNER TEXT */}
                         <AboutColumns>
@@ -205,7 +167,7 @@ const AboutMe = () => {
                         </AboutColumns>
 
                         {/* 2ND SET OF IMAGES */}
-                        {imagesTwo && <AboutImages id="aboutImages2" images={imagesTwo}/>}
+                        {about.images2 && <AboutImages id="aboutImages2" images={about.images2}/>}
 
                         {/* 2ND COLUMNER TEXT */}
                         <AboutColumns>
@@ -301,8 +263,8 @@ const AboutMe = () => {
                         </AboutColumns>
 
                         {/* 3RD SET OF IMAGES */}
-                        {imagesThree && (
-                            <AboutImages id="aboutImages3" images={imagesThree}/>
+                        {about.images3 && (
+                            <AboutImages id="aboutImages3" images={about.images3}/>
                         )}
 
                         {/* 3RD COLUMNER TEXT */}
@@ -416,6 +378,7 @@ const AboutMe = () => {
                 {/* GALLERY SUGGESTIONS (CAROUSEL) */}
                 <LatestProjects/>
             </div>
+      </main>
             <Footer/>
         </>
     );

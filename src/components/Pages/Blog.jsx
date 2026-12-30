@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import React from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
-import createContentfulClient from "../../utils/createContentfulClient";
+import { posts, blogBanner } from "../../content/published";
 import SEO from "../Segments/SEO";
 import Header3 from "../Common/Header3";
 import Banner from "../Segments/Banner";
@@ -9,12 +9,11 @@ import Footer from "../Common/Footer";
 import { normalizeAltText } from "../../utils/contentfulText";
 
 const Blog = () => {
-  const [blogPost, setBlogPost] = useState(null);
-  const [blogBanner, setBlogBanner] = useState(null);
-  const [blackOpacity, setBlackOpacity] = useState({
+  const featured = posts[0];
+  const [blackOpacity, setBlackOpacity] = React.useState({
     isHover: false,
   });
-  const featuredImage = blogPost?.items?.[0]?.fields?.blogImages?.[0];
+  const featuredImage = featured?.fields?.blogImages?.[0];
   const featuredImageWidth = featuredImage?.width || 1200;
   const featuredImageHeight = featuredImage?.height || 750;
 
@@ -25,45 +24,6 @@ const Blog = () => {
     setBlackOpacity({ isHover: !blackOpacity.isHover });
   };
 
-  // Get Blog Post data from Contentful
-  useEffect(() => {
-    const client = createContentfulClient()
-    const getAllEntries = async () => {
-      try {
-        // blog post data
-        await client
-          .getEntries({ content_type: "blogPosts", order: "-fields.dateCreated" })
-          .then((blogEntries) => {
-            setBlogPost(blogEntries);
-          });
-        // blog banner
-        await client.getEntries({ content_type: "blog" }).then((blogBanner) => {
-          setBlogBanner(
-            blogBanner.items[0].fields.backgroundImage[0].secure_url
-          );
-        });
-      } catch (error) {
-        console.log(
-          "this error arose from the Blog client.getEntries() call to contentful"
-        );
-      }
-    };
-
-    getAllEntries();
-  }, []);
-
-  // Scroll to the top upon page load
-  useEffect(() => {
-    window.addEventListener("load", () => {
-      window.scrollTo(0, 0);
-    });
-    return () => {
-      window.removeEventListener("load", () => {
-        window.scrollTo(0, 0);
-      });
-    };
-  }, []);
-
   return (
     <>
       <SEO
@@ -71,6 +31,8 @@ const Blog = () => {
         description={`Interesting articles about window treatments and the wonderful world of drapery. Learn about industry trends, gain good advice, or read frequently asked questions.`}
         location={ cononicalLocation.pathname }
         robots={'index, follow'}
+        image={featuredImage.secure_url}
+        imageAlt={featuredImage.context.custom.alt || posts[0].fields.descriptiveTitle}
         breadcrumbs={[
           {name: "Home", path: "/"},
           {name: "Blog", path: "/blog"},
@@ -153,7 +115,7 @@ const Blog = () => {
               {/* TITLE END */}
 
               {/* FEATURED POST START */}
-              {blogPost && (
+              {featured && (
                 <div className=" m-t30">
                   <div className="">
                     <div className="blog-post blog-md date-style-1 clearfix bdr-2 bdr-gray-light m-b60 bg-gray add-box-shadow">
@@ -171,19 +133,19 @@ const Blog = () => {
                             }
                           >
                             <Link
-                              to={`/blog/post/${blogPost.items[0].fields.slug}`}
-                              aria-label={`Read blog post: ${blogPost.items[0].fields.descriptiveTitle}`}
+                              to={`/blog/post/${featured.fields.slug}`}
+                              aria-label={`Read blog post: ${featured.fields.descriptiveTitle}`}
                             >
                               <img
                                 src={
-                                  blogPost.items[0].fields.blogImages[0]
+                                  featured.fields.blogImages[0]
                                     .secure_url
                                 }
                                 alt={normalizeAltText(
-                                  blogPost.items[0].fields.blogImages[0].context
+                                  featured.fields.blogImages[0].context
                                     .custom.alt,
-                                  blogPost.items[0].fields.descriptiveTitle
-                                    ? `${blogPost.items[0].fields.descriptiveTitle} image`
+                                  featured.fields.descriptiveTitle
+                                    ? `${featured.fields.descriptiveTitle} image`
                                     : "Blog post image"
                                 )}
                                 width={featuredImageWidth}
@@ -199,11 +161,11 @@ const Blog = () => {
                         <div className="wt-post-title ">
                           <h3 className="post-title">
                             <Link
-                              to={`/blog/post/${blogPost.items[0].fields.slug}`}
+                              to={`/blog/post/${featured.fields.slug}`}
                               className="text-black font-18 letter-spacing-1 font-weight-600"
-                              aria-label={`Read blog post: ${blogPost.items[0].fields.descriptiveTitle}`}
+                              aria-label={`Read blog post: ${featured.fields.descriptiveTitle}`}
                             >
-                              {blogPost.items[0].fields.descriptiveTitle}
+                              {featured.fields.descriptiveTitle}
                             </Link>
                           </h3>
                         </div>
@@ -211,17 +173,17 @@ const Blog = () => {
                           <ul>
                             <li className="post-date">
                               <strong>
-                                {blogPost.items[0].fields.dateCreated}
+                                {featured.fields.dateCreated}
                               </strong>{" "}
                             </li>
                           </ul>
                         </div>
                         <div className="wt-post-text">
-                          <p>{blogPost.items[0].fields.blogSummary}</p>
+                          <p>{featured.fields.blogSummary}</p>
                         </div>
                         <Link
-                          to={`/blog/post/${blogPost.items[0].fields.slug}`}
-                          aria-label={`Read blog post: ${blogPost.items[0].fields.descriptiveTitle}`}
+                          to={`/blog/post/${featured.fields.slug}`}
+                          aria-label={`Read blog post: ${featured.fields.descriptiveTitle}`}
                           className="link-style font-14 letter-spacing-4 text-uppercase"
                         >
                           Read Post
@@ -235,9 +197,9 @@ const Blog = () => {
             </div>
           </div>
 
-          {blogPost && (
+          {featured && (
             <>
-              <RelatedBlog slug={blogPost.items[0].fields.slug} />
+              <RelatedBlog slug={featured.fields.slug} />
               <div className="section-full p-tb20 tm-work-wrap">
                 <div className="container-fluid">
                   <div className="">
@@ -257,7 +219,7 @@ const Blog = () => {
                       {/* MAKE A LIST OF BLOG LINKs START */}
                       <div className="link-container m-b50">
                         <ul className="list-arrow ">
-                          {blogPost?.items?.map((post, index) => (
+                          {posts?.map((post, index) => (
                             <li key={index} className="p-a5 m-a5">
                               <Link
                                 to={`/blog/post/${post.fields.slug}`}

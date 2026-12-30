@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 
 import EmblaCarousel from "../Common/EmblaCarousel";
-import createContentfulClient from "../../utils/createContentfulClient";
+import { rooms, useShuffledEntries } from "../../content/published";
 
 const SMALL_CARD_WIDTH_THRESHOLD = 225;
 const SMALL_CARD_MAX_DESCRIPTION_CHARS = 125;
@@ -18,44 +18,9 @@ const truncateDescription = (text, maxChars) => {
   return `${safeText}...`;
 };
 
-const shuffle = (items) => {
-  const shuffledItems = [...items];
-  let currentIndex = shuffledItems.length;
-
-  while (currentIndex !== 0) {
-    const randomIndex = Math.floor(Math.random() * currentIndex);
-    currentIndex -= 1;
-    [shuffledItems[currentIndex], shuffledItems[randomIndex]] = [
-      shuffledItems[randomIndex],
-      shuffledItems[currentIndex],
-    ];
-  }
-
-  return shuffledItems;
-};
-
-const selectRandom = (projects) => shuffle(projects).slice(0, 9);
-
 const LatestProjectsEmbla = () => {
-  const [content, setContent] = useState(null);
+  const content = useShuffledEntries(rooms, undefined, 9);
   const carouselContainerRef = useRef(null);
-
-  useEffect(() => {
-    const getAllEntries = async () => {
-      const client = createContentfulClient();
-
-      try {
-        const allEntries = await client.getEntries({ content_type: "gallery" });
-        setContent(selectRandom(allEntries.items));
-      } catch (error) {
-        console.log(
-          "this error arose from the client.getEntries() call to contentful"
-        );
-      }
-    };
-
-    getAllEntries();
-  }, []);
 
   useEffect(() => {
     const container = carouselContainerRef.current;

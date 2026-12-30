@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import createContentfulClient from "../../utils/createContentfulClient";
+import { rooms as imageList, galleryBanner } from "../../content/published";
 import loadMasonryAssets from "../../utils/loadMasonryAssets";
 
 import SEO from "../Segments/SEO";
@@ -9,8 +9,6 @@ import Banner from "../Segments/Banner";
 import Footer from "../Common/Footer";
 
 const Gallery22 = () => {
-  const [imageList, setImageList] = useState(null);
-  const [bannerContent, setBannerContent] = useState(null);
   const [openCards, setOpenCards] = useState({});
   const [activeFilter, setActiveFilter] = useState("*");
   const filters = [
@@ -27,47 +25,9 @@ const Gallery22 = () => {
 
   
 
-  // Get Blog Post data from Contentful:
   useEffect(() => {
-    const client = createContentfulClient()
-    const getAllEntries = async () => {
-      try {
-        await client
-          .getEntries({ content_type: "gallery", order: "fields.priority" })
-          .then((allEntries) => {
-            setImageList(allEntries.items);
-          });
-      } catch (error) {
-        console.log(
-          "this error arose from the client.getEntries() call to contentful"
-        );
-      }
-    };
-
-    const getBannerContent = async () => {
-      try {
-        await client
-          .getEntries({ content_type: "banner" })
-          .then((allEntries) => {
-            setBannerContent(allEntries.items[0].fields);
-          });
-      } catch (error) {
-        console.log(
-          "this error arose from the client.getEntries() call to contentful"
-        );
-      }
-    };
-    getBannerContent();
-    getAllEntries();
-  }, []);
-
-  useEffect(() => {
-    if (!imageList) {
-      return;
-    }
-
     loadMasonryAssets();
-  }, [imageList]);
+  }, []);
 
   const toggleCardOverlay = (slug) => {
     setOpenCards((previous) => ({
@@ -119,19 +79,6 @@ const Gallery22 = () => {
     });
   };
 
-  // Scroll to top upon page load
-  useEffect(() => {
-    window.addEventListener("load", () => {
-      window.scrollTo(0, 0);
-    });
-
-    return () => {
-      window.removeEventListener("load", () => {
-        window.scrollTo(0, 0);
-      });
-    };
-  }, []);
-
   return (
     <>
       <SEO
@@ -139,6 +86,8 @@ const Gallery22 = () => {
         description={`Bedroom curtain ideas. Window coverings for patio doors. Living room drapery ideas. Light filtering curtains and blackout blinds. Outdoor curtain ideas.`}
         location={cononicalLocation.pathname}
         robots={'index, follow'}
+        image={imageList[0].fields.largeImage[0].secure_url}
+        imageAlt={imageList[0].fields.largeImage[0].context.custom.alt}
         breadcrumbs={[
           {name: "Home", path: "/"},
           {name: "Gallery", path: "/gallery"},
@@ -147,11 +96,11 @@ const Gallery22 = () => {
 
       <Header3 />
 
-      <div className="page-content ">
+      <main className="page-content gallery-index">
         <Banner
           title={`Marilyn's Gallery`}
-          pagename={bannerContent?.pageName}
-          bgimage={bannerContent?.backgroundImage?.[0]?.secure_url}
+          pagename="Gallery"
+          bgimage={galleryBanner}
           posLeft={true}
           // posRight={true}
         />
@@ -351,7 +300,7 @@ const Gallery22 = () => {
             {/* GALLERY CONTENT END */}
           </section>
         )}
-      </div>
+      </main>
 
       <Footer />
     </>

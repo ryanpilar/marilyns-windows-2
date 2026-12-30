@@ -30,13 +30,13 @@
     "zlib": "^1.0.5"
   },
   "scripts": {
-    "start": "npm run generate-sitemap && npm run generate-hero-slides && react-scripts --openssl-legacy-provider start",
-    "dev": "npm run generate-hero-slides && react-scripts --openssl-legacy-provider start",
-    "build": "npm run generate-sitemap && npm run generate-hero-slides && react-scripts build",
+    "start": "npm run dev",
+    "dev": "npm run generate-content && react-scripts --openssl-legacy-provider start",
+    "build": "npm run generate-content && npm run generate-sitemap && react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject",
+    "generate-content": "node scripts/prepare.js",
     "generate-sitemap": "node generate-sitemap.js",
-    "generate-hero-slides": "node generate-hero-slides.js"
+    "eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": [
@@ -55,5 +55,11 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "esbuild": "^0.27.7",
+    "jsdom": "^26.1.0",
+    "sharp": "^0.34.5"
   }
 }

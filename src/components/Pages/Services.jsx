@@ -1,6 +1,5 @@
-import { useEffect, useState} from "react";
 import { Link, useLocation } from "react-router-dom";
-import createContentfulClient from "../../utils/createContentfulClient";
+import { serviceBanner, designProcess, affiliates } from "../../content/published";
 
 import SEO from "../Segments/SEO";
 import Header3 from "../Common/Header3";
@@ -14,71 +13,7 @@ import { SEO_IMAGES } from "../../content/seoImages";
 
 const Services = () => {
 
-  const [banner, setBanner] = useState(null);
-  const [designProcess, setDesignProcess] = useState(null);
-  const [affiliates, setAffiliates] = useState(null);
-
   const cononicalLocation = useLocation();
-
-  // Contentful Connect and Data Fetch
-  useEffect(() => {
-    
-
-    const getContentfulContents = async () => {
-
-      const client = createContentfulClient()
-      
-      try {
-        await client
-          .getEntries({ content_type: "servicesFull" })
-          .then((allEntries) => {
-            const servicesContent = allEntries.items;
-            setBanner({
-              image: servicesContent[0].fields.topBanner[0].secure_url,
-            });
-            setDesignProcess({
-              consultation: {
-                image: servicesContent[0].fields.consultationImage[0],
-              },
-              ideas: {
-                image: servicesContent[0].fields.draperyIdeaImage[0],
-              },
-              install: {
-                image: servicesContent[0].fields.installImage[0],
-              },
-              warranty: {
-                image: servicesContent[0].fields.warrantyImage[0],
-              },
-            });
-          });
-
-        await client
-          .getEntries({ content_type: "affiliates" })
-          .then((allEntries) => {
-            const affiliatesContent = allEntries.items;
-
-            setAffiliates(affiliatesContent);
-          });
-      } catch (error) {
-        console.log(
-          "this error arose from the client.getEntries() call to contentful"
-        );
-      }
-    };
-    getContentfulContents();
-  }, []);
-
-  useEffect(() => {
-    window.addEventListener("load", () => {
-      window.scrollTo(0, 0);
-    });
-
-    return () => {
-      window.removeEventListener("load", () => {
-        window.scrollTo(0, 0);
-      });
-    };
-  }, []);
 
   return (
     <>
@@ -97,47 +32,44 @@ const Services = () => {
 
       <Header3 />
 
-      <div className="page-content">
+      <main className="page-content">
         <Banner
           heading="Services"
           title="Our Services"
           titleTag="div"
           titleDecorative={true}
           pagename="Services"
-          bgimage={banner?.image}
+          bgimage={serviceBanner}
           posLeft={true}
           // posRight={true}
         />
 
-        {affiliates && designProcess && (
-          <>
-            <div className="container">
-              <div className="max-mid-container">
-                {/* BREADCRUMB ROW */}
-                <div className="p-t20">
-                  <div>
-                    <ul className="wt-breadcrumb breadcrumb-style-2">
-                      <li>
-                        <Link to={"/"}>Home</Link>
-                      </li>
-                      <li>Services</li>
-                    </ul>
-                  </div>
-                </div>
-                {/* BREADCRUMB ROW END */}
+
+        <div className="container">
+          <div className="max-mid-container">
+            {/* BREADCRUMB ROW */}
+            <div className="p-t20">
+              <div>
+                <ul className="wt-breadcrumb breadcrumb-style-2">
+                  <li>
+                    <Link to={"/"}>Home</Link>
+                  </li>
+                  <li>Services</li>
+                </ul>
               </div>
             </div>
+            {/* BREADCRUMB ROW END */}
+          </div>
+        </div>
 
-            <Service2 />
+        <Service2 />
 
-            <Service process={designProcess} />
+        <Service process={designProcess} />
 
-            <ClientsLogo content={affiliates} supplierList={true} />
+        <ClientsLogo content={affiliates} supplierList={true} />
 
-            <FAQ />
-          </>
-        )}
-      </div>
+        <FAQ />
+      </main>
 
       <Footer />
     </>

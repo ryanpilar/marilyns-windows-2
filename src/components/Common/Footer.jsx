@@ -1,3 +1,4 @@
+import { year as currentYear } from "../../content/published";
 import { Link } from "react-router-dom";
 
 import logoDark from "../../images/logo-dark.webp";
@@ -10,7 +11,6 @@ const primaryLinks = [
 ];
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="site-footer bg-gray footer-light footer-wide">

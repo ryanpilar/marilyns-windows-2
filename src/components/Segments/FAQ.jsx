@@ -1,5 +1,4 @@
 import React from "react";
-import emailjs from "@emailjs/browser";
 import Icon from "../Common/Icon";
 
 const FAQ = () => {
@@ -201,7 +200,6 @@ const FAQ = () => {
                 <div className="section-content p-b0">
                   <div className="wt-accordion acc-bg-gray" id="accordion9">
                     {faqList.map((faq, index) => {
-                      {
                         if (index === 0) {
                           return (
                             <div className="panel wt-panel" key={index}>
@@ -273,7 +271,6 @@ const FAQ = () => {
                             </div>
                           );
                         }
-                      }
                     })}
                   </div>
                 </div>

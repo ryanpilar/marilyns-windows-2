@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import Fade from "embla-carousel-fade";
-import heroSlideData from "../../generated/heroSlides.json";
+import { slides } from "../../content/published";
 import SliderSingle from "./SliderSingle";
 
 const AUTOPLAY_DELAY = 8000;
-const slides = heroSlideData.slides;
+
 
 const Slider22 = () => {
   const heroRef = useRef(null);
@@ -155,6 +155,12 @@ const Slider22 = () => {
         : { ...currentSlides, [slideId]: true }
     );
   }, []);
+
+  // The first image can finish loading before React attaches its load handler.
+  useEffect(() => {
+    const image = heroRef.current?.querySelector(".hero-carousel__image");
+    if (image?.complete && slides.length) markSlideLoaded(slides[0].id);
+  }, [markSlideLoaded]);
 
   const resetAutoplay = useCallback(() => {
     if (emblaApi && !prefersReducedMotion) {

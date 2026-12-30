@@ -1,75 +1,36 @@
-import { useEffect, useState } from "react";
-import {useParams, useLocation, NavLink} from "react-router-dom";
-import createContentfulClient from "../../utils/createContentfulClient";
+import { useParams, NavLink } from "react-router-dom";
+import { rooms } from "../../content/published";
+import NotFound from "./NotFound";
 import SEO from "../Segments/SEO";
 import Header3 from "../Common/Header3";
 import LatestProjects2 from "../Segments/LatestProjects2";
 import Footer from "../Common/Footer";
 
-
 const GallerySingle = () => {
   const { slug } = useParams();
-  const [spinner, setSpinner] = useState(true);
-  const [imageData, setImageData] = useState(null);
-
-  const cononicalLocation = useLocation();
-
-  // Spinner for when gallery content is loading
-  const toggleSpinner = () => {
-    setSpinner((prevState) => !prevState);
-  };
-
-  // Contentful connect and data fetch
-  useEffect(() => {
-    const client = createContentfulClient()
-    const getContentfulEntries = async () => {
-      try {
-        await client
-          .getEntries({ content_type: "gallery", "fields.slug": slug })
-          .then((galleryEntry) => {
-            setImageData(galleryEntry.items[0]);
-            toggleSpinner();
-          });
-      } catch (error) {
-        console.log("error");
-      }
-    };
-
-    getContentfulEntries();
-  }, [slug]);
-
-  useEffect(() => {
-    window.addEventListener("load", () => {
-      window.scrollTo(0, 0);
-    });
-
-    return () => {
-      window.removeEventListener("load", () => {
-        window.scrollTo(0, 0);
-      });
-    };
-  }, []);
-
+  const imageData = rooms.find(room => room.fields.slug === slug);
+  if (!imageData) return <NotFound />;
+  const { cardTitle, cardDescription, metaDescription, largeImage } = imageData.fields;
+  const photo = largeImage[0];
+  const { alt } = photo.context.custom;
+  const path = "/gallery/room/" + slug;
   return (
     <>
       <SEO
-        title={imageData?.fields?.cardTitle
-          ? `Gallery | ${imageData.fields.cardTitle}`
-          : "Gallery Project | Marilyn's Windows & Interiors"}
-        description={imageData?.fields?.metaDescription ||
-          "Explore a custom drapery and window treatment project from Marilyn's Windows & Interiors."}
-        location={ cononicalLocation.pathname }
-        robots={'index, follow'}
-        breadcrumbs={imageData?.fields ? [
-          {name: "Home", path: "/"},
-          {name: "Gallery", path: "/gallery"},
-          {name: imageData.fields.cardTitle, path: cononicalLocation.pathname},
-        ] : []}
-        image={imageData?.fields?.largeImage?.[0]?.secure_url}
+        title={`Gallery | ${cardTitle}`}
+        description={metaDescription || cardDescription}
+        location={path}
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Gallery", path: "/gallery" },
+          { name: cardTitle, path },
+        ]}
+        image={photo.secure_url}
+        imageAlt={alt}
       />
 
       <Header3 />
-
+      <main>
       <div className="page-content gallery-single-page">
         <div className="">
           <div className="container">
@@ -96,19 +57,6 @@ const GallerySingle = () => {
             <div className="">
 
               {/* IMG CONTENT START */}
-              {spinner && (
-                <div
-                  className="gallery-loading-status"
-                  role="status"
-                  aria-live="polite"
-                >
-                  <span
-                    className="gallery-loading-status__indicator"
-                    aria-hidden="true"
-                  />
-                  <span className="sr-only">Loading gallery project</span>
-                </div>
-              )}
               <div className="section-content ">
                 <>
                   {imageData && (
@@ -119,7 +67,8 @@ const GallerySingle = () => {
                         height={1200}
                       >
                         <img
-                          src={imageData.fields.largeImage[0].secure_url}
+                          src={photo.secure_url}
+                          fetchpriority="high"
                           alt={
                             imageData.fields.largeImage[0]?.context?.custom?.alt
                           }
@@ -205,8 +154,8 @@ const GallerySingle = () => {
         </div>
       )}
 
+      </main>
       <Footer />
-
     </>
   );
 };

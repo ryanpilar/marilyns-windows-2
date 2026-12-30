@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { Link, useParams, useLocation } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 import EmblaCarousel from "../Common/EmblaCarousel";
 
@@ -11,9 +10,10 @@ import RelatedBlog from "../Segments/RelatedBlog";
 
 // Social Media Share Buttons:
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
-import { MARKS, BLOCKS } from "@contentful/rich-text-types";
+import { BLOCKS } from "@contentful/rich-text-types";
 
-import createContentfulClient from "../../utils/createContentfulClient";
+import { posts, articleBanner as blogPostBanner } from "../../content/published";
+import NotFound from "./NotFound";
 import {
   createHeadingRenderer,
   normalizeAltText,
@@ -21,72 +21,17 @@ import {
 
 const BlogPost = () => {
 
-  const cononicalLocation = useLocation();
-
-  const bgimg = require("./../../images/background/ptn-1.png");
-
-  const [blogPostBanner, setBlogPostBanner] = useState(null);
-  const [singleBlogPost, setSingleBlogPost] = useState(null);
-
   const { slug } = useParams();
-  // Get Blog Post data from Contentful
-  useEffect(() => {
-    const client = createContentfulClient()
-    const getBanner = async () => {
-      try {
-        await client
-          .getEntries({ content_type: "blogPostBanner" })
-          .then((blogBanner) => {
-            setBlogPostBanner(blogBanner.items[0].fields.image[0].secure_url);
-          });
-      } catch (error) {
-        console.log("error");
-      }
-    };
-
-    const getEntry = async () => {
-      try {
-        await client
-          .getEntries({ content_type: "blogPosts", "fields.slug": slug })
-          .then((blogEntry) => {
-            setSingleBlogPost(blogEntry.items[0]);
-          });
-      } catch (error) {
-        console.log("error");
-      }
-    };
-
-    getBanner();
-    getEntry();
-  }, [slug]);
-
-  // Scroll to top upon page load
-  useEffect(() => {
-    window.addEventListener("load", () => {
-      window.scrollTo(0, 0);
-    });
-
-    return () => {
-      window.removeEventListener("load", () => {
-        window.scrollTo(0, 0);
-      });
-    };
-  }, []);
+  const singleBlogPost = posts.find(post => post.fields.slug === slug);
+  if (!singleBlogPost) return <NotFound />;
+  const { descriptiveTitle, metaDescription, blogAuthor, blogImages, dateCreated } = singleBlogPost.fields;
+  const path = "/blog/post/" + slug;
+  const hero = blogImages[0];
 
   // Rich text config for data coming from Contenful
   const richTextConversion = () => {
     if (singleBlogPost?.fields?.postContent) {
       const contentfulOptions = {
-        renderMark: {
-          [MARKS.CODE]: (embedded) => (
-            <span className="youtube-wrapper">
-              <span className="realtive-parent ">
-                {/* contentful, you-tube iframe is passed here: */}
-                <span dangerouslySetInnerHTML={{ __html: embedded }} />
-              </span>
-            </span>
-          ),
-        },
         renderNode: {
           "embedded-asset-block": (node) => (
             (() => {
@@ -103,6 +48,7 @@ const BlogPost = () => {
                 <img
                   className="blog-post-content-image m-t20 m-b30"
                   src={assetFile?.url}
+                  loading="lazy" decoding="async"
                   alt={altText}
                   width={assetDetails?.width}
                   height={assetDetails?.height}
@@ -110,16 +56,16 @@ const BlogPost = () => {
               );
             })()
           ),
-          [BLOCKS.HEADING_1]: createHeadingRenderer("h1"),
+          [BLOCKS.HEADING_1]: createHeadingRenderer("h2"),
           [BLOCKS.HEADING_2]: createHeadingRenderer("h2"),
-          [BLOCKS.HEADING_3]: createHeadingRenderer("h3"),
+          [BLOCKS.HEADING_3]: createHeadingRenderer(slug === "creating-a-home-office-with-personality" ? "h2" : "h3"),
           [BLOCKS.HEADING_4]: createHeadingRenderer("h4"),
           [BLOCKS.HEADING_5]: createHeadingRenderer("h5"),
           [BLOCKS.HEADING_6]: createHeadingRenderer("h6"),
           [BLOCKS.QUOTE]: (node, children) => (
             <div className="p-4 m-lr30">
               <blockquote className="blockquote">
-                <span className="p pt-2">{children}</span>
+                <div className="p pt-2">{children}</div>
               </blockquote>
             </div>
           ),
@@ -149,34 +95,31 @@ const BlogPost = () => {
   };
   return (
     <>
-      <>
         <SEO
-          title={singleBlogPost?.fields?.title
+          title={singleBlogPost.fields.title
             ? `Blog Post | ${singleBlogPost.fields.title}`
             : "Blog Post | Marilyn's Windows & Interiors"}
-          description={singleBlogPost?.fields?.metaDescription ||
-            "Drapery and window treatment insights from Marilyn's Windows & Interiors."}
-          location={ cononicalLocation.pathname }
-          robots={'index, follow'}
-          breadcrumbs={singleBlogPost?.fields ? [
-            {name: "Home", path: "/"},
-            {name: "Blog", path: "/blog"},
-            {
-              name: singleBlogPost.fields.descriptiveTitle || singleBlogPost.fields.title,
-              path: cononicalLocation.pathname,
-            },
-          ] : []}
-          article={singleBlogPost?.fields ? {
-            headline: singleBlogPost.fields.descriptiveTitle || singleBlogPost.fields.title,
-            description: singleBlogPost.fields.metaDescription,
-            image: singleBlogPost.fields.blogImages?.[0]?.secure_url,
-            datePublished: singleBlogPost.fields.dateCreated,
-            dateModified: singleBlogPost.sys?.updatedAt,
-          } : null}
-          image={singleBlogPost?.fields?.blogImages?.[0]?.secure_url}
+          description={metaDescription}
+          location={path}
+          breadcrumbs={[
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: descriptiveTitle, path },
+          ]}
+          article={{
+            headline: descriptiveTitle,
+            description: metaDescription,
+            author: blogAuthor,
+            image: hero.secure_url,
+            datePublished: dateCreated,
+            dateModified: singleBlogPost.sys.updatedAt,
+          }}
+          imageAlt={normalizeAltText(hero.context.custom.alt, descriptiveTitle)}
         />
 
         <Header3 />
+        <main>
+        <article>
 
         <div className="page-content">
           {blogPostBanner && (
@@ -238,6 +181,7 @@ const BlogPost = () => {
 
                                 <img
                                   src={item.secure_url}
+                                  loading={index === 0 ? "eager" : "lazy"}
                                   alt={normalizeAltText(
                                     item?.context?.custom?.alt,
                                     singleBlogPost?.fields?.descriptiveTitle
@@ -274,9 +218,7 @@ const BlogPost = () => {
                           <div className="wt-post-meta">
                             <ul>
                               <li className="post-date">
-                                <strong>
-                                  {singleBlogPost?.fields?.dateCreated}
-                                </strong>
+                                <strong><time dateTime={dateCreated}>{dateCreated}</time></strong>
                               </li>
                             </ul>
                           </div>
@@ -297,11 +239,9 @@ const BlogPost = () => {
           </div>
 
         </div>
+        </article>
         <div className="page-content ">
-          <div
-            className="section-full p-tb90 tm-blog-single-wrap"
-            style={{ backgroundImage: "url(" + bgimg.default + ")" }}
-          >
+          <div className="section-full p-tb90 tm-blog-single-wrap">
             <div className="container">
               <div className="max-mid-container">
                 <RelatedBlog slug={slug} />
@@ -309,9 +249,8 @@ const BlogPost = () => {
             </div>
           </div>
         </div>
-      </>
-
-      <Footer />
+      </main>
+        <Footer />
     </>
   );
 };
