@@ -1,3 +1,5 @@
+import { suppliers } from "./suppliers.js";
+
 export const homeAbout = {
   eyebrow: "We Are Leading Experts",
   heading: "Sewing Custom Drapery & Installing Premium Window Coverings",
@@ -89,56 +91,11 @@ export const homeServices = {
   ],
 };
 
-export const homeSuppliers = [
-  {
-    title: "Equus Fabrics",
-    website: "https://equusfabrics.com/",
-    image: {
-      src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_fit,e_brightness:0,h_120,q_auto,w_200/f_auto/q_auto/v1673125274/marilyns-windows/logos/equus-logo-4_ztloiz.webp",
-      alt: "Equus Fabrics Logo",
-    },
-  },
-  {
-    title: "Alta Window Fashions",
-    website: "https://www.altawindowfashions.ca/",
-    image: {
-      src: "https://res.cloudinary.com/ryan-pilar/image/upload/q_auto/f_auto/q_auto/v1673120812/marilyns-windows/logos/alta-logo_jfpnvc.webp",
-      alt: "Alta Window Fashions",
-    },
-  },
-  {
-    title: "Shadex",
-    website: "https://www.shadex.com/",
-    image: {
-      src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_fit,h_120,q_auto,w_200/f_auto/q_auto/v1673126351/marilyns-windows/logos/logo-shadex_cvouku.webp",
-      alt: "Shadex Logo",
-    },
-  },
-  {
-    title: "Unique Fine Fabrics",
-    website: "https://uniquefinefabrics.com/",
-    image: {
-      src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_fit,e_brightness:80,h_120,q_auto,w_200/f_auto/q_auto/v1673125270/marilyns-windows/logos/unique-fabrics-logo_vxrbdg.webp",
-      alt: "Unique Fine Fabrics Logo",
-    },
-  },
-  {
-    title: "Soletex",
-    website: "https://www.soletexfabrics.com/",
-    image: {
-      src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_fit,e_brightness:35,h_120,q_auto,w_200/f_auto/q_auto/v1673124720/marilyns-windows/logos/soletex-logo_vhwklz.webp",
-      alt: "Soletex Fabrics",
-    },
-  },
-  {
-    title: "Robert Allen",
-    website: "https://robertallendesign.com/",
-    image: {
-      src: "https://res.cloudinary.com/ryan-pilar/image/upload/c_fill,e_sharpen:100,g_auto,h_120,q_auto,w_200/f_auto/q_auto/v1673116463/marilyns-windows/logos/robert-allen-logo_qkrnuq.webp",
-      alt: "Robert Allen logo",
-    },
-  },
-];
+export const homeSuppliers = suppliers.map(({ title, website, image }) => ({
+  title,
+  website,
+  image: { src: image.src, alt: image.homeAlt ?? image.alt },
+}));
 
 export const homeTestimonials = {
   backgroundImage:
