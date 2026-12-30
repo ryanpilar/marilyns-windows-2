@@ -1,7 +1,7 @@
 import { HashLink } from "react-router-hash-link";
 import { Link } from "react-router-dom";
 
-import { serviceBanner } from "../../content/published";
+import { banners } from "../../content/banners";
 
 import SEO from "../Segments/SEO";
 import Header3 from "../Common/Header3";
@@ -24,12 +24,12 @@ const TermsOfService = () => {
       <main>
 
       <div className="page-content">
-        {serviceBanner && (
+        {banners.services.src && (
           <Banner
             heading="Services"
             title="Terms and Conditions"
             pagename="Services"
-            bgimage={serviceBanner}
+            bgimage={banners.services.src}
             posLeft={true}
             // posRight={true}
           />
@@ -54,7 +54,7 @@ const TermsOfService = () => {
           </div>
         </div>
 
-        {serviceBanner && (
+        {banners.services.src && (
           <>
             <div className="square_shape1 ">
               <div className="section-full  p-t20 p-b90 tm-blog-single-wrap ">

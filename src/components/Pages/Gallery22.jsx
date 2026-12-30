@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { rooms as imageList, galleryBanner } from "../../content/published";
+import { banners } from "../../content/banners";
+import { rooms as imageList } from "../../content/published";
 import loadMasonryAssets from "../../utils/loadMasonryAssets";
 
 import SEO from "../Segments/SEO";
@@ -100,7 +101,7 @@ const Gallery22 = () => {
         <Banner
           title={`Marilyn's Gallery`}
           pagename="Gallery"
-          bgimage={galleryBanner}
+          bgimage={banners.gallery.src}
           posLeft={true}
           // posRight={true}
         />

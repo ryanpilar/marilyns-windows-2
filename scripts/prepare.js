@@ -97,9 +97,9 @@ async function prepare() {
     accessToken: process.env.REACT_APP_CONTENTFUL_TOKEN,
   });
   const fetch = (type, order) => collection(client, type, order);
-  const [posts, rooms, about, gallery, blog, article, services] = await Promise.all([
+  const [posts, rooms, about, blog, article, services] = await Promise.all([
     fetch("blogPosts", "-fields.dateCreated"), fetch("gallery", "fields.priority"),
-    fetch("aboutFull"), fetch("banner"), fetch("blog"), fetch("blogPostBanner"),
+    fetch("aboutFull"), fetch("blog"), fetch("blogPostBanner"),
     fetch("servicesFull"),
   ]);
   const story = about[0].fields;
@@ -107,14 +107,12 @@ async function prepare() {
   const site = {
     year: new Date().getUTCFullYear(),
     posts: details(posts, true), rooms: details(rooms, false),
-    galleryBanner: image(gallery[0].fields.backgroundImage[0]).secure_url,
     blogBanner: image(blog[0].fields.backgroundImage[0]).secure_url,
     articleBanner: image(article[0].fields.image[0]).secure_url,
     about: {
-      banner: image(story.banner[0]).secure_url, images: story.images.map(image),
+      images: story.images.map(image),
       images2: story.images2.map(image), images3: story.images3.map(image),
     },
-    serviceBanner: image(service.topBanner[0]).secure_url,
     designProcess: {
       consultation: { image: image(service.consultationImage[0]) },
       ideas: { image: image(service.draperyIdeaImage[0]) },

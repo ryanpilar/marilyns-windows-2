@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
-import { serviceBanner, designProcess } from "../../content/published";
+import { banners } from "../../content/banners";
+import { designProcess } from "../../content/published";
 import { suppliers } from "../../content/suppliers";
 
 import SEO from "../Segments/SEO";
@@ -40,7 +41,7 @@ const Services = () => {
           titleTag="div"
           titleDecorative={true}
           pagename="Services"
-          bgimage={serviceBanner}
+          bgimage={banners.services.src}
           posLeft={true}
           // posRight={true}
         />

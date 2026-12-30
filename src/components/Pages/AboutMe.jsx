@@ -9,6 +9,7 @@ import AboutImages from "../Segments/AboutImages";
 import AboutColumns from "../Segments/AboutColumns";
 import LatestProjects from "../Segments/LatestProjectsEmbla";
 import Footer from "../Common/Footer";
+import { banners } from "../../content/banners";
 import { about } from "../../content/published";
 import {SEO_IMAGES} from "../../content/seoImages";
 
@@ -38,7 +39,7 @@ const AboutMe = () => {
                 <Banner
                     title="Marilyn's Story"
                     pagename="About Us"
-                    bgimage={about.banner}
+                    bgimage={banners.about.src}
                     posLeft={true}
                     // posRight={true}
                 />

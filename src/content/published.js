@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import snapshot from "../generated/site.json";
 
 export const {
-  year, posts, rooms, about, galleryBanner, blogBanner,
-  articleBanner, serviceBanner, designProcess,
+  year, posts, rooms, about, blogBanner,
+  articleBanner, designProcess,
 } = snapshot;
 
 // Match the generated HTML on first render, then shuffle as the original carousels did.
