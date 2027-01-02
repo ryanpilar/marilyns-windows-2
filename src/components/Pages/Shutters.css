@@ -1014,10 +1014,36 @@
   cursor: pointer;
 }
 
+.shutter-materials {
+  align-items: start;
+  row-gap: 32px;
+}
+
+.shutter-materials > :first-child {
+  grid-column: 1 / -1;
+}
+
+.shutter-materials .guide-framed-photo {
+  margin: 0 0 28px 28px;
+  box-shadow: -28px 28px 0 var(--guide-stone);
+}
+
 #materials img {
   aspect-ratio: 5 / 4;
   object-fit: cover;
   object-position: left center;
+}
+
+@media (min-width: 992px) {
+  .shutter-materials .guide-framed-photo {
+    align-self: stretch;
+    contain: size;
+  }
+
+  #materials img {
+    aspect-ratio: auto;
+    height: 100%;
+  }
 }
 
 .shutter-trio.shutter-details {

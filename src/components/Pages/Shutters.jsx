@@ -285,10 +285,7 @@ function Privacy() {
         <div className="shutter-pair shutter-thoughts">
           <div>
             <p>
-              So, what goes into a decision like that?
-              Sometimes it’s a matter of finding just the right balance between
-              daylight and privacy. And sometimes it comes down to something
-              as simple as the kitchen tap.
+              Sometimes it comes down to something as simple as the kitchen tap.
             </p>
             <p>
               You see, you can tilt the louvres all day without moving the panels.
@@ -471,19 +468,10 @@ function Louvres() {
           <p>
             On a pair of narrow windows flanking a fireplace, I love how
             the spacing of the louvres can echo the rows of brick in the
-            fireplace itself. There is a quiet symmetry there to dial in.
+            fireplace itself.
           </p>
           <p>
-            Add an inch to the width of those louvres and suddenly we’ve lost
-            that harmony. The shutters have now taken on a bolder presence,
-            competing with those beautiful wide-plank hardwood floors. And now
-            I find my gaze drawn to the lines of the shutters, and that’s not
-            quite the experience I had in mind for the room. I swear this is
-            the designer in me speaking, not my OCD.
-          </p>
-          <p>
-            Now, in another room, that very same inch might be just what we’re
-            looking for. Picture a bay window with bookshelves on either side.
+            I’d go an inch wider on a bay window flanked by bookshelves.
             The shelves already give us plenty of horizontal lines, so I’d
             be quite happy to have fewer of them across the window and
             through the view.
@@ -517,14 +505,14 @@ function Louvres() {
 function Materials() {
   return (
     <section id="materials" className="shutter-section shutter-cream">
-      <div className="container shutter-pair">
+      <div className="container shutter-pair shutter-materials">
         <div>
           <p className="shutter-label">Wood, composite &amp; vinyl shutters</p>
           <h2>What Should Your Shutters Be Made Of?</h2>
-          <img {...photos.bathroom} sizes="(min-width: 1200px) 640px, (min-width: 992px) 530px, 120vw" loading="lazy"
-            alt="White shutters over a bathtub with a second shutter beside the vanity" />
         </div>
-        <div className="shutter-materials">
+        <GuidePhoto image={photos.bathroom} sizes="(min-width: 1200px) 640px, (min-width: 992px) 530px, 120vw"
+          alt="White shutters over a bathtub with a second shutter beside the vanity" />
+        <div>
           <h3>Vinyl and Polyresin</h3>
           <p>
             A busy family bathroom can see its fair share of steam and splashes.
@@ -542,6 +530,8 @@ function Materials() {
             such as basswood can allow for wider panels, leaving fewer
             vertical lines across your view.
           </p>
+        </div>
+        <div>
           <h3>Composite</h3>
           <p>
             If you love the detailing of a hardwood shutter and prefer a
@@ -551,6 +541,8 @@ function Materials() {
             same decorative frames and dovetail joints as their hardwood
             counterparts, often at a lower cost.
           </p>
+        </div>
+        <div>
           <h3>Matching Whites</h3>
           <p>
             Your trim may have looked perfectly white for years. Then
@@ -663,9 +655,8 @@ function Hardware() {
               </p>
             </div>
             <p>
-              Or perhaps the shutters beside this staircase are among the
-              many you have throughout your home. Some motorized systems
-              let you group the shutters by room and program the louvres
+              Some motorized systems let you group the shutters by room
+              and program the louvres
               to adjust as the sun makes its way across the house. The
               ones facing the street can close automatically at dusk.
               The motor tilts the louvres. You still swing the panels open by hand.
@@ -754,14 +745,9 @@ function Shapes() {
         <div className="shutter-pair">
           <div>
             <p>
-              You might be surprised at just how much latitude we have when
-              designing custom shutters. From the gentle curve of an eyebrow
+              From the gentle curve of an eyebrow
               window to the rather dramatic angles of a cathedral ceiling,
               the frame can closely follow the contours of the window.
-            </p>
-            <p>
-              Where things get a little more interesting is in the operation
-              of the louvres.
             </p>
           </div>
           <div className="shutter-arches">
@@ -1150,9 +1136,7 @@ function Drapery() {
             <em>different</em>.
           </p>
           <p>
-            A relatively small amount of fabric can change the proportions
-            of a room, soften the
-            architecture and bring together colours you’ve introduced elsewhere.
+            Hang those panels high and the whole room feels taller.
           </p>
         </div>
         <figure>
