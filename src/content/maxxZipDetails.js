@@ -64,11 +64,11 @@ export const popularFabrics = [
 export const applications = [
   {
     title: "Covered patios and porches",
-    copy: "If the sun reaches just one end of your porch, a single shade between two posts may be enough. The rest can stay open to the breeze.",
+    copy: "A covered porch can be comfortable at noon, yet surprisingly exposed to the late afternoon sun. A shade along one side lets you enjoy that same spot well into the evening.",
   },
   {
     title: "Pergolas and gazebos",
-    copy: "Look at the posts and the beam above them. Decorative braces at the corners can affect whether the shade fits between the posts or across the front.",
+    copy: "There’s something special about dining outdoors on a warm summer evening. Lowering the screens around your pergola or gazebo can help keep the mosquitoes at bay while still letting the fresh air through.",
   },
   {
     title: "Balconies",
