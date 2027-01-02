@@ -24,6 +24,8 @@ The Contact banner is a local JPEG under `public/`. Its public path and display 
 
 ## Publish a blog entry
 
+Every article should stand on its own. Imagine a homeowner lands on it first and never follows a link. What can they decide or do by the end? Build the answer around a real situation, show how the choice changes with the room, and give them something specific to check at home. Use photographs, drawings or a worked example to show why. If the answer fits comfortably in an existing guide, strengthen that guide. A related link should offer a worthwhile next question after the first one is answered.
+
 The repository contains all article text, image references and metadata. Compiling the site requires no CMS credentials or image downloads. Visitors still receive the existing Cloudinary covers and banners. Inline article photographs are served from the site.
 
 1. Create a folder in `src/content/blog/` with a unique lower-case, hyphenated slug. The folder name becomes the final part of `/blog/post/{slug}`. Keep it stable after publication.
@@ -36,6 +38,8 @@ The shared collection in `src/content/published.js` sorts entries by publication
 
 Register a custom React article once in `src/content/guides.js`. Its path, listing, image and lazy page loader supply routing, the blog, carousels, sitemap and AI references. Use `RelatedBlogSection` on the page to link back to the other entries. Maxx-Zip keeps its existing URL and layout in `src/components/Pages/MaxxZip.jsx`. Its listing lives in `src/content/maxxZip.json`. Its fabric options, specification link and FAQs are shared with the AI reference generator through `src/content/maxxZipDetails.js`.
 
+The shutters guide retains its original blog slug and publication date in `src/content/shutters.json`. Edit its sections in `src/components/Pages/Shutters.jsx`. The kitchen, bedroom and bathroom views use the blog image pipeline. Section IDs supply the on-page navigation and links in `llms-full.txt`.
+
 Edit the two shared banners in `src/content/blog/banners.json`. For Cloudinary photos, record the dimensions of the delivered crop. Run the manual image check after changing a URL. The build generates an index and individual article bundles in `src/generated/blog/`. Only the requested article’s body is loaded.
 
 ## Run locally
@@ -45,7 +49,7 @@ Use Node 22.12.0 or newer in the Node 22 release line and run `npm ci`. PurgeCSS
 | Command | Purpose |
 | --- | --- |
 | `npm start` | Refresh the blog data and responsive images, then run the React development server |
-| `npm run generate-content` | Compile local articles and prepare inline, Contact and Maxx-Zip image variants |
+| `npm run generate-content` | Compile local articles and prepare inline, Contact, shutters and Maxx-Zip image variants |
 | `npm run test:blog` | Test Markdown formatting, markup validation and inline photos |
 | `npm test -- --watchAll=false --runInBand` | Test metadata, route loading, keyboard navigation, gallery cleanup and image delivery |
 | `npm run build` | Compile local content, generate image variants, render every page, generate discovery files and validate the result |
