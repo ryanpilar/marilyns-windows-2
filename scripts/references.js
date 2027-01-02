@@ -1,4 +1,5 @@
 const { path: productPath, definition, serviceDescription } = require("../src/content/maxxZip.json");
+const { slug: shuttersSlug } = require("../src/content/shutters.json");
 const compact = value => value.trim().replace(/\s+/g, " ");
 const text = node => compact(node.textContent);
 const select = (node, selector) => Array.from(node.querySelectorAll(selector));
@@ -15,6 +16,8 @@ function tableMarkdown(table) {
 module.exports = function references(documents, { business, CANONICAL_ORIGIN: origin, projects, blogEntries, maxxZipDetails }) {
   const { PRODUCT_SPECS_URL, popularFabrics, faqGroups } = maxxZipDetails;
   const product = documents.get(productPath);
+  const shutters = blogEntries.find(entry => entry.slug === shuttersSlug);
+  const shutterSections = select(documents.get(shutters.path), ".shutter-guide section[id]");
   const guideUrl = origin + productPath;
   const summary = definition + " " + serviceDescription;
   const facts = select(product, ".maxx-zip-fact-strip dt").map(term =>
@@ -43,6 +46,9 @@ module.exports = function references(documents, { business, CANONICAL_ORIGIN: or
     bullet("How the system works", guideUrl + "#how-it-works"),
     bullet("Shade sizes and controls", guideUrl + "#specifications"),
     bullet("In-home consultation and installation", guideUrl + "#consultation"),
+    "## Custom interior shutters",
+    bullet(shutters.title, origin + shutters.path),
+    shutters.metaDescription,
     "## Detailed reference",
     bullet("Consultation, product limits, common questions, installations and guides", origin + "/llms-full.txt"),
   ].join("\n\n") + "\n";
@@ -86,6 +92,12 @@ module.exports = function references(documents, { business, CANONICAL_ORIGIN: or
     ...faqGroups.flatMap(({ title, questions }) => [
       "### " + title,
       ...questions.map(({ question, answer }) => "#### " + question + "\n\n" + answer),
+    ]),
+    "## Custom interior shutters",
+    ...shutterSections.flatMap(section => [
+      "### [" + text(section.querySelector("h2")) + "](" + origin + shutters.path + "#" + section.id + ")",
+      ...select(section, "h3, summary, p:not(.shutter-label):not([aria-live])").map(node =>
+        node.matches("h3, summary") ? "#### " + text(node) : text(node)),
     ]),
     "## Completed installations",
     ...projects.map(project =>

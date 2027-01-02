@@ -15,7 +15,7 @@ function write(filename, body) {
 
 // Match the browser's picture selection so only the first visible crop is preloaded.
 function preloadHero(doc) {
-  const image = doc.querySelector(".hero-carousel__image, .maxx-zip-hero__image");
+  const image = doc.querySelector(".hero-carousel__image, .maxx-zip-hero__image, [data-article-hero]");
   if (!image) return "";
   const sources = image.closest("picture")?.querySelectorAll("source") || [image];
   return Array.from(sources, source => {
@@ -38,7 +38,7 @@ function renderPage(shell, { head, body, chunks }, assetsFor) {
   root.innerHTML = body;
   doc.querySelector("title").outerHTML = head + (preview ? '<meta name="preview" content="true">' : "");
   doc.head.insertAdjacentHTML("beforeend", assetsFor(chunks));
-  const font = doc.querySelector(".banner-main-title.hatton, .maxx-zip-hero__title--banner.hatton")
+  const font = doc.querySelector(".banner-main-title.hatton, main h1.hatton")
     ? '<link rel="preload" href="/assets/fonts/hatton/Hatton-Medium.woff2" as="font" type="font/woff2" crossorigin>'
     : "";
   doc.querySelector("title").insertAdjacentHTML("beforebegin", preloadHero(doc) + font);

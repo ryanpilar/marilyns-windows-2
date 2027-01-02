@@ -41,6 +41,7 @@ if (slug && !checks.size) throw new Error(`Unknown project: ${slug}`);
 if (!slug) {
   const blog = "src/content/blog";
   const load = async file => JSON.parse(await readFile(blog + "/" + file, "utf8"));
+  add("shutters", (await load("../shutters.json")).images[0]);
   for (const [label, photo] of Object.entries(await load("banners.json"))) add(label, photo);
   for (const folder of await readdir(blog, { withFileTypes: true })) {
     if (!folder.isDirectory()) continue;

@@ -2,7 +2,9 @@ const fs = require("node:fs");
 const { gunzipSync } = require("node:zlib");
 const assert = require("node:assert/strict");
 const { JSDOM } = require("jsdom");
-const { posts } = require("../src/generated/blog/index.json");
+const blogIndex = require("../src/generated/blog/index.json");
+const shutters = require("../src/content/shutters.json");
+const posts = [...blogIndex.posts, shutters];
 const maxxZip = require("../src/content/maxxZip.json");
 
 const origin = "https://www.marilynswindows.com";
@@ -77,8 +79,8 @@ for (const route of [...routes, ...legal, "/404"]) {
   assert.equal(robots, "index, follow");
   assert.equal(one('link[rel="canonical"]').href, url);
   assert.equal(one('meta[property="og:url"]').content, url);
-  if (route === "/" || route === maxxZip.path) {
-    const hero = one(".hero-carousel__image, .maxx-zip-hero__image");
+  if (route === "/" || route === maxxZip.path || route === "/blog/post/" + shutters.slug) {
+    const hero = one(".hero-carousel__image, .maxx-zip-hero__image, [data-article-hero]");
     const sources = hero.closest("picture")?.querySelectorAll("source") || [hero];
     const hints = all(doc, 'link[rel="preload"][as="image"]');
     assert.equal(hints.length, sources.length);
@@ -145,6 +147,16 @@ for (const route of [...routes, ...legal, "/404"]) {
     assert(entry.blogAuthor?.trim(), "Missing blog author for " + route);
     assert.equal(article.author.name, entry.blogAuthor);
     assert.equal(one("article time").dateTime, article.datePublished);
+    if (entry.slug === shutters.slug) {
+      assert(index.includes("(" + url + ")"));
+      const topics = all(doc, '.shutter-index a[href^="#"]');
+      assert(topics.length, "Missing shutters guide navigation");
+      for (const topic of topics) {
+        const target = one(topic.hash);
+        assert(reference.includes("(" + url + topic.hash + ")"));
+        assert(reference.includes(compact(target.querySelector("h2").textContent)));
+      }
+    }
     assert(reference.includes("[" + compact(article.headline) + "](" + url + ") — " + description),
       "Incorrect article reference " + route);
   }
