@@ -15,6 +15,7 @@ const EmblaCarousel = ({
   className,
   navigationAction,
   navigationClassName,
+  navigationFirst = false,
   options,
   showNavigation = false,
   slideClassName,
@@ -44,6 +45,7 @@ const EmblaCarousel = ({
   );
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
+  const [selectedSnap, setSelectedSnap] = useState(0);
 
   const updateNavigation = useCallback(() => {
     if (!emblaApi) {
@@ -52,6 +54,7 @@ const EmblaCarousel = ({
 
     setCanScrollPrevious(emblaApi.canScrollPrev());
     setCanScrollNext(emblaApi.canScrollNext());
+    setSelectedSnap(emblaApi.selectedScrollSnap());
   }, [emblaApi]);
 
   useEffect(() => {
@@ -97,14 +100,45 @@ const EmblaCarousel = ({
     return null;
   }
 
+  const navigation = showNavigation && slides.length > 1 && (
+    <div
+      className={joinClasses(
+        "embla-section-carousel__navigation",
+        navigationClassName
+      )}
+    >
+      {navigationAction}
+      <button
+        className="embla-section-carousel__button embla-section-carousel__button--previous"
+        type="button"
+        aria-label="Previous slide"
+        disabled={!canScrollPrevious}
+        onClick={scrollPrevious}
+      >
+        <Icon name="angle-left" />
+      </button>
+      <button
+        className="embla-section-carousel__button embla-section-carousel__button--next"
+        type="button"
+        aria-label="Next slide"
+        disabled={!canScrollNext}
+        onClick={scrollNext}
+      >
+        <Icon name="angle-right" />
+      </button>
+    </div>
+  );
+
   return (
     <div
       ref={section}
+      data-selected-snap={selectedSnap}
       className={joinClasses("embla-section-carousel", className)}
       role="region"
       aria-label={ariaLabel}
       aria-roledescription="carousel"
     >
+      {navigationFirst && navigation}
       <div className="embla-section-carousel__viewport" ref={near && slides.length > 1 ? emblaRef : null}>
         <div className="embla-section-carousel__container" aria-live="off">
           {slides.map((slide, index) => (
@@ -123,35 +157,7 @@ const EmblaCarousel = ({
           ))}
         </div>
       </div>
-
-      {showNavigation && slides.length > 1 && (
-        <div
-          className={joinClasses(
-            "embla-section-carousel__navigation",
-            navigationClassName
-          )}
-        >
-          {navigationAction}
-          <button
-            className="embla-section-carousel__button embla-section-carousel__button--previous"
-            type="button"
-            aria-label="Previous slide"
-            disabled={!canScrollPrevious}
-            onClick={scrollPrevious}
-          >
-            <Icon name="angle-left" />
-          </button>
-          <button
-            className="embla-section-carousel__button embla-section-carousel__button--next"
-            type="button"
-            aria-label="Next slide"
-            disabled={!canScrollNext}
-            onClick={scrollNext}
-          >
-            <Icon name="angle-right" />
-          </button>
-        </div>
-      )}
+      {!navigationFirst && navigation}
     </div>
   );
 };
