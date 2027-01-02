@@ -46,11 +46,11 @@ test("load only the matched article, including on trailing-slash URLs", async ()
   expect(load).toHaveBeenCalledTimes(1);
 });
 
-test("custom guides resolve through their own loader without an article bundle", async () => {
-  const guide = pages.find(page => page.name === "maxx-zip");
+test.each(["maxx-zip", "article-a-guide-to-choosing-custom-shutters"])("%s resolves through its own guide loader", async name => {
+  const guide = pages.find(page => page.name === name);
   const Page = () => null;
   jest.spyOn(guide, "load").mockResolvedValue({ default: Page });
-  const page = await loadPage(guide.path);
+  const page = await loadPage(guide.path + "/");
   expect(page.Page).toBe(Page);
   expect(page.chunks).toEqual([guide.name]);
   expect(page.postContent).toBeUndefined();

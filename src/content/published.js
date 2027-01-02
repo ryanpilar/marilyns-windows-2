@@ -15,5 +15,5 @@ export const blogEntries = [
   })),
 ].sort((a, b) => Date.parse(b.dateCreated) - Date.parse(a.dateCreated));
 
-// Only Markdown entries have article bodies and need a generated post route.
+// A guide with a slug retains its original blog URL and date in the sitemap.
 export const posts = blogEntries.filter(entry => entry.slug);

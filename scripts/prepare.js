@@ -1,7 +1,7 @@
 const fs = require("node:fs/promises");
 const variants = require("./variants");
 const contactBanner = require("../src/content/contactBanner.json");
-const { prepareBlog } = require("./blog");
+const { prepareBlog, articlePhoto } = require("./blog");
 
 async function generateResponsiveImages() {
   const output = "src/generated/responsive";
@@ -27,6 +27,12 @@ async function generateResponsiveImages() {
   const { width, height, srcSet } = await variantsFor("contact", "public" + contactBanner.src, [560, 800, 1000, 1200], true);
   const banner = JSON.stringify({ ...contactBanner, width, height });
   await fs.writeFile(output + "/contact.js", `const banner = { ...${banner}, webp: ${srcSet} };\nexport default banner;\n`);
+
+  const shutters = {};
+  for (const view of ["kitchen", "detail", "bedroom", "bathroom"]) {
+    shutters[view] = await articlePhoto(`/assets/blog/shutters-${view}/original.jpg`);
+  }
+  await fs.writeFile(output + "/shutters.json", JSON.stringify(shutters));
 }
 
 async function prepare() {

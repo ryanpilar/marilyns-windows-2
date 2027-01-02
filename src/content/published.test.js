@@ -1,5 +1,6 @@
 import { blogEntries, posts } from "./published";
 import maxxZip from "./maxxZip.json";
+import shutters from "./shutters.json";
 
 jest.mock("../generated/blog/index.json", () => ({
   posts: [
@@ -14,8 +15,8 @@ jest.mock("../generated/responsive/veranda", () => ({
 
 test("a newer article takes over the feature while the local entry keeps its own URL", () => {
   expect(blogEntries.map(entry => entry.path)).toEqual([
-    "/blog/post/newer", maxxZip.path, "/blog/post/older",
+    "/blog/post/newer", maxxZip.path, "/blog/post/" + shutters.slug, "/blog/post/older",
   ]);
   expect(blogEntries[1].image).toMatchObject({ src: "patio.webp", alt: maxxZip.imageAlt });
-  expect(posts.map(post => post.slug)).toEqual(["newer", "older"]);
+  expect(posts.map(post => post.slug)).toEqual(["newer", shutters.slug, "older"]);
 });

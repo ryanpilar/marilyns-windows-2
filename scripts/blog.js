@@ -17,22 +17,28 @@ markdown.renderer.rules.em_open = () => "<i>";
 markdown.renderer.rules.em_close = () => "</i>";
 const tags = new Set("p br hr b strong em i u h2 h3 h4 h5 h6 blockquote ol ul li a img".split(" "));
 
-async function prepareImage(image, publicDir) {
-  const src = image.getAttribute("src");
+async function articlePhoto(src, publicDir = "public") {
   assert(/^\/assets\/blog\/[a-z0-9-]+\/original\.(jpe?g|png|webp)$/.test(src), "Invalid blog photo " + src);
-  assert(image.alt.trim(), "Missing alternative text for " + src);
   const folder = path.posix.join(path.posix.dirname(src), "generated");
   const { width, height, widths } = await variants(
     path.join(publicDir, src), path.join(publicDir, folder), articleWidths,
     { includeLargest: true, maxWidth: 2000, quality: 72 }
   );
+  const srcSet = widths.map(w => `${folder}/${w}.webp ${w}w`).join(", ");
+  return { src, width, height, srcSet };
+}
+
+async function prepareImage(image, publicDir) {
+  const src = image.getAttribute("src");
+  assert(image.alt.trim(), "Missing alternative text for " + src);
+  const { width, height, srcSet } = await articlePhoto(src, publicDir);
   image.className = "blog-post-content-image m-t20 m-b30";
   image.width = width;
   image.height = height;
   image.setAttribute("loading", "lazy");
   image.setAttribute("decoding", "async");
   image.sizes = articleSizes;
-  image.srcset = widths.map(w => `${folder}/${w}.webp ${w}w`).join(", ");
+  image.srcset = srcSet;
   const parent = image.parentElement;
   if (parent.matches("p") && parent.childNodes.length === 1) parent.replaceWith(image);
 }
@@ -102,4 +108,4 @@ async function prepareBlog() {
   return posts.length;
 }
 
-module.exports = { prepareBlog, compileArticle, validateMetadata };
+module.exports = { prepareBlog, articlePhoto, compileArticle, validateMetadata };

@@ -10,7 +10,7 @@ export * as maxxZipDetails from "../src/content/maxxZipDetails";
 export { business, CANONICAL_ORIGIN } from "../src/content/business";
 
 export const publicPaths = [
-  ...pages.map(page => page.path),
+  ...pages.filter(page => !page.slug).map(page => page.path),
   ...posts.map(post => post.path),
   ...projects.map(project => project.path),
 ];
