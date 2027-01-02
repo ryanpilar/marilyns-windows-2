@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import Header3 from "../Common/Header3";
 import Footer from "../Common/Footer";
 import BlogBreadcrumbs from "../Common/BlogBreadcrumbs";
+import { GuidePhoto, GuideSteps } from "../Common/GuideElements";
 import EmblaCarousel from "../Common/EmblaCarousel";
 import SEO from "../Segments/SEO";
 import { RelatedBlogSection } from "../Segments/RelatedBlog";
@@ -230,42 +231,63 @@ function MaxxZipGuide() {
                   It’s easy to lose track of time when you’re sitting
                   outside with a good book. Then the sun dips a little
                   lower and you find yourself shifting your chair every
-                  few pages to get out of the glare.
+                  few pages to escape the glare that seems determined
+                  to follow you.
                 </p>
                 <p>
-                  We can fit a Maxx-Zip shade on the side that gets the
-                  afternoon sun, so you can lower it just enough to keep
-                  your favourite spot comfortable. Once the light softens,
-                  you can roll it back up and enjoy the whole view again.
+                  Full disclosure. I love that glare. And I absolutely look
+                  forward to putting my sunglasses on in those moments and
+                  soaking it all up. Though I suspect there are fewer of me
+                  out there than there are those who would adore a little
+                  shade instead.
                 </p>
               </div>
               <div className="col-md-7 col-sm-12">
-                <figure className="maxx-zip-framed-image maxx-zip-framed-image--portrait-shift">
-                  <img
-                    {...poolPatioImage}
-                    sizes="(max-width: 991px) 100vw, 600px"
-                    alt="Three Maxxmar exterior shades fitted around a bright covered patio"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
+                <GuidePhoto
+                  image={poolPatioImage}
+                  sizes="(max-width: 991px) 100vw, 600px"
+                  alt="Three Maxxmar exterior shades fitted around a bright covered patio"
+                />
               </div>
             </div>
 
             <div className="maxx-zip-note">
-              <p>
-                There’s something so lovely about stepping out onto a porch,
-                patio or balcony and feeling as comfortable as you do in
-                your living room. So much of life at home happens in that
-                space between indoors and out.
-              </p>
-              <p>
-                When you’ve put that much care into designing your outdoor
-                space, you want the same quality and attention to detail in
-                your shades. That’s what we like about Maxx-Zip. Each shade
-                is made to fit its opening, so it looks as though it was
-                always part of the design.
-              </p>
+              <div>
+                <p>
+                  Sometimes this plays out when you go out for breakfast.
+                  The hostess seats you at a lovely spot out on the patio,
+                  and either you or the person across from you ends up getting
+                  that first morning sun right in the eyes. Naturally...
+                  “Shall we lower the shade? Or maybe switch tables?”
+                  Don’t bother, because I’ll be the one offering to switch
+                  spots with you! I don’t mind wearing my sunnies, and if
+                  I’ve forgotten them, I’d happily squint while chatting
+                  the morning away with my breakfast guests.
+                </p>
+                <p>
+                  For the rest of the world, the majority who would prefer
+                  not to squint, there are great options. We can fit
+                  a Maxx-Zip shade, and install it along the side of your
+                  home that catches that sun, so you can lower it just
+                  enough to keep your favourite spots comfortable.
+                  Mosquitos are out? Shade down!
+                </p>
+              </div>
+              <div>
+                <p>
+                  There’s something so lovely about stepping out onto a porch,
+                  patio or balcony and feeling as comfortable as you do in
+                  your living room. So much of life at home happens in that
+                  space between indoors and out.
+                </p>
+                <p>
+                  When you’ve put that much care into designing your outdoor
+                  space, you want the same quality and attention to detail in
+                  your shades. That’s what we like about Maxx-Zip. Each shade
+                  is made to fit its opening, so it looks as though it was
+                  always part of the design.
+                </p>
+              </div>
             </div>
 
             <dl className="maxx-zip-fact-strip">
@@ -321,36 +343,12 @@ function MaxxZipGuide() {
                 />
               </figure>
               <div className="maxx-zip-system-copy">
-                <ol className="maxx-zip-numbered-list">
-                  <li>
-                    <span>01</span>
-                    <div>
-                      <h3>Headrail</h3>
-                      <p>Holds and protects the fabric when your shade is rolled up.</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span>02</span>
-                    <div>
-                      <h3>Side tracks</h3>
-                      <p>Hold the fabric securely along both sides of the opening.</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span>03</span>
-                    <div>
-                      <h3>Screen fabric</h3>
-                      <p>The weave affects how much sunlight gets through and how clearly you can see outside.</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span>04</span>
-                    <div>
-                      <h3>Bottom rail</h3>
-                      <p>Keeps the lower edge straight as you raise and lower the shade.</p>
-                    </div>
-                  </li>
-                </ol>
+                <GuideSteps items={[
+                  { title: "Headrail", copy: "Holds and protects the fabric when your shade is rolled up." },
+                  { title: "Side tracks", copy: "Hold the fabric securely along both sides of the opening." },
+                  { title: "Screen fabric", copy: "The weave affects how much sunlight gets through and how clearly you can see outside." },
+                  { title: "Bottom rail", copy: "Keeps the lower edge straight as you raise and lower the shade." },
+                ]} />
               </div>
             </div>
           </div>
@@ -465,7 +463,7 @@ function MaxxZipGuide() {
             <EmblaCarousel
               ariaLabel="Popular Maxxmar Externo-Screen fabric swatches"
               className="maxx-zip-swatch-carousel"
-              slideClassName="maxx-zip-swatch-carousel__slide"
+              slideClassName="guide-card-slide"
               options={{ align: "start", containScroll: "trimSnaps" }}
               navigationAction={
                 <Link className="maxx-zip-button" to="/contact">
@@ -475,8 +473,8 @@ function MaxxZipGuide() {
               showNavigation
             >
               {popularFabrics.map((fabric) => (
-                <article className="maxx-zip-swatch" key={fabric.code}>
-                  <div className="maxx-zip-swatch__image">
+                <article className="guide-card" key={fabric.code}>
+                  <div className="guide-card__image maxx-zip-swatch__image">
                     <img
                       src={fabric.image}
                       alt={`${fabric.colour} Externo-Screen fabric with ${fabric.openness}`}
@@ -486,7 +484,7 @@ function MaxxZipGuide() {
                       decoding="async"
                     />
                   </div>
-                  <div className="maxx-zip-swatch__label">
+                  <div className="guide-card__label maxx-zip-swatch__label">
                     <p>{fabric.openness}</p>
                     <h4>{fabric.colour}</h4>
                     <span>{fabric.code}</span>
@@ -672,17 +670,7 @@ function MaxxZipGuide() {
                   </Link>
                 </div>
               </div>
-              <ol className="maxx-zip-numbered-list">
-                {installationSteps.map(({ title, copy }, index) => (
-                  <li key={title}>
-                    <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                    <div>
-                      <h3>{title}</h3>
-                      <p>{copy}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+              <GuideSteps items={installationSteps} />
             </div>
           </div>
         </section>

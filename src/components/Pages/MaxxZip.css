@@ -11,7 +11,7 @@
 }
 
 .maxx-zip-page p,
-.maxx-zip-numbered-list li,
+.maxx-zip-page .guide-steps li,
 .maxx-zip-page td,
 .maxx-zip-page th,
 .maxx-zip-page dd {
@@ -240,19 +240,6 @@
   margin-bottom: 0;
 }
 
-.maxx-zip-framed-image {
-  background: #fff;
-  box-shadow: 28px 28px 0 var(--maxx-stone);
-  margin: 0 0 30px;
-  padding: 6px;
-}
-
-.maxx-zip-framed-image img {
-  display: block;
-  height: auto;
-  width: 100%;
-}
-
 .maxx-zip-fact-strip {
   border-bottom: 1px solid rgba(27, 27, 25, 0.22);
   border-top: 1px solid rgba(27, 27, 25, 0.22);
@@ -328,43 +315,6 @@
   height: auto;
   mix-blend-mode: multiply;
   width: 100%;
-}
-
-.maxx-zip-numbered-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.maxx-zip-numbered-list li {
-  align-items: flex-start;
-  border-top: 1px solid rgba(27, 27, 25, 0.2);
-  display: grid;
-  gap: 20px;
-  grid-template-columns: 42px 1fr;
-  padding: 20px 0 18px;
-}
-
-.maxx-zip-numbered-list li:last-child {
-  border-bottom: 1px solid rgba(27, 27, 25, 0.2);
-}
-
-.maxx-zip-numbered-list > li > span {
-  color: var(--maxx-bronze);
-  font-family: "Hatton", "Hatton-light", Georgia, serif;
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: 1px;
-}
-
-.maxx-zip-numbered-list h3 {
-  margin: 0 0 4px;
-}
-
-.maxx-zip-numbered-list p {
-  font-size: 14px;
-  line-height: 1.55;
-  margin: 0;
 }
 
 .maxx-zip-benefits {
@@ -514,12 +464,12 @@
 .maxx-zip-note {
   display: grid;
   gap: 20px 40px;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 7fr 5fr;
   margin-top: 24px;
 }
 
-.maxx-zip-note p {
-  margin: 0;
+.maxx-zip-note p:last-child {
+  margin-bottom: 0;
 }
 
 .maxx-zip-guide-list {
@@ -625,11 +575,6 @@
   --embla-slide-size: calc(33.333333% - 16px);
 }
 
-.maxx-zip-swatch-carousel__slide {
-  box-sizing: border-box;
-  padding: 5px 12px 18px 5px;
-}
-
 .maxx-zip-swatch-carousel .embla-section-carousel__navigation {
   align-items: center;
   display: flex;
@@ -656,17 +601,8 @@
   flex-shrink: 0;
 }
 
-.maxx-zip-swatch {
-  background: #fff;
-  box-shadow: 8px 12px 10px rgba(0, 0, 0, 0.2);
-  height: 100%;
-  padding: 5px;
-}
-
 .maxx-zip-swatch__image {
-  background: #ededea;
   height: 390px;
-  overflow: hidden;
 }
 
 .maxx-zip-swatch__image img {
@@ -674,12 +610,6 @@
   height: 100%;
   object-fit: cover;
   width: 100%;
-}
-
-.maxx-zip-swatch__label {
-  border: 1px solid rgba(27, 27, 25, 0.13);
-  border-top: 0;
-  padding: 22px 23px 20px;
 }
 
 .maxx-zip-swatch__label p {
@@ -1008,7 +938,7 @@
 
 @media (max-width: 767.98px) {
   .maxx-zip-page p,
-  .maxx-zip-numbered-list li,
+  .maxx-zip-page .guide-steps li,
   .maxx-zip-page td,
   .maxx-zip-page th,
   .maxx-zip-page dd {
